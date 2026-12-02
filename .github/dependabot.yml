@@ -62,8 +62,9 @@ updates:
       # that SvelteKit, @sveltejs/package, svelte-check and typescript-eslint
       # build on; their peer ranges stop at ^6, so a TS 7 lockfile fails
       # `npm ci` with ERESOLVE. Lift this once they accept 7 (issue #42).
-      # Majors only, so minor and patch fixes, security ones included, still
-      # come through.
+      # Majors only, so 6.x minor and patch fixes, security ones included,
+      # still come through. A security fix shipped only in 7.x would be
+      # suppressed too, so check TypeScript advisories by hand meanwhile.
       - dependency-name: typescript
         update-types:
           - version-update:semver-major
