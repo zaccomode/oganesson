@@ -25,6 +25,24 @@ _See also: Inputs-Text Input.sketchframe_
 
 Placeholder text and the resting icon use Dark Secondary; entered text uses Dark. Clicking anywhere in the input, including its padding and icon, focuses it.
 
+## Textareas
+
+Textareas are used to collect longer-form unformatted text from users.
+
+Textareas can be resized vertically and/or horizontally; developers can choose which directions the input can be resized (if at all). If resizable, the developer must specify a minimum and maxium size in the resizing dimension(s). The developer must specify a starting height for a textarea, typically ~80px.
+
+When used in a form, a textarea should always take up the full width of the form group. Where a textarea's content or placeholder is explanatory of its purpose, it does not need to include a label.
+
+_See also: Inputs-Textarea.sketchframe_
+
+### Textarea Styles and States
+
+Textareas share the text input's **default** and **subtle** styles, its placeholder and text colours, and its active, hover and disabled states (see _Text Input States_), with no icon. They have 8px smooth corners and 8px of padding around the text; the text scrolls within the field once it overflows.
+
+A resizable textarea draws a 12px resize indicator, two short diagonal lines in Dark Secondary, 4px in from its bottom-right corner. Dragging it resizes the textarea in its allowed directions, within the developer's minimum and maximum sizes. A textarea that can't be resized, or is disabled, has no indicator.
+
+In a form field, the label and description sit above the textarea at every width, and the textarea spans the field's full width (see _Forms.md — Fields_).
+
 ## Select Inputs
 
 Select inputs are used to select a value from a fixed list of options. Select inputs follow many of the same rules as text inputs in regards to styling, the left icon and the placeholder.

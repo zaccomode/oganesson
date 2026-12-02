@@ -7,6 +7,7 @@ The label (required) and optional description sit to the left of the input and
 move above it when the field is narrower than 400px, such as in a narrow sheet
 or on a phone. Text inputs and selects share the row equally with the label;
 fixed-width inputs like a switch stay at the right and the label fills the rest.
+Full-width inputs like a textarea put the label above and span the whole field.
 Required fields show a red asterisk after the label.
 
 The field wires its label and description to the Oganesson input inside it. For
@@ -52,11 +53,13 @@ of its own. Within a form, either every field has an icon or none does.
 		/** Identifies the field. The input inside must then have no icon. */
 		icon?: IconComponent;
 		/**
-		 * How the input shares the row: `equal` halves (text inputs, selects) or
-		 * `hug` (fixed-width inputs, with the label filling the rest). Oganesson's
-		 * switch sets `hug` itself; set it for other fixed-width controls.
+		 * How the input shares the row: `equal` halves (text inputs, selects),
+		 * `hug` (fixed-width inputs, with the label filling the rest) or `full`
+		 * (the label above and the input across the whole field, like a textarea).
+		 * Oganesson's switch sets `hug` and its textarea `full` themselves; set it
+		 * for other controls like them.
 		 */
-		inputWidth?: 'equal' | 'hug';
+		inputWidth?: 'equal' | 'hug' | 'full';
 		/** The input's id. Defaults to the Oganesson input's own `id`, or a generated one. */
 		inputId?: string;
 		/** The input. Receives the props that wire a custom control to the label. */
@@ -81,7 +84,9 @@ of its own. Within a form, either every field has an icon or none does.
 	const descriptionId = $derived(description ? `${uid}-description` : undefined);
 
 	let inputHugs = $state(false);
+	let inputFull = $state(false);
 	const hug = $derived(inputWidth ? inputWidth === 'hug' : inputHugs);
+	const full = $derived(inputWidth ? inputWidth === 'full' : inputFull);
 
 	setFormFieldContext({
 		get inputId() {
@@ -98,6 +103,9 @@ of its own. Within a form, either every field has an icon or none does.
 		},
 		hugInput() {
 			inputHugs = true;
+		},
+		fullWidthInput() {
+			inputFull = true;
 		},
 		useInputId(getId) {
 			controlId = getId;
@@ -130,6 +138,7 @@ of its own. Within a form, either every field has an icon or none does.
 		data-icon={icon ? '' : undefined}
 		data-description={description ? '' : undefined}
 		data-hug={hug ? '' : undefined}
+		data-full={full ? '' : undefined}
 	>
 		{#if icon}
 			<span class="og-form-field-icon"><Icon {icon} /></span>
@@ -246,6 +255,31 @@ of its own. Within a form, either every field has an icon or none does.
 
 	.og-form-field-layout[data-hug] > .og-form-field-input {
 		align-items: flex-end;
+	}
+
+	/* Full-width inputs (e.g. a textarea), at every width: the label and description
+	   sit above the input, which spans the field out to the group's edge. */
+	.og-form-field-layout[data-full] {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas: 'text' 'input';
+		align-items: start;
+	}
+
+	.og-form-field-layout[data-icon][data-full] {
+		grid-template-columns: 16px minmax(0, 1fr);
+		grid-template-areas: 'icon text' 'input input';
+	}
+
+	.og-form-field-layout[data-full] > .og-form-field-text {
+		padding-top: 0;
+	}
+
+	.og-form-field-layout[data-full] > .og-form-field-icon {
+		padding-top: 1px;
+	}
+
+	.og-form-field-layout[data-full] > .og-form-field-input {
+		margin-left: -4px;
 	}
 
 	/* Thin fields: the label and description move above the input, which takes the

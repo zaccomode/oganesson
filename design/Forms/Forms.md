@@ -10,7 +10,7 @@ Form _fields_ are the default display state for an input within a form. All fiel
 
 In most instances, the label and description of a field should be to the left of the field. Labels must always be present, and descriptions may be used to convey further information about this field's purpose where the label and placeholder alone do not explain it. On thin or mobile devices, the system should move the label and description to be above the input.
 
-Where a field contains inputs like select or text inputs, the label and the input should take up equal space in the row. For fixed-width inputs like a switch, the label should expand to fill the space.
+Where a field contains inputs like select or text inputs, the label and the input should take up equal space in the row. For fixed-width inputs like a switch, the label should expand to fill the space. Full-width inputs like a textarea put the label and description above the input at every width, and the input spans the field.
 
 Required fields should display a small red asterisk immediately to the right of their label.
 

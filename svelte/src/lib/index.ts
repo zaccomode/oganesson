@@ -6,6 +6,7 @@ export { default as Button } from './buttons/Button.svelte';
 export { default as IconButton } from './buttons/IconButton.svelte';
 export { default as RowButton } from './buttons/RowButton.svelte';
 export { default as TextInput } from './inputs/TextInput.svelte';
+export { default as Textarea } from './inputs/Textarea.svelte';
 export { default as Switch } from './inputs/Switch.svelte';
 export { default as Select } from './inputs/Select.svelte';
 export { default as Form } from './forms/Form.svelte';
