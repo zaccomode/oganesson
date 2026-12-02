@@ -26,8 +26,6 @@ default; make it `instant`, put it `below`, or turn it off with
 		/** `true` (default), `'instant'` to skip the delay, or `false` for none. */
 		tooltip?: boolean | 'instant';
 		tooltipSide?: 'top' | 'bottom';
-		/** Regular (caption text, the default) or large (subtitle text). */
-		tooltipSize?: 'regular' | 'large';
 	}
 
 	let {
@@ -36,7 +34,6 @@ default; make it `instant`, put it `below`, or turn it off with
 		size = 'regular',
 		tooltip = true,
 		tooltipSide = 'top',
-		tooltipSize = 'regular',
 		ref = $bindable(null),
 		...rest
 	}: Props = $props();
@@ -56,7 +53,6 @@ default; make it `instant`, put it `below`, or turn it off with
 	<Tooltip
 		text={label}
 		side={tooltipSide}
-		size={tooltipSize}
 		instant={tooltip === 'instant'}
 		colorway={tooltipColorway}
 		trigger={button}

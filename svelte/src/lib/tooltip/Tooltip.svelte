@@ -2,8 +2,8 @@
 @component
 An Oganesson tooltip (Buttons-Icon Button and Tooltip Explorations
 sketchframes): an Acrylic pill 2px from its trigger, above by default and
-flipping when there isn't room. The regular size holds caption text; the large
-size holds subtitle text and can carry a 12px icon on either side.
+flipping when there isn't room. It holds subtitle text and can carry a 12px
+icon on either side.
 
 Render the trigger through the `trigger` snippet and spread `props` onto it:
 
@@ -12,7 +12,7 @@ Render the trigger through the `trigger` snippet and spread `props` onto it:
 	{#snippet trigger(props)}<button {...props}>…</button>{/snippet}
 </Tooltip>
 
-<Tooltip text="Synced" size="large" icon={Check} iconPosition="right">…</Tooltip>
+<Tooltip text="Synced" icon={Check} iconPosition="right">…</Tooltip>
 ```
 -->
 <script lang="ts">
@@ -22,7 +22,7 @@ Render the trigger through the `trigger` snippet and spread `props` onto it:
 	import Icon from '../icons/Icon.svelte';
 	import { hasTooltipProvider, TOOLTIP_DELAY, TOOLTIP_SKIP_DELAY } from './context.js';
 
-	interface BaseProps {
+	interface Props {
 		text: string;
 		/** Preferred side; flips automatically when there isn't room. */
 		side?: 'top' | 'bottom';
@@ -31,24 +31,11 @@ Render the trigger through the `trigger` snippet and spread `props` onto it:
 		disabled?: boolean;
 		/** Text colour follows the trigger's colourway. */
 		colorway?: ButtonColorway;
-		trigger: Snippet<[Record<string, unknown>]>;
-	}
-
-	/** Caption text. Icons are only designed for the large size. */
-	interface RegularProps extends BaseProps {
-		size?: 'regular';
-		icon?: never;
-		iconPosition?: never;
-	}
-
-	/** Subtitle text, with an optional icon. */
-	interface LargeProps extends BaseProps {
-		size: 'large';
+		/** Optional icon beside the text. */
 		icon?: IconComponent;
 		iconPosition?: 'left' | 'right';
+		trigger: Snippet<[Record<string, unknown>]>;
 	}
-
-	type Props = RegularProps | LargeProps;
 
 	let {
 		text,
@@ -56,7 +43,6 @@ Render the trigger through the `trigger` snippet and spread `props` onto it:
 		instant = false,
 		disabled = false,
 		colorway,
-		size = 'regular',
 		icon,
 		iconPosition = 'left',
 		trigger
@@ -80,9 +66,8 @@ Render the trigger through the `trigger` snippet and spread `props` onto it:
 				{side}
 				sideOffset={2}
 				collisionPadding={8}
-				class={['og-tooltip', size === 'large' ? 'og-subtitle' : 'og-caption']}
+				class="og-tooltip og-subtitle"
 				data-colorway={colorway ?? 'dark'}
-				data-size={size}
 				data-icon={icon ? iconPosition : undefined}
 			>
 				{#if icon && iconPosition === 'left'}<Icon {icon} />{/if}

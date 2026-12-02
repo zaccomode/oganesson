@@ -67,14 +67,9 @@ Icon buttons come in two sizes: **regular** (30px square with an 18px icon) and 
 
 _See also: Buttons-Icon Button (Subtle).sketchframe, Buttons-Icon Button (Prominent).sketchframe, Buttons-Small Icon Button (Subtle).sketchframe_
 
-Tooltips are small Acrylic (elevated) pills holding the label, drawn in the button colorway's secondary color (dark secondary for prominent buttons), 2px from the button. A tooltip also appears when the button receives keyboard focus.
+Tooltips are small Acrylic (elevated) pills holding the label in the subtitle style, drawn in the button colorway's secondary color (dark secondary for prominent buttons), 2px from the button, with 2px vertical and 6px horizontal padding. A tooltip also appears when the button receives keyboard focus.
 
-Tooltips come in two sizes:
-
-1. **Regular** (default): the label in the caption style, with 2px vertical and 6px horizontal padding.
-2. **Large:** the label in the subtitle style, with the same padding. Use it where the caption style is too small to read comfortably, or where the tooltip says more than a button's name.
-
-Large tooltips may carry an icon on the left or right of the label. The icon is 12px, drawn in the tooltip's text color, 2px from the label, and 4px from the tooltip's edge (the label side keeps its 6px). Regular tooltips don't carry icons.
+A tooltip may carry an icon on the left or right of its label. The icon is 12px, drawn in the tooltip's text color, 2px from the label, and 4px from the tooltip's edge (the label side keeps its 6px).
 
 _See also: Tooltip Explorations.sketchframe_
 

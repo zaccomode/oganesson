@@ -1,7 +1,7 @@
 <script module lang="ts">
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import { expect, userEvent, waitFor, within } from 'storybook/test';
-	import { Check, CloudOff, Pencil, Search, Settings } from '@lucide/svelte';
+	import { Check, CloudOff, Pencil, Settings } from '@lucide/svelte';
 	import { IconButton, Tooltip, TooltipProvider } from '#lib';
 
 	const { Story } = defineMeta({
@@ -9,7 +9,6 @@
 		component: Tooltip,
 		tags: ['autodocs'],
 		argTypes: {
-			size: { control: 'inline-radio', options: ['regular', 'large'] },
 			iconPosition: { control: 'inline-radio', options: ['left', 'right'] },
 			side: { control: 'inline-radio', options: ['top', 'bottom'] },
 			colorway: { control: 'inline-radio', options: ['dark', 'primary', 'danger'] }
@@ -18,7 +17,7 @@
 			docs: {
 				description: {
 					component:
-						'Tooltips come in two sizes. **Regular** holds caption text and is what icon buttons use by default. **Large** holds subtitle text and can carry an icon on its left or right, for tooltips that need to be easier to read or say a little more (Tooltip Explorations.sketchframe).'
+						'Tooltips hold their text in the subtitle style and can carry an icon on the left or right (Tooltip Explorations.sketchframe).'
 				}
 			}
 		}
@@ -52,7 +51,7 @@
 	<button {...props} class="demo">Hover me</button>
 {/snippet}
 
-<Story name="Playground" args={{ text: 'Tooltip', size: 'large', icon: Check }}>
+<Story name="Playground" args={{ text: 'Tooltip', icon: Check }}>
 	{#snippet template(args)}
 		<div class="pad">
 			<Tooltip {...args} text={args.text ?? 'Tooltip'} instant trigger={button} />
@@ -62,27 +61,20 @@
 
 <!-- Tooltip Explorations.sketchframe: standard, icon left, icon right. -->
 <Story
-	name="Sizes and icons"
+	name="Text and icons"
 	asChild
 	play={async ({ canvasElement }) => {
-		const [regular, large, left, right] = canvasElement.querySelectorAll<HTMLElement>('.og-button');
+		const [plain, left, right] = canvasElement.querySelectorAll<HTMLElement>('.og-button');
 
-		// Regular: caption text in a 16px pill.
-		const r = await show(regular, 'Search');
-		await expect(r.classList.contains('og-caption')).toBe(true);
-		await expect(getComputedStyle(r).fontSize).toBe('9px');
-		await expect(r.getBoundingClientRect().height).toBe(16);
-		await expect(r.querySelector('.og-icon')).toBeNull();
-		await hide(regular, 'Search');
-
-		// Large: subtitle text in an 18px pill, 6px either side.
-		const l = await show(large, 'Edit');
-		await expect(l.classList.contains('og-subtitle')).toBe(true);
-		await expect(getComputedStyle(l).fontSize).toBe('11px');
-		await expect(l.getBoundingClientRect().height).toBe(18);
-		await expect(getComputedStyle(l).paddingLeft).toBe('6px');
-		await expect(getComputedStyle(l).paddingRight).toBe('6px');
-		await hide(large, 'Edit');
+		// Subtitle text in an 18px pill, 6px either side, no icon.
+		const p = await show(plain, 'Edit');
+		await expect(p.classList.contains('og-subtitle')).toBe(true);
+		await expect(getComputedStyle(p).fontSize).toBe('11px');
+		await expect(p.getBoundingClientRect().height).toBe(18);
+		await expect(getComputedStyle(p).paddingLeft).toBe('6px');
+		await expect(getComputedStyle(p).paddingRight).toBe('6px');
+		await expect(p.querySelector('.og-icon')).toBeNull();
+		await hide(plain, 'Edit');
 
 		// Icon on the left: 12px, 4px from the edge and 2px from the text.
 		const il = await show(left, 'Synced');
@@ -108,12 +100,11 @@
 >
 	<TooltipProvider>
 		<div class="row pad">
-			<IconButton icon={Search} label="Search" tooltip="instant" />
-			<IconButton icon={Pencil} label="Edit" tooltip="instant" tooltipSize="large" />
+			<IconButton icon={Pencil} label="Edit" tooltip="instant" />
 			{#snippet synced(props: Record<string, unknown>)}
 				<IconButton {...props} icon={Settings} label="Sync settings" tooltip={false} />
 			{/snippet}
-			<Tooltip text="Synced" size="large" icon={Check} instant trigger={synced} />
+			<Tooltip text="Synced" icon={Check} instant trigger={synced} />
 			{#snippet offline(props: Record<string, unknown>)}
 				<IconButton
 					{...props}
@@ -125,7 +116,6 @@
 			{/snippet}
 			<Tooltip
 				text="Offline"
-				size="large"
 				icon={CloudOff}
 				iconPosition="right"
 				colorway="danger"
