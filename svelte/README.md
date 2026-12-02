@@ -2,7 +2,7 @@
 
 The Svelte implementation of [Oganesson](https://github.com/zaccomode/oganesson), built on [Bits UI](https://www.bits-ui.com). The design spec in [`/design`](https://github.com/zaccomode/oganesson/tree/main/design) is the source of truth; this package follows it exactly.
 
-> Pre-release. So far: foundations (tokens, text styles, icons, squircles, interaction surfaces), buttons, the text input, the switch, the select input, menus, forms, toolbars and modals. More components arrive milestone by milestone.
+> Pre-release. So far: foundations (tokens, text styles, icons, squircles, interaction surfaces), buttons, the text input, the textarea, the switch, the select input, menus, forms, toolbars and modals. More components arrive milestone by milestone.
 
 ## Using it
 
@@ -74,6 +74,20 @@ Wrap your app in `<TooltipProvider>` so icon-button tooltips share timing: 500ms
 ```
 
 `<Select>` shows up to `maxItems` (5) options before scrolling, or set `maxHeight` in pixels. The menu opens on `side` (`bottom` by default) and flips when there's less than `minHeight` (140px) of room. Add `typeahead` to let people type to filter the options. Add `allowEmpty` to put a "None" option at the top that clears the value back to `''` (rename it with `emptyOptionLabel`).
+
+```svelte
+<Textarea
+	bind:value={notes}
+	height={80}
+	resize="vertical"
+	minHeight={80}
+	maxHeight={240}
+	placeholder="Write something longer..."
+	aria-label="Notes"
+/>
+```
+
+`<Textarea>` doesn't resize by default. Set `resize` to `vertical`, `horizontal` or `both`, with a minimum and maximum size (`minHeight`/`maxHeight`, `minWidth`/`maxWidth`) for each direction it resizes in. Give it a starting `height` in px (required, usually about 80). It starts as wide as its container unless you set `width`. Inside a `<FormField>` it puts the label above and takes the full width.
 
 ### Forms
 

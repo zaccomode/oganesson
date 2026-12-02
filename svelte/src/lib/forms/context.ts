@@ -19,6 +19,11 @@ export interface FormFieldContext {
 	 * the row instead of sharing it equally with the input.
 	 */
 	hugInput(): void;
+	/**
+	 * Called by full-width inputs (e.g. the textarea) so the label sits above the
+	 * input and the input spans the field's full width.
+	 */
+	fullWidthInput(): void;
 	/** Called by an input that was given its own id, so the label points at that. */
 	useInputId(id: () => string | undefined): void;
 }
@@ -67,12 +72,18 @@ export function getFormContext(): FormContext | undefined {
  */
 export function connectFormField(
 	component: string,
-	options: { id: () => string | undefined; icon?: () => unknown; hug?: boolean }
+	options: {
+		id: () => string | undefined;
+		icon?: () => unknown;
+		hug?: boolean;
+		full?: boolean;
+	}
 ): FormFieldContext | undefined {
 	const field = getFormFieldContext();
 	if (!field) return undefined;
 	field.useInputId(options.id);
 	if (options.hug) field.hugInput();
+	if (options.full) field.fullWidthInput();
 	if (DEV && field.hasIcon && options.icon?.()) {
 		console.warn(
 			`[oganesson] <${component}> inside a <FormField> with an icon must not have its own icon (Forms.md).`
