@@ -58,6 +58,15 @@ updates:
         update-types:
           - version-update:semver-minor
           - version-update:semver-major
+      # TypeScript 7 is the native (Go) port and drops the JS compiler API
+      # that SvelteKit, @sveltejs/package, svelte-check and typescript-eslint
+      # build on; their peer ranges stop at ^6, so a TS 7 lockfile fails
+      # `npm ci` with ERESOLVE. Lift this once they accept 7 (issue #42).
+      # Majors only, so minor and patch fixes, security ones included, still
+      # come through.
+      - dependency-name: typescript
+        update-types:
+          - version-update:semver-major
 
     # Split by whether the dependency ships. A bad devDependency breaks the
     # build or the story tests in front of whoever opened the PR; a bad
