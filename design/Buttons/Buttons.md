@@ -67,7 +67,11 @@ Icon buttons come in two sizes: **regular** (30px square with an 18px icon) and 
 
 _See also: Buttons-Icon Button (Subtle).sketchframe, Buttons-Icon Button (Prominent).sketchframe, Buttons-Small Icon Button (Subtle).sketchframe_
 
-Tooltips are small Acrylic (elevated) pills holding the label in the caption style, drawn in the button colorway's secondary color (dark secondary for prominent buttons), 2px from the button. A tooltip also appears when the button receives keyboard focus.
+Tooltips are small Acrylic (elevated) pills holding the label in the subtitle style, drawn in the button colorway's secondary color (dark secondary for prominent buttons), 2px from the button, with 2px vertical and 6px horizontal padding. A tooltip also appears when the button receives keyboard focus.
+
+A tooltip may carry an icon on the left or right of its label. The icon is 12px, drawn in the tooltip's text color, 2px from the label, and 4px from the tooltip's edge (the label side keeps its 6px).
+
+_See also: Tooltip Explorations.sketchframe_
 
 All icon-only buttons will show a tooltip after 500ms of being hovered by default. This can be made instant, or the tooltip can be hidden entirely in space-constrained situations or where labels are unnecessary. If an icon-only button is being hovered and is displaying its tooltip, then hover moves to a new icon-only button within 500ms, the tooltip should immediately display on the new button.
 

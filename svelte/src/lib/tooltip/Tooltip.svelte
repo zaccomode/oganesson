@@ -1,8 +1,9 @@
 <!--
 @component
-An Oganesson tooltip (Buttons-Icon Button sketchframes): a small Acrylic pill
-with caption text, 2px from its trigger, above by default and flipping when
-there isn't room.
+An Oganesson tooltip (Buttons-Icon Button and Tooltip Explorations
+sketchframes): an Acrylic pill 2px from its trigger, above by default and
+flipping when there isn't room. It holds subtitle text and can carry a 12px
+icon on either side.
 
 Render the trigger through the `trigger` snippet and spread `props` onto it:
 
@@ -10,12 +11,15 @@ Render the trigger through the `trigger` snippet and spread `props` onto it:
 <Tooltip text="Delete">
 	{#snippet trigger(props)}<button {...props}>…</button>{/snippet}
 </Tooltip>
+
+<Tooltip text="Synced" icon={Check} iconPosition="right">…</Tooltip>
 ```
 -->
 <script lang="ts">
 	import { Tooltip } from 'bits-ui';
 	import type { Snippet } from 'svelte';
-	import type { ButtonColorway } from '../buttons/types.js';
+	import type { ButtonColorway, IconComponent } from '../buttons/types.js';
+	import Icon from '../icons/Icon.svelte';
 	import { hasTooltipProvider, TOOLTIP_DELAY, TOOLTIP_SKIP_DELAY } from './context.js';
 
 	interface Props {
@@ -27,6 +31,9 @@ Render the trigger through the `trigger` snippet and spread `props` onto it:
 		disabled?: boolean;
 		/** Text colour follows the trigger's colourway. */
 		colorway?: ButtonColorway;
+		/** Optional icon beside the text. */
+		icon?: IconComponent;
+		iconPosition?: 'left' | 'right';
 		trigger: Snippet<[Record<string, unknown>]>;
 	}
 
@@ -36,6 +43,8 @@ Render the trigger through the `trigger` snippet and spread `props` onto it:
 		instant = false,
 		disabled = false,
 		colorway,
+		icon,
+		iconPosition = 'left',
 		trigger
 	}: Props = $props();
 
@@ -57,10 +66,13 @@ Render the trigger through the `trigger` snippet and spread `props` onto it:
 				{side}
 				sideOffset={2}
 				collisionPadding={8}
-				class="og-tooltip og-caption"
+				class="og-tooltip og-subtitle"
 				data-colorway={colorway ?? 'dark'}
+				data-icon={icon ? iconPosition : undefined}
 			>
+				{#if icon && iconPosition === 'left'}<Icon {icon} />{/if}
 				{text}
+				{#if icon && iconPosition === 'right'}<Icon {icon} />{/if}
 			</Tooltip.Content>
 		</Tooltip.Portal>
 	</Tooltip.Root>
@@ -81,7 +93,11 @@ Render the trigger through the `trigger` snippet and spread `props` onto it:
 <style>
 	/* Content is portalled out of this component, hence :global. */
 	:global(.og-tooltip) {
+		--og-icon-size: 12px;
 		z-index: 1000;
+		display: flex;
+		align-items: center;
+		gap: 2px;
 		padding: 2px 6px;
 		border-radius: 999px;
 		background: var(--og-bg-acrylic);
@@ -90,6 +106,15 @@ Render the trigger through the `trigger` snippet and spread `props` onto it:
 		box-shadow: var(--og-shadow-elevated), var(--og-acrylic-highlight);
 		white-space: nowrap;
 		pointer-events: none;
+	}
+
+	/* Tooltip Explorations: the icon side is 4px from the edge, the text side 6px. */
+	:global(.og-tooltip[data-icon='left']) {
+		padding-left: 4px;
+	}
+
+	:global(.og-tooltip[data-icon='right']) {
+		padding-right: 4px;
 	}
 
 	:global(.og-tooltip[data-colorway='dark']) {
