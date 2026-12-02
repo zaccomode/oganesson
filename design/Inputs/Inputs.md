@@ -25,6 +25,16 @@ _See also: Inputs-Text Input.sketchframe_
 
 Placeholder text and the resting icon use Dark Secondary; entered text uses Dark. Clicking anywhere in the input, including its padding and icon, focuses it.
 
+## Textareas
+
+Textareas are used to collect longer-form unformatted text from users.
+
+Textareas can be resized vertically and/or horizontally; developers can choose which directions the input can be resized (if at all). If resizable, the developer must specify a minimum and maxium size in the resizing dimension(s).
+
+When used in a form, a textarea should always take up the full width of the form group. Where a textarea's content or placeholder is explanatory of its purpose, it does not need to include a label.
+
+_See also: Inputs-Textarea.sketchframe_
+
 ## Select Inputs
 
 Select inputs are used to select a value from a fixed list of options. Select inputs follow many of the same rules as text inputs in regards to styling, the left icon and the placeholder.
