@@ -181,12 +181,12 @@
 		await expect(getComputedStyle(surface).backgroundColor).toBe('rgba(255, 255, 255, 0.7)');
 		await expect(getComputedStyle(surface).backdropFilter).toBe('blur(10px)');
 
-		// The selected option has a 12px check; labels line up either way (26px in).
+		// The selected option has a 16px check; labels line up either way (30px in).
 		await expect(second.querySelector('.og-select-check svg')).not.toBeNull();
 		await expect(first.querySelector('.og-select-check svg')).toBeNull();
 		for (const item of [first, second]) {
 			const label = item.querySelector('.og-select-item-label')!.getBoundingClientRect();
-			await expect(Math.round(label.left - item.getBoundingClientRect().left)).toBe(26);
+			await expect(Math.round(label.left - item.getBoundingClientRect().left)).toBe(30);
 		}
 
 		// The highlighted option gains a thin glass layer.
@@ -249,7 +249,7 @@
 
 		// The list leaves room for the scrollbar.
 		const list = menu()!.querySelector<HTMLElement>('.og-select-list')!;
-		await expect(getComputedStyle(list).paddingRight).toBe('8px');
+		await expect(getComputedStyle(list).paddingRight).toBe('6px');
 
 		// Scrolled to the end, the indicators swap.
 		const viewport = menu()!.querySelector<HTMLElement>('.og-select-viewport')!;

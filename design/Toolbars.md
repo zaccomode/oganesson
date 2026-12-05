@@ -17,18 +17,13 @@ Toolbars over scrolling content should typically include a scroll edge effect be
 
 ## Groups
 
-A group is the acrylic container that holds a toolbar's controls, in the elevated Acrylic style: Background 2 (Acrylic) with a 10px background blur, the elevated drop shadow and a white inner highlight (1px down, 6px blur), with smooth corners. Groups in a toolbar sit 4px apart, aligned to their tops. A group hugs its controls; it can instead stretch to fill the width left in the toolbar (as the group holding the select input does in _Toolbars.sketchframe_), and its controls then share that width.
+A group is the acrylic container that holds a toolbar's controls, in the elevated Acrylic style. Groups in a toolbar sit side by side, aligned to their tops. A group hugs its controls; it can instead stretch to fill the width left in the toolbar (as the group holding the select input does in _Toolbars.sketchframe_), and its controls then share that width.
 
-| Size    | Corner radius | Padding | Gap between controls |
-| ------- | ------------- | ------- | -------------------- |
-| Regular | 10px          | 2px     | 2px                  |
-| Large   | 12px          | 4px     | 4px                  |
-
-Controls keep their own sizes in both: a regular icon button is 30px square, so a regular group is 34px tall and a large one 38px.
+_Toolbars.sketchframe_ shows a regular toolbar with two groups and a large toolbar with separators. The two sizes differ only in the group's corners, padding and gap between controls, all shown there; controls keep their own sizes in both.
 
 ## Separators
 
-A separator is a vertical line 1px wide and 16px tall in Dark Thick Glass, centred in the group, with the group's gap on either side. It divides a group's controls into sections.
+A separator is a short vertical line, centred in the group, with the group's gap on either side, drawn as in the Sketchframe. It divides a group's controls into sections.
 
 ## Keyboard
 

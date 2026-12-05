@@ -216,7 +216,7 @@ or `maxHeight` pixels, and never runs past the viewport; longer lists scroll.
 	// Every item is the same size, so they share one smooth-cornered clip path
 	// instead of each running its own squircle.
 	const ITEM_HEIGHT = 30;
-	const itemWidth = $derived(listWidth - 4 - (scrollable ? 8 : 4));
+	const itemWidth = $derived(listWidth - 4 - (scrollable ? 6 : 4));
 	const itemClip = $derived(
 		itemWidth > 0
 			? `path('${generatePath(itemWidth, ITEM_HEIGHT, { radius: 8, smoothing: cornerSmoothing })}')`
@@ -602,9 +602,9 @@ or `maxHeight` pixels, and never runs past the viewport; longer lists scroll.
 		padding: 4px;
 	}
 
-	/* Room for the scrollbar (Menu Exploration - Scrolling Items.sketchframe). */
+	/* Room for the scrollbar (Select Input with Menu.sketchframe). */
 	:global(.og-select-list[data-scrollable]) {
-		padding-right: 8px;
+		padding-right: 6px;
 	}
 
 	/* ── Items (Inputs-Select Input Menu Item.sketchframe) ──────────────── */
@@ -625,7 +625,7 @@ or `maxHeight` pixels, and never runs past the viewport; longer lists scroll.
 		clip-path: var(--og-select-item-clip);
 		outline: none;
 		user-select: none;
-		--og-icon-size: 12px;
+		--og-icon-size: 16px;
 	}
 
 	/* Hover (or keyboard highlight) and press layers, with the interaction timing
@@ -666,13 +666,13 @@ or `maxHeight` pixels, and never runs past the viewport; longer lists scroll.
 		cursor: default;
 	}
 
-	/* The check sits in a fixed 12px slot, so labels line up whether or not their
-	   option is selected. */
+	/* The check sits in a fixed slot the size of a row button's icon, so labels
+	   line up whether or not their option is selected. */
 	:global(.og-select-check) {
 		display: flex;
 		flex: none;
-		width: 12px;
-		height: 12px;
+		width: 16px;
+		height: 16px;
 	}
 
 	:global(.og-select-item-label) {
@@ -688,7 +688,7 @@ or `maxHeight` pixels, and never runs past the viewport; longer lists scroll.
 	}
 
 	:global(.og-select-empty) {
-		padding: 6px 10px 6px 26px;
+		padding: 6px 10px 6px 30px;
 		color: var(--og-color-dark-secondary);
 	}
 
@@ -701,7 +701,7 @@ or `maxHeight` pixels, and never runs past the viewport; longer lists scroll.
 		left: 0;
 		right: 0;
 		z-index: 1;
-		height: 20px;
+		height: 16px;
 		pointer-events: none;
 		opacity: 0;
 		transition: opacity var(--og-duration-movement) var(--og-ease-movement);
@@ -709,28 +709,28 @@ or `maxHeight` pixels, and never runs past the viewport; longer lists scroll.
 
 	:global(.og-select-overflow[data-edge='top']) {
 		top: 0;
-		/* One-off overlay colour from the scrolling exploration, not a palette colour. */
-		background: linear-gradient(0deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.949) 100%);
+		/* Fades to white (Select Input with Menu.sketchframe), not a palette colour. */
+		background: linear-gradient(0deg, rgba(255, 255, 255, 0) 0%, #ffffff 97.62%);
 	}
 
 	:global(.og-select-overflow[data-edge='bottom']) {
 		bottom: 0;
-		background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.949) 100%);
+		background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #ffffff 97.62%);
 	}
 
 	:global(.og-select-overflow[data-shown]) {
 		opacity: 1;
 	}
 
-	/* A 2px rounded line, 4px in from the right edge. Dark at 40% is a one-off value
-	   from the scrolling exploration. */
+	/* A rounded line in Dark Secondary near the right edge (Select Input with
+	   Menu.sketchframe). */
 	:global(.og-select-scrollbar) {
 		position: absolute;
-		right: 3px;
+		right: 2px;
 		z-index: 2;
 		width: 2px;
 		border-radius: 1px;
-		background: rgba(33, 37, 43, 0.4);
+		background: var(--og-color-dark-secondary);
 		pointer-events: none;
 	}
 </style>

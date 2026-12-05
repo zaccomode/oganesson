@@ -31,15 +31,15 @@ Subtle buttons should be used in most situations, as they convey low- or equal-p
 
 ### Prominent Style
 
-Prominent buttons have a complex, tactile appearance and behaviour that makes them stand out from their surroundings. When hovered, prominent buttons should raise by 2px and show a drop shadow; when tapped, the button is lightened and pushed down by 2px to indicate a click or tap has been registered.
+Prominent buttons have a complex, tactile appearance and behaviour that makes them stand out from their surroundings. When hovered, prominent buttons should raise and show a drop shadow; when tapped, the button is lightened and pushed back down to indicate a click or tap has been registered. _Prominent Button State Exploration.sketchframe_ gives the distance.
 
 _See also: Prominent Button State Exploration.sketchframe_
 
-Prominent buttons are exclusively available in the black-gray gradient appearance. The gradient runs top to bottom from `#3f434a` to `#090a0c`; these are one-off values for prominent buttons, not palette colors. The edge has a 1px white highlight fading from 30% at the top to nothing at the bottom, under a 0.5px `#090a0c` rim. The foreground is white, and pressing lays White Thick Glass over the gradient.
+Prominent buttons are exclusively available in the black-gray gradient appearance, with a white highlight along the top of the edge under a dark rim. The gradient, highlight and rim are one-off values for prominent buttons, not palette colors; take them from _Buttons-Button (Prominent).sketchframe_. The foreground is white, and pressing lays White Thick Glass over the gradient.
 
-**Elevated** prominent buttons show the elevated drop shadow at rest. Elevation only controls the shadow: hovering still raises the button by 2px, whether or not it is elevated.
+**Elevated** prominent buttons show the elevated drop shadow at rest. Elevation only controls the shadow: hovering still raises the button, whether or not it is elevated.
 
-**Movement:** the 2px raise and push-down, and the shadow that comes with the raise, animate symmetrically over 150ms with an ease-out curve, both when hover or press begins and when it ends. This is deliberately not the asymmetric interaction-animation timing. The press lightening is a color change, so it still follows _Animations.md_. Under reduced motion, movement is instant in both directions.
+**Movement:** the raise and push-down, and the shadow that comes with the raise, animate symmetrically over 150ms with an ease-out curve, both when hover or press begins and when it ends. This is deliberately not the asymmetric interaction-animation timing. The press lightening is a color change, so it still follows _Animations.md_. Under reduced motion, movement is instant in both directions.
 
 _See also: Buttons-Button (Prominent).sketchframe_
 
@@ -63,13 +63,13 @@ The default variant of a button is a label with an optional icon positioned eith
 
 Icon-only buttons must always have a label supplied for accessibility reasons. That label is reused for the tooltip.
 
-Icon buttons come in two sizes: **regular** (30px square with an 18px icon) and **small** (24px square with a 12px icon and 6px corners), for dense areas.
+Icon buttons come in two sizes: **regular**, and **small** for dense areas. Their sizes, icon sizes and corners are in the Sketchframes below.
 
 _See also: Buttons-Icon Button (Subtle).sketchframe, Buttons-Icon Button (Prominent).sketchframe, Buttons-Small Icon Button (Subtle).sketchframe_
 
-Tooltips are small Acrylic (elevated) pills holding the label in the subtitle style, drawn in the button colorway's secondary color (dark secondary for prominent buttons), 2px from the button, with 2px vertical and 6px horizontal padding. A tooltip also appears when the button receives keyboard focus.
+Tooltips are small Acrylic (elevated) pills holding the label in the subtitle style, drawn in the button colorway's secondary color (dark secondary for prominent buttons), 2px from the button. A tooltip also appears when the button receives keyboard focus.
 
-A tooltip may carry an icon on the left or right of its label. The icon is 12px, drawn in the tooltip's text color, 2px from the label, and 4px from the tooltip's edge (the label side keeps its 6px).
+A tooltip may carry an icon on the left or right of its label, drawn in the tooltip's text color. Tooltip sizes, padding and icon placement are in _Tooltip Explorations.sketchframe_.
 
 _See also: Tooltip Explorations.sketchframe_
 

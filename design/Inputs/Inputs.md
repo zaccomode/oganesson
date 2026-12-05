@@ -11,7 +11,7 @@ Standard inputs have two styles:
 1. **Default:** with a thin glass background, this displays the focusable area of the input to the user and should be used in most circumstances.
 2. **Subtle:** contains no background, and should only be used in situations where the input itself is contained, such as within a toolbar.
 
-Standard inputs can optionally contain a 16px icon to the left, 8px in from the edge and 6px before the text. Icons are best used to explain the field's purpose when it stands on its own (e.g. a search input), and are largely unnecessary if the field has a text label. Icons should be clear and explanatory. A group of fields should generally avoid re-using an icon.
+Standard inputs can optionally contain an icon to the left of the text, placed as in _Inputs-Text Input.sketchframe_. Icons are best used to explain the field's purpose when it stands on its own (e.g. a search input), and are largely unnecessary if the field has a text label. Icons should be clear and explanatory. A group of fields should generally avoid re-using an icon.
 
 Standard inputs may contain placeholder content, which should always be a short description followed by ellipsis (...). Where the field has a visible label near it, the placeholder should be an example value (e.g. a name field with "John Doe"). Where the field has no visible label, the placeholder should indicate an action (e.g. a search field should use "Search items...").
 
@@ -39,13 +39,13 @@ _See also: Inputs-Textarea.sketchframe_
 
 Textareas are used to collect longer-form unformatted text from users.
 
-Textareas can be resized vertically and/or horizontally; developers can choose which directions the input can be resized (if at all). If resizable, the developer must specify a minimum and maxium size in the resizing dimension(s). The developer must specify a starting height for a textarea, typically ~80px.
+Textareas can be resized vertically and/or horizontally; developers can choose which directions the input can be resized (if at all). If resizable, the developer must specify a minimum and maxium size in the resizing dimension(s). The developer must specify a starting height for a textarea, typically the height shown in _Inputs-Textarea.sketchframe_.
 
 When used in a form, a textarea should always take up the full width of the form group. Where a textarea's content or placeholder is explanatory of its purpose, it does not need to include a label.
 
-Textareas do not display an icon. They have 8px smooth corners and 8px of padding around the text; the text scrolls within the field once it overflows.
+Textareas do not display an icon. The text scrolls within the field once it overflows.
 
-A resizable textarea draws a 12px resize indicator, two short diagonal lines in Dark Secondary, 4px in from its bottom-right corner. Dragging it resizes the textarea in its allowed directions, within the developer's minimum and maximum sizes. A textarea that can't be resized, or is disabled, has no indicator.
+A resizable textarea draws a resize indicator in its bottom-right corner, as in the Sketchframe. Dragging it resizes the textarea in its allowed directions, within the developer's minimum and maximum sizes. A textarea that can't be resized, or is disabled, has no indicator.
 
 In a form field, the label and description sit above the textarea at every width, and the textarea spans the field's full width (see _Forms.md — Fields_).
 
@@ -67,7 +67,7 @@ The value is shown with the locale's digit grouping (e.g. 1,234). While someone 
 
 The Up and Down arrow keys always nudge the value by the nudge amount, whether or not nudge controls are shown; Page Up and Page Down nudge by ten times that, and Home and End jump to the minimum and maximum. Nudging an empty field starts from 0 (or the nearest limit).
 
-**Nudge controls** sit on the right of the field, 3px in from its top, right and bottom edges: a − and a + small subtle icon button (24px, see _Buttons.md_), either side of a 1×12px divider in Dark Thick Glass, 1px apart. They take no keyboard focus, as the arrow keys do the same job, and clicking them leaves focus where it was. Each control is disabled once the value reaches the limit it moves towards.
+**Nudge controls** sit on the right of the field: a − and a + small subtle icon button (see _Buttons.md_) either side of a short divider, laid out as in _Inputs-Number Input.sketchframe_. They take no keyboard focus, as the arrow keys do the same job, and clicking them leaves focus where it was. Each control is disabled once the value reaches the limit it moves towards.
 
 ### Select Inputs
 
@@ -85,7 +85,7 @@ The default position of the dropdown menu should be selectable by the developer,
 
 #### Select Field
 
-On the right of the field, 8px in from the edge, is a 14px up-and-down chevron in Dark Secondary, which is a system icon (see _Icons.md_). The placeholder and resting icon use Dark Secondary; the selected option's label uses Dark. The icon turns Dark while the menu is open or the field has keyboard focus.
+On the right of the field is an up-and-down chevron in Dark Secondary, which is a system icon (see _Icons.md_), placed as in _Inputs-Select Input.sketchframe_. The placeholder and resting icon use Dark Secondary; the selected option's label uses Dark. The icon turns Dark while the menu is open or the field has keyboard focus.
 
 1. **Without typeahead**, the field is a button. Hover adds a thin glass layer and press a thick glass layer, as on a subtle button, and it shows the focus indicator for keyboard focus only (see _Focus & State.md_). Clicking it, or pressing Enter, Space or the arrow keys, opens the menu.
 2. **With typeahead**, the field is a text field and follows the text input's states: no press effect, a text cursor, and the focus indicator whenever it's focused. Clicking anywhere in it focuses it and opens the menu. Typing filters the options to those whose label contains the text, ignoring case. When nothing matches, the menu says so in a single Dark Secondary row ("No results" by default). Closing the menu without choosing puts the selected option's label back in the field.
@@ -93,13 +93,13 @@ On the right of the field, 8px in from the edge, is a 14px up-and-down chevron i
 
 #### Select Menu
 
-The menu uses the system's elevated Acrylic style (see _Menus.md_) with smooth 12px corners and 4px of padding, 2px from the field. It's at least as wide as the field, and grows to fit options with longer labels. Items are 30px tall and 2px apart.
+The menu uses the system's elevated Acrylic style (see _Menus.md_), with its shape, padding and items as in _Select Input with Menu.sketchframe_. It's at least as wide as the field, and grows to fit options with longer labels.
 
-Each item has a 12px check slot on the left, so labels line up whether or not their option is selected. The selected option shows a check there. Items subscribe to the interaction animations: the item under the pointer, or the one reached with the arrow keys, gains a thin glass layer, and pressing an item a thick glass one. When the menu opens, the selected option (or the first, if there's none) is highlighted, so the arrow keys continue from there. Disabled items are drawn in the secondary color and can't be chosen.
+Each item has a check slot on the left (the icon slot in the Sketchframe), so labels line up whether or not their option is selected. The selected option shows a check there. Items subscribe to the interaction animations: the item under the pointer, or the one reached with the arrow keys, gains a thin glass layer, and pressing an item a thick glass one. When the menu opens, the selected option (or the first, if there's none) is highlighted, so the arrow keys continue from there. Disabled items are drawn in the secondary color and can't be chosen.
 
 **Empty option:** developers can let users clear a select input. The menu then starts with an empty option, labelled "None" by default, whose label is drawn in Dark Secondary like the placeholder it brings back. Choosing it empties the field, and it holds the check while nothing is selected. With typeahead, it's hidden while the user is filtering.
 
-**Scrolling:** a scrolling menu draws its own scrollbar, a 2px rounded line in Dark at 40% opacity, 4px in from the right edge and inset 12px from the top and bottom. The menu's right padding widens to 8px to make room for it. Whenever there are options hidden above or below, a 20px overflow indicator fades the menu towards white (95% opacity) at that edge to encourage scrolling. These two colors are one-off values for menus, not palette colors.
+**Scrolling:** a scrolling menu draws its own slim scrollbar on the right, and the menu's right padding widens to make room for it. Whenever there are options hidden above or below, an overflow indicator fades the menu towards white at that edge to encourage scrolling. _Select Input with Menu.sketchframe_ shows both, with the menu scrolled to the top and more options below.
 
 **Motion:** the menu grows from 95% scale and sharpens from a 4px blur while fading in when it opens, and shrinks back to 95% and blurs while fading out when it closes, scaling from the middle of the edge facing the field: its top edge when it's below the field, its bottom edge when it's above. The entrance takes 200ms (a cubic ease-out) and the exit 150ms (a cubic ease-in-out); see _Animations.md — Menu Motion_.
 
@@ -119,11 +119,11 @@ Switches should not be used to toggle several items in a list, and should not be
 
 #### Switch States
 
-1. **Off:** a Dark Thin Glass track with a Dark thumb on the left.
-2. **On:** a Dark track with a White thumb on the right.
+1. **Off:** the thumb on the left, as in _Inputs-Switch.sketchframe_.
+2. **On:** the thumb on the right, with a dark track, as in the Sketchframe.
 3. **Toggling:** the thumb slides across, and the track and thumb colors change, using movement timing (150ms ease-out, the same in both directions; see _Buttons.md — Prominent Style_).
 4. **Hover:** switches subscribe to the hover interaction animation. When off, hover adds a Dark Thin Glass layer; when on, the track is dark, so a White Thin Glass layer is used instead.
-5. **Press:** switches don't show the press layer. Instead, while the pointer is held down the thumb stretches by 4px (from 24px to 28px wide) towards the side it will travel to, keeping its other edge in place: an off thumb grows to the right, an on thumb grows to the left. The switch only toggles once the pointer is released, at which point the thumb slides across and shrinks back to 24px in one movement. If the pointer is released away from the switch, the thumb shrinks back where it is and the switch doesn't toggle. Stretching and shrinking use movement timing. The keyboard (Space or Enter) toggles straight away without stretching.
+5. **Press:** switches don't show the press layer. Instead, while the pointer is held down the thumb stretches 4px wider towards the side it will travel to, keeping its other edge in place: an off thumb grows to the right, an on thumb grows to the left. The switch only toggles once the pointer is released, at which point the thumb slides across and shrinks back to its resting width in one movement. If the pointer is released away from the switch, the thumb shrinks back where it is and the switch doesn't toggle. Stretching and shrinking use movement timing. The keyboard (Space or Enter) toggles straight away without stretching.
 6. **Focus:** keyboard focus shows the focus indicator (see _Focus & State.md_).
 7. **Disabled:** the whole switch is shown at 50% opacity and doesn't respond.
 
@@ -137,7 +137,7 @@ Each option in a segmented control may have a label composed of 1-2 words, typic
 
 #### Segmented Control States
 
-The control is a 34px pill of Dark Thin Glass with 2px of padding. Its segments are 30px pills of equal width, sized to the longest label, each with 12px either side of its label. Labels use the Label text style in Dark.
+The control and its segments are drawn as in _Inputs-Segmented Control.sketchframe_ and _Inputs-Segmented Control Option.sketchframe_. Segments are of equal width, sized to the longest label.
 
 1. **Selected:** the segment sits on a Dark pill and its label turns White. When the selection changes, the pill slides to the new segment over the movement duration (150ms; see _Buttons.md — Prominent Style_) with the curve `cubic-bezier(0.215, 0.61, 0.355, 1)`. Labels change color by masking rather than by fading: wherever the pill covers a label, part-way through the slide included, that part of the label is White.
 2. **Hover:** unselected segments subscribe to the hover interaction animation, adding a Dark Thin Glass layer.

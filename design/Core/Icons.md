@@ -4,7 +4,7 @@ Oganesson doesn't ship its own icon set. [Lucide](https://lucide.dev) is the def
 
 ## Sizing
 
-Icons are drawn in a square box. The default size is 16px, the size the Sketch files use for button icons. Standard inputs use 16px icons too; the select input's chevron is 14px. Components may set a different size for their context; developers can override it per icon.
+Icons are drawn in a square box, sized to fit their component: each component's Sketchframe shows the size its icons take, and an icon placed in it is fitted to that size. Developers can override the size per icon.
 
 ## Color
 

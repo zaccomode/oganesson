@@ -16,7 +16,7 @@ Required fields should display a small red asterisk immediately to the right of 
 
 Fields may optionally contain an icon that can be used to identify or beautify the field. Where an icon is in use, the input contained within the field should not have an icon. Forms should not have fields that use icons interchangeably: in a given, all fields must contain an icon, or none should.
 
-On wide layouts the label and description sit 4px in from the group's edge. Without a description, the label is centred vertically on the input; with one, the row aligns to the top and the label sits 4px down so it lines up with the input's text. An icon sits 8px before the label and lines up with it.
+On wide layouts, a field without a description centres its label vertically on the input; with a description, the row aligns to the top and the label lines up with the input's text. An icon sits before the label and lines up with it. _Forms-Form Field.sketchframe_ shows every combination of required, description and icon, with their spacing.
 
 When a field is narrower than 400px (on phones, or inside a narrow sheet), the label and description move above the input, 8px apart, and the input takes the field's full width. Fixed-width inputs such as a switch stay to the right of their label at every width. Implementations should respond to the field's own width (a container query) rather than the viewport's, so a form adapts wherever it's placed.
 
@@ -32,7 +32,7 @@ _See also: Form Exploration.sketchframe_
 
 Form groups may contain both form fields and display-only content that may be used to help convey the value or output of the fields that group contains.
 
-A group's body has a Background 2 (Acrylic) fill, 16px smooth corners and 8px of padding, with 8px between the items it contains. Every item in a group (fields, buttons and display-only content alike) is separated from the next by a 1px Dark Thick Glass horizontal line, 8px from each. A group's title is a Subtitle, 4px above the body, and names the group for assistive technology. Groups are 16px apart.
+Every item in a group (fields, buttons and display-only content alike) is separated from the next by a horizontal line. A group's title is a Subtitle above the body, and names the group for assistive technology. The groups' fill, shape, padding, separators and spacing are in _Form Exploration.sketchframe_.
 
 Fields can depend on others, such as a nickname field that only applies while a "Use a nickname" switch is on. Show such a field directly after the field it depends on, in the same group, and only while it applies, rather than disabling it. It appears and disappears with the reveal motion (see _Animations.md — Reveal Motion_), and its separator line comes and goes with it.
 

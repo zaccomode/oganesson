@@ -18,13 +18,13 @@ Where the operating system offers a system-native dialog modal (e.g. iOS' dialog
 
 _See also: Dialog Modal.sketchframe_
 
-A dialog modal is 400px wide and as tall as its content, with smooth 22px corners and 16px of padding, and 16px between its three rows:
+A dialog modal is a fixed width and as tall as its content, with three rows. Its size, shape, padding and spacing are in _Dialog Modal.sketchframe_:
 
 1. **Header:** the title (Title style) beside a subtle close button in the top-right corner. The close button does the same as the cancellation action. Dialogs with no default cancellation can leave it out.
 2. **Description:** in the Label style.
-3. **Actions:** aligned to the right, 8px apart: the subtle cancellation action, then the prominent confirmation action.
+3. **Actions:** aligned to the right: the subtle cancellation action, then the prominent confirmation action.
 
-The dialog uses the elevated Acrylic style: Background 2 (Acrylic) with a 10px background blur, the elevated drop shadow and a white inner highlight (1px down, 6px blur), like menus. The arrow keys move between its actions in either direction, wrapping at the ends.
+The dialog uses the elevated Acrylic style, like menus. The arrow keys move between its actions in either direction, wrapping at the ends.
 
 ## Sheet Modals
 
@@ -44,11 +44,11 @@ Sheet modals may also be used to display static content, in which case the actio
 
 _See also: Sheet Modal.sketchframe_
 
-A sheet has smooth 22px corners, a Background 1 fill, the elevated drop shadow and the white inner highlight. Its header and footer are 62px bars (16px of padding around 30px controls) laid over the content, each with the scroll edge effect (see _Scroll Edge Effect.md_) facing the content:
+A sheet has a Background 1 fill rather than acrylic. Its header and footer are bars laid over the content, each with the scroll edge effect (see _Scroll Edge Effect.md_) facing the content. The sheet's shape, shadows and bars are in _Sheet Modal.sketchframe_:
 
-1. **Header:** the title (Title style), with a subtle close button in the top-right corner, 16px apart.
+1. **Header:** the title (Title style), with a subtle close button in the top-right corner.
 2. **Content:** 16px from the sides of the sheet, starting below the header and able to scroll clear of the footer. Without a footer, the content ends 16px from the bottom. The content's scrollbar runs between the header and footer rather than under them, and a control scrolled into view (for example by Tab) stops clear of both bars.
-3. **Footer:** the tertiary action on the far left, then the secondary and primary actions on the right, 8px apart.
+3. **Footer:** the tertiary action on the far left, then the secondary and primary actions on the right.
 
 When a sheet opens, the first control in its content takes focus. If there is none, static content that scrolls takes focus so the keyboard can scroll it; otherwise the sheet itself does, so no control shows a focus ring until the keyboard moves. Focus then moves through the content, the footer actions from left to right, and the close button, and stays within the sheet.
 
@@ -58,7 +58,7 @@ When a sheet opens, the first control in its content takes focus. If there is no
 
 ### The Background
 
-Behind either type of modal, the page is dimmed with 23.9% black (`rgba(0,0,0,0.239)`). Behind a sheet modal it is also blurred by 8px; behind a dialog modal it isn't blurred. Modals sit above the page but below menus, select menus and tooltips, so those opened from inside a modal show above it.
+Behind either type of modal, the page is dimmed, with the _Modals/Modal Backdrop_ style in the Sketchframes. Behind a sheet modal it is also blurred by 8px (the Sketchframe's backdrop has no blur); behind a dialog modal it isn't blurred. Modals sit above the page but below menus, select menus and tooltips, so those opened from inside a modal show above it.
 
 ### Pressing the Background
 
