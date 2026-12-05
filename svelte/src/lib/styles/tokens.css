@@ -87,6 +87,17 @@
 	--og-duration-reveal-out: 150ms;
 	--og-ease-reveal-out: cubic-bezier(0.645, 0.045, 0.355, 1);
 
+	/* Text motion (Animations.md, Text Motion): changing text blurs and
+	   fades out as the new text sharpens and fades in, word by word or character
+	   by character, each a short stagger after the one before. */
+	--og-duration-text-in: 300ms;
+	--og-ease-text-in: cubic-bezier(0.215, 0.61, 0.355, 1);
+	--og-duration-text-out: 300ms;
+	--og-ease-text-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+	--og-stagger-text-word: 30ms;
+	--og-stagger-text-character: 15ms;
+	--og-shift-text: 0.3em;
+
 	/* The dimmed background behind modals: a quick fade in, a longer one out (Modals.md). */
 	--og-duration-backdrop-in: 200ms;
 	--og-duration-backdrop-out: 300ms;
@@ -102,6 +113,10 @@
 		--og-duration-menu-out: 0ms;
 		--og-duration-reveal-in: 0ms;
 		--og-duration-reveal-out: 0ms;
+		--og-duration-text-in: 0ms;
+		--og-duration-text-out: 0ms;
+		--og-stagger-text-word: 0ms;
+		--og-stagger-text-character: 0ms;
 		--og-duration-backdrop-in: 0ms;
 		--og-duration-backdrop-out: 0ms;
 	}

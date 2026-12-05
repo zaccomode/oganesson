@@ -1,12 +1,12 @@
 <!--
 @component
-Text that animates when it changes (design/Core/Animations.md: Text Motion,
-draft). The old text blurs and fades out as it travels one way, and the new
-text sharpens and fades in from the other, using the menu motion's timing. Set
-`by` to animate word by word (the default) or character by character; each
-word or character follows the one before it by a short stagger. Words or
-characters at the start that haven't changed stay still, so a counter only
-animates the digits that change.
+Text that animates when it changes (design/Core/Animations.md: Text Motion).
+The old text blurs, fades and lifts away while the new text sharpens and fades
+in from below, timed by the `--og-*-text-*` tokens. Set `by` to animate word
+by word (the default) or character by character; each word or character
+follows the one before it by a short stagger. Words or characters at the start
+that haven't changed stay still, so a counter only animates the digits that
+change. `direction="down"` reverses the travel.
 
 It renders inline, so put it inside `<Text>` or any other text. Screen readers
 read the current text as one piece; add `aria-live` if a change should be
@@ -89,21 +89,37 @@ it's removed.
 		];
 	});
 
-	/** Removes an old version once its exit has finished. */
-	function exit(id: number) {
+	/** Calls `done` once every animation inside the node has finished, unless the node goes first. */
+	function afterAnimations(done: () => void) {
 		return (node: HTMLElement) => {
-			const finished = node.getAnimations({ subtree: true }).map((a) => a.finished);
 			let live = true;
+			const finished = node.getAnimations({ subtree: true }).map((a) => a.finished);
 			void Promise.all(finished)
 				.catch(() => {})
 				.then(() => {
-					if (live) layers = layers.filter((layer) => layer.id !== id);
+					if (live) done();
 				});
 			return () => {
 				live = false;
 			};
 		};
 	}
+
+	/** Removes an old version once it has left. */
+	const remove = (id: number) =>
+		afterAnimations(() => (layers = layers.filter((layer) => layer.id !== id)));
+
+	/**
+	 * Settles the new version once it has arrived, taking its animations off.
+	 * WebKit can keep drawing a finished blur, so nothing is left holding a filter.
+	 */
+	const settle = (id: number) =>
+		afterAnimations(
+			() =>
+				(layers = layers.map((layer) =>
+					layer.id === id && layer.phase === 'in' ? { ...layer, phase: 'still' } : layer
+				))
+		);
 
 	/** With `animateOut`, plays the exit on every segment before the text is removed. */
 	function leave(node: HTMLElement) {
@@ -139,7 +155,11 @@ it's removed.
 			class="og-text-transition-layer"
 			data-phase={layer.phase}
 			aria-hidden="true"
-			{@attach layer.phase === 'out' ? exit(layer.id) : undefined}
+			{@attach layer.phase === 'out'
+				? remove(layer.id)
+				: layer.phase === 'in'
+					? settle(layer.id)
+					: undefined}
 		>
 			{#each layer.segments as segment, i (i)}
 				{#if isSpace(segment)}{segment}{:else}<span
@@ -164,23 +184,18 @@ it's removed.
 		display: inline-grid;
 		max-width: 100%;
 		vertical-align: bottom;
-		/* How far text travels, and the delay between one segment and the next. */
-		--og-text-shift: 0.3em;
-		--og-text-stagger: 30ms;
+		/* How far text travels (new text comes from below when it rises up). */
+		--og-text-shift: var(--og-shift-text);
+		/* The delay between one segment and the next. */
+		--og-text-stagger: var(--og-stagger-text-word);
 	}
 
 	.og-text-transition[data-by='character'] {
-		--og-text-stagger: 15ms;
+		--og-text-stagger: var(--og-stagger-text-character);
 	}
 
 	.og-text-transition[data-direction='down'] {
-		--og-text-shift: -0.3em;
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.og-text-transition {
-			--og-text-stagger: 0ms;
-		}
+		--og-text-shift: calc(-1 * var(--og-shift-text));
 	}
 
 	/* The text for assistive tech, read once instead of segment by segment. */
@@ -208,22 +223,28 @@ it's removed.
 	.og-text-transition-segment {
 		display: inline-block;
 		white-space: pre;
+		animation-delay: calc(var(--og-text-index) * var(--og-text-stagger));
 	}
 
 	/*
-	 * Text motion: entering text sharpens from a 4px blur and fades in as it
-	 * travels into place; leaving text does the reverse, carrying on the same
-	 * way. Menu timing: 200ms ease-out-cubic in, 150ms ease-in-out out.
+	 * Entering text sharpens from a 4px blur and fades in as it travels into
+	 * place; leaving text does the reverse, carrying on the same way. Entering
+	 * holds its start through the stagger delay; leaving holds its end until the
+	 * version is removed.
 	 */
 	.og-text-transition-layer[data-phase='in'] > .og-text-transition-segment:not([data-keep]) {
-		animation: og-text-in var(--og-duration-menu-in) var(--og-ease-menu-in) both;
-		animation-delay: calc(var(--og-text-index) * var(--og-text-stagger));
+		animation-name: og-text-in;
+		animation-duration: var(--og-duration-text-in);
+		animation-timing-function: var(--og-ease-text-in);
+		animation-fill-mode: backwards;
 	}
 
 	.og-text-transition-layer[data-phase='out'] > .og-text-transition-segment:not([data-keep]),
-	.og-text-transition[data-leaving] .og-text-transition-segment {
-		animation: og-text-out var(--og-duration-menu-out) var(--og-ease-menu-out) both;
-		animation-delay: calc(var(--og-text-index) * var(--og-text-stagger));
+	.og-text-transition[data-leaving] .og-text-transition-layer > .og-text-transition-segment {
+		animation-name: og-text-out;
+		animation-duration: var(--og-duration-text-out);
+		animation-timing-function: var(--og-ease-text-out);
+		animation-fill-mode: forwards;
 	}
 
 	/* Unchanged segments are drawn by the new version; the old one hides them. */
@@ -231,7 +252,9 @@ it's removed.
 		visibility: hidden;
 	}
 
-	.og-text-transition[data-leaving] .og-text-transition-segment[data-keep] {
+	.og-text-transition[data-leaving]
+		.og-text-transition-layer[data-phase='out']
+		> .og-text-transition-segment[data-keep] {
 		visibility: visible;
 	}
 

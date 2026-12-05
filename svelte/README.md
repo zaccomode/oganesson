@@ -124,7 +124,7 @@ Wrap your app in `<TooltipProvider>` so icon-button tooltips share timing: 500ms
 <TextTransition text={count.toLocaleString()} by="character" direction="down" />
 ```
 
-`<TextTransition>` animates text that changes: the old text blurs and fades out as the new text sharpens and fades in, word by word (`by="word"`, the default) or character by character (`by="character"`). Unchanged words or characters at the start stay still. `direction` is `up` (the default) or `down`. Set `animateIn` or `animateOut` to also animate it when it first shows or is removed. It's a draft (see _Animations.md — Text Motion_).
+`<TextTransition>` animates text that changes: the old text blurs, fades and lifts away as the new text sharpens and fades in from below, word by word (`by="word"`, the default) or character by character (`by="character"`, best for numbers). Words or characters at the start that haven't changed stay still. `direction="down"` reverses the travel, for values that go down. It doesn't animate when it first shows or when it's removed unless you set `animateIn` or `animateOut`. Screen readers read the whole text; add `aria-live` to announce changes. Timing comes from the `--og-duration-text-*`, `--og-ease-text-*`, `--og-stagger-text-*` and `--og-shift-text` tokens (see _Animations.md — Text Motion_).
 
 ### Forms
 

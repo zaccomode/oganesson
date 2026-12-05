@@ -81,15 +81,65 @@ With reduced motion, the content appears and disappears instantly. If the conten
 
 ## Text Motion
 
-_Draft: the details are still being explored before a final spec._
+Text that changes while it's on screen, such as a status label, a button's label or a counter, animates from its old version to its new one instead of swapping instantly. The old text leaves while the new text arrives in the same place, one word or one character at a time, so the eye follows the change instead of catching a flicker.
 
-Text that changes during its lifetime, such as a status label or a counter, animates between its old and new versions instead of swapping instantly. It uses the menu motion's blur and fade, travelling vertically: the old text fades out, blurs to 4px and moves 0.3em up, while the new text fades in, sharpens from a 4px blur and rises 0.3em into place. Text can travel the other way, dropping down instead, which suits a value that counts down or a list that moves backwards.
+### Motion
 
-The text animates word by word or character by character, each word or character starting a little after the one before it (30ms between words, 15ms between characters). Words or characters at the start that haven't changed stay still, so a counter going from 1,234 to 1,235 only animates the last digit.
+Each word or character uses the same blur and fade as menus, travelling vertically:
 
-| Phase          | Duration | Curve                                                       |
-| -------------- | -------- | ----------------------------------------------------------- |
-| New text (in)  | 200ms    | `cubic-bezier(0.215, 0.61, 0.355, 1)`, a cubic ease-out     |
-| Old text (out) | 150ms    | `cubic-bezier(0.645, 0.045, 0.355, 1)`, a cubic ease-in-out |
+- **Leaving:** the old text fades out, blurs to 4px and moves 0.3em up.
+- **Arriving:** the new text fades in, sharpens from a 4px blur and rises 0.3em into place from below.
 
-By default text only animates when it changes, not when it first appears or when it's removed; either can be turned on. With reduced motion, the text changes instantly. Screen readers read the current text as a whole, never word by word.
+Both happen at once, so the old text appears to lift away as the new text rises up behind it. The distance is in ems, so it scales with the text's size.
+
+| Phase          | Duration | Curve                                                   |
+| -------------- | -------- | ------------------------------------------------------- |
+| New text (in)  | 300ms    | `cubic-bezier(0.215, 0.61, 0.355, 1)`, a cubic ease-out |
+| Old text (out) | 300ms    | `cubic-bezier(0.215, 0.61, 0.355, 1)`, a cubic ease-out |
+
+The opacity, blur and movement share the same timing, so they move together.
+
+### Words and Characters
+
+Text animates word by word or character by character, and each word or character starts a little after the one before it, so the change ripples from start to end.
+
+| Unit      | Stagger | Use for                                                              |
+| --------- | ------- | -------------------------------------------------------------------- |
+| Word      | 30ms    | Labels and sentences, such as _Saving…_ becoming _All changes saved_ |
+| Character | 15ms    | Numbers, codes and single words, such as a counter or a timer        |
+
+Word is the default. Spaces between words never animate. Characters are whole graphemes, so accented letters and emoji move as one.
+
+The stagger counts from the first word or character that changes, so the ripple starts where the change does rather than waiting on text that stays put.
+
+### Unchanged Text
+
+Words or characters at the start of the text that are the same in both versions stay still and sharp, and only what comes after them animates. A counter going from 1,234 to 1,235 only animates the last digit, and _Saving changes_ becoming _Saving draft_ only animates _draft_. Matching only applies from the start: a word that appears in both versions but after the first difference still animates.
+
+### Direction
+
+Text rises up by default. It can drop down instead, with the old text leaving downwards and the new text arriving from above. Use down for a value that decreases or a sequence that moves backwards, such as a counter counting down, so the direction of the motion matches the direction of the change.
+
+### Interruptions
+
+If the text changes again before the last change has finished, the version that was arriving starts leaving straight away, and the newest version arrives as usual. (Currently a word that was only part-way in shows fully for a frame before it leaves; ideally it would leave from wherever it had got to.) Any number of old versions can be leaving at once; each is removed once it has faded out.
+
+### Appearing and Disappearing
+
+By default the text only animates when it changes: it appears instantly the first time it's shown, and disappears instantly when it's removed. Either can be turned on separately, in which case the text arrives or leaves with the same motion and stagger as a change, and on removal it stays in place until it has left.
+
+### Size
+
+The text takes up as much room as the widest version on screen. While an old version is leaving, the space can only grow, so nothing around it jumps mid-animation; once the old version has gone, the space snaps to fit the new text.
+
+### Accessibility
+
+Screen readers read the current text as a whole, never word by word or character by character, and never the leaving versions. Changes aren't announced by default; announce them with a live region where the change matters, such as a save status.
+
+With reduced motion, the text changes instantly and there's no stagger.
+
+### Implementation Notes
+
+- Every version of the text sits in the same place, stacked, and each word or character is its own element so it can move and blur on its own.
+- Once the new text has arrived, take its animations off entirely rather than holding the final frame. WebKit can keep drawing a finished filter, so text held at `blur(0px)` can stay blurred.
+- Old versions are hidden from assistive tech and can't be selected or clicked while they leave.

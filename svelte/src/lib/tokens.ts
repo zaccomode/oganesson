@@ -74,6 +74,13 @@ export const motion = {
 	easeRevealIn: 'cubic-bezier(0.215, 0.61, 0.355, 1)',
 	revealOutMs: 150,
 	easeRevealOut: 'cubic-bezier(0.645, 0.045, 0.355, 1)',
+	/** Text that changes: each word or character blurs and fades out, and in, after a short stagger. */
+	textInMs: 300,
+	easeTextIn: 'cubic-bezier(0.215, 0.61, 0.355, 1)',
+	textOutMs: 300,
+	easeTextOut: 'cubic-bezier(0.215, 0.61, 0.355, 1)',
+	textStaggerWordMs: 30,
+	textStaggerCharacterMs: 15,
 	/** The dimmed background behind modals fades in quickly, and out more slowly. */
 	backdropInMs: 200,
 	backdropOutMs: 300

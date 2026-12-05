@@ -15,7 +15,7 @@
 			docs: {
 				description: {
 					component:
-						'Draft text motion: text that changes during its lifetime blurs and fades out one way while the new text sharpens and fades in from the other, word by word or character by character, with the menu timing. Words or characters at the start that stay the same stay still. Animating on first show (`animateIn`) and on removal (`animateOut`) is off by default.'
+						'Text that changes blurs, fades and lifts away while the new text sharpens and fades in from below, word by word or character by character, each a short stagger after the last. Words or characters at the start that stay the same stay still, so a counter only moves the digits that change. Use `direction="down"` for values that go down. Animating on first show (`animateIn`) and on removal (`animateOut`) is off by default. Timing comes from the text motion tokens; see Animations.md, Text Motion.'
 				}
 			}
 		}
@@ -72,8 +72,14 @@
 			true
 		);
 
-		// The old version is removed once it has left.
-		await waitFor(() => expect(layers(root).length).toBe(1));
+		// The old version is removed once it has left, and the new one settles with
+		// no animation left on it, so nothing holds a blur.
+		await waitFor(() => {
+			if (layers(root).length !== 1 || segments(root, 'still').length !== 2) {
+				throw new Error('Not settled yet');
+			}
+		});
+		await expect(animated(segments(root, 'still'))).toEqual([]);
 		demo.index = 0;
 	}}
 >
