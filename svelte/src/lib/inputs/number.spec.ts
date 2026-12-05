@@ -53,6 +53,18 @@ describe('parseNumber', () => {
 		expect(parseNumber('1234', 'en-US')).toBe(1234);
 		expect(parseNumber('- 5', 'en-US')).toBe(-5);
 		expect(parseNumber('.5', 'en-US')).toBe(0.5);
+		expect(parseNumber('1,234,567', 'en-IN')).toBe(1234567);
+	});
+
+	it('reads a typed "." as the decimal point where it is not grouping', () => {
+		expect(parseNumber('1.5', 'fr-FR')).toBe(1.5);
+		expect(parseNumber('1 234.5', 'fr-FR')).toBe(1234.5);
+		expect(parseNumber('1,5.2', 'fr-FR')).toBeNaN();
+	});
+
+	it("reads the locale's own digits", () => {
+		const n = formatNumber(1234.5, 1, 'ar-EG');
+		expect(parseNumber(n, 'ar-EG')).toBe(1234.5);
 	});
 
 	it('rejects misplaced grouping separators instead of joining the digits', () => {
@@ -63,6 +75,8 @@ describe('parseNumber', () => {
 		expect(parseNumber('1 5', 'en-US')).toBeNaN();
 		expect(parseNumber('1,234.5,6', 'en-US')).toBeNaN();
 		expect(parseNumber('1,2345', 'en-US')).toBeNaN();
+		expect(parseNumber('1G234', 'en-US')).toBeNaN();
+		expect(parseNumber('1\u0000234', 'en-US')).toBeNaN();
 	});
 
 	it('returns NaN for anything else', () => {
@@ -86,6 +100,11 @@ describe('nudgeValue', () => {
 		expect(nudgeValue(1, 1, 0.5, rules)).toBe(2);
 		expect(nudgeValue(2, -1, 0.25, rules)).toBe(1);
 		expect(nudgeValue(2, 1, 0.25, rules)).toBe(3);
+	});
+
+	it('never gives negative zero', () => {
+		expect(Object.is(nudgeValue(-1, 1, 0.5, { min: -10, max: 10, decimals: 0 }), 0)).toBe(true);
+		expect(Object.is(limit(-0.4, { min: -10, max: 10, decimals: 0 }), 0)).toBe(true);
 	});
 
 	it('stays within the limits', () => {

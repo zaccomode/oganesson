@@ -12,7 +12,9 @@ anything that isn't a number puts the last value back. Grouping separators are
 only accepted where the locale puts them, so "2,50" in en-US is rejected
 rather than read as 250.
 
-Set `nudge` to show − and + controls that move the value by `step`. The arrow
+Set `nudge` to show − and + controls that move the value by `step` (or by one
+unit of precision, when `step` is finer than `decimals` and rounding would
+otherwise leave the value where it was). The arrow
 keys always nudge by `step`, Page Up and Page Down by ten steps, and Home and
 End go to `min` and `max`.
 
