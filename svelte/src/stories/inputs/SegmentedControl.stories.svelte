@@ -91,6 +91,14 @@
 			);
 		}
 		await expect(getComputedStyle(segs[1]).color).toBe('rgb(33, 37, 43)');
+		// No press layer on any segment.
+		for (const seg of segs) {
+			await expect(getComputedStyle(seg, '::after').backgroundColor).toBe('rgba(0, 0, 0, 0)');
+		}
+		// The slide uses its own ease-out-cubic curve.
+		await expect(getComputedStyle(selection).transitionTimingFunction).toBe(
+			'cubic-bezier(0.215, 0.61, 0.355, 1)'
+		);
 		// Label colours change by masking, not by transitioning colour.
 		await expect(getComputedStyle(segs[0]).transitionProperty).not.toContain('color');
 		await expect(

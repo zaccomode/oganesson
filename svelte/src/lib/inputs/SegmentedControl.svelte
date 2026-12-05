@@ -160,8 +160,8 @@ The arrow keys move between segments and select as they go, like radio buttons.
 	}
 
 	/* Segments: a 14px label with 12px either side (Inputs-Segmented Control
-	   Option.sketchframe). Hover adds thin glass and press thick glass, as on a
-	   subtle button. */
+	   Option.sketchframe). Hover adds thin glass; there's no press layer, as the
+	   sliding pill already answers a press. */
 	.og-segmented-control :global(.og-segmented-control-option) {
 		appearance: none;
 		box-sizing: border-box;
@@ -181,6 +181,7 @@ The arrow keys move between segments and select as they go, like radio buttons.
 		cursor: pointer;
 		outline: none;
 		-webkit-tap-highlight-color: transparent;
+		--og-surface-press: transparent;
 	}
 
 	/*
@@ -204,7 +205,8 @@ The arrow keys move between segments and select as they go, like radio buttons.
 				)
 				0 calc(100% * var(--og-segment-index) / var(--og-segment-count)) round 15px
 		);
-		transition: clip-path var(--og-duration-movement) var(--og-ease-movement);
+		/* Its own curve, an ease-out-cubic, rather than the shared movement curve. */
+		transition: clip-path var(--og-duration-movement) cubic-bezier(0.215, 0.61, 0.355, 1);
 	}
 
 	.og-segmented-control :global(.og-segmented-control-selection > span) {
@@ -222,12 +224,11 @@ The arrow keys move between segments and select as they go, like radio buttons.
 		text-overflow: ellipsis;
 	}
 
-	/* The selected segment (drawn by the selection layer above) has no hover or
-	   press of its own, since choosing it again does nothing. */
+	/* The selected segment (drawn by the selection layer above) has no hover of
+	   its own, since choosing it again does nothing. */
 	.og-segmented-control :global(.og-segmented-control-option[data-state='checked']) {
 		cursor: default;
 		--og-surface-hover: transparent;
-		--og-surface-press: transparent;
 	}
 
 	.og-segmented-control :global(.og-segmented-control-option:disabled) {

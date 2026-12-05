@@ -139,8 +139,8 @@ Each option in a segmented control may have a label composed of 1-2 words, typic
 
 The control is a 34px pill of Dark Thin Glass with 2px of padding. Its segments are 30px pills of equal width, sized to the longest label, each with 12px either side of its label. Labels use the Label text style in Dark.
 
-1. **Selected:** the segment sits on a Dark pill and its label turns White. When the selection changes, the pill slides to the new segment using movement timing (150ms ease-out; see _Buttons.md — Prominent Style_). Labels change color by masking rather than by fading: wherever the pill covers a label, part-way through the slide included, that part of the label is White.
+1. **Selected:** the segment sits on a Dark pill and its label turns White. When the selection changes, the pill slides to the new segment over the movement duration (150ms; see _Buttons.md — Prominent Style_) with the curve `cubic-bezier(0.215, 0.61, 0.355, 1)`. Labels change color by masking rather than by fading: wherever the pill covers a label, part-way through the slide included, that part of the label is White.
 2. **Hover:** unselected segments subscribe to the hover interaction animation, adding a Dark Thin Glass layer.
-3. **Press:** unselected segments add a Dark Thick Glass layer while pressed, as on a subtle button. The selected segment has no hover or press layer, since choosing it again does nothing.
+3. **Press:** segments show no press layer; the sliding pill is the feedback. The selected segment has no hover layer either, since choosing it again does nothing.
 4. **Focus:** the control behaves as a radio group, with a single tab stop on the selected segment; the arrow keys move between segments and select them. Keyboard focus shows the focus indicator around the whole control (see _Focus & State.md_).
 5. **Disabled:** a disabled control is shown at 50% opacity and doesn't respond. A single disabled segment draws its label in Dark Secondary and can't be selected.
