@@ -78,3 +78,18 @@ Content that appears or disappears within its parent, such as a form field that 
 | Exit     | 150ms    | `cubic-bezier(0.645, 0.045, 0.355, 1)`, a cubic ease-in-out |
 
 With reduced motion, the content appears and disappears instantly. If the content is reversed partway through (the switch flipped back), it starts the other direction from where it is.
+
+## Text Motion
+
+_Draft: the details are still being explored before a final spec._
+
+Text that changes during its lifetime, such as a status label or a counter, animates between its old and new versions instead of swapping instantly. It uses the menu motion's blur and fade, travelling vertically: the old text fades out, blurs to 4px and moves 0.3em up, while the new text fades in, sharpens from a 4px blur and rises 0.3em into place. Text can travel the other way, dropping down instead, which suits a value that counts down or a list that moves backwards.
+
+The text animates word by word or character by character, each word or character starting a little after the one before it (30ms between words, 15ms between characters). Words or characters at the start that haven't changed stay still, so a counter going from 1,234 to 1,235 only animates the last digit.
+
+| Phase          | Duration | Curve                                                       |
+| -------------- | -------- | ----------------------------------------------------------- |
+| New text (in)  | 200ms    | `cubic-bezier(0.215, 0.61, 0.355, 1)`, a cubic ease-out     |
+| Old text (out) | 150ms    | `cubic-bezier(0.645, 0.045, 0.355, 1)`, a cubic ease-in-out |
+
+By default text only animates when it changes, not when it first appears or when it's removed; either can be turned on. With reduced motion, the text changes instantly. Screen readers read the current text as a whole, never word by word.

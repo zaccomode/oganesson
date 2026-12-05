@@ -117,6 +117,15 @@ Wrap your app in `<TooltipProvider>` so icon-button tooltips share timing: 500ms
 
 `<SegmentedControl>` picks one of two to five short options. Segments share the width equally, sized to the longest label; give it a width through `class` or `style` to stretch it. It's a radio group: one tab stop, with the arrow keys moving and selecting. Inside a `<FormField>` the field's label names it.
 
+### Motion
+
+```svelte
+<Text variant="label"><TextTransition text={saving ? 'Saving…' : 'Saved'} /></Text>
+<TextTransition text={count.toLocaleString()} by="character" direction="down" />
+```
+
+`<TextTransition>` animates text that changes: the old text blurs and fades out as the new text sharpens and fades in, word by word (`by="word"`, the default) or character by character (`by="character"`). Unchanged words or characters at the start stay still. `direction` is `up` (the default) or `down`. Set `animateIn` or `animateOut` to also animate it when it first shows or is removed. It's a draft (see _Animations.md — Text Motion_).
+
 ### Forms
 
 ```svelte

@@ -25,6 +25,7 @@ export { default as ScrollEdgeEffect } from './toolbars/ScrollEdgeEffect.svelte'
 export { default as Tooltip } from './tooltip/Tooltip.svelte';
 export { default as TooltipProvider } from './tooltip/TooltipProvider.svelte';
 export { default as Reveal } from './motion/Reveal.svelte';
+export { default as TextTransition } from './motion/TextTransition.svelte';
 export type {
 	ButtonAppearance,
 	ButtonColorway,
@@ -34,6 +35,7 @@ export type {
 export type { SelectOption } from './inputs/select.js';
 export type { SegmentedControlOption } from './inputs/segmented.js';
 export type { MenuAlign, MenuSide } from './menus/menu.js';
+export type { TextTransitionUnit } from './motion/text-transition.js';
 export type { SheetActionArgs } from './modals/modal.js';
 export type { ToolbarSize } from './toolbars/context.js';
 export {
