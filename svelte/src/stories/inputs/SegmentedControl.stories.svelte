@@ -13,7 +13,7 @@
 			docs: {
 				description: {
 					component:
-						'Choose exactly one of two to five options (Inputs.md), built on Bits UI’s radio group. Labels are a word or two; segments share the width equally, sized to the longest label. The selected segment’s dark pill slides between segments. Arrow keys move and select, like radio buttons.'
+						'Choose exactly one of two to five options (Inputs.md), built on Bits UI’s radio group. Labels are a word or two; segments share the width equally, sized to the longest label. The selected segment’s dark pill slides between segments, masking the labels white where it covers them. Arrow keys move and select, like radio buttons.'
 				}
 			}
 		}
@@ -59,30 +59,40 @@
 		const t = track.getBoundingClientRect();
 		const segs = options(track);
 
-		// Inputs-Segmented Control.sketchframe: a 30px pill of thin glass with 2px
-		// padding, holding equal 26px pill segments.
-		await expect(t.height).toBe(30);
-		await expect(getComputedStyle(track).borderRadius).toBe('15px');
+		// Inputs-Segmented Control.sketchframe: a 34px pill of thin glass with 2px
+		// padding, holding equal 30px pill segments.
+		await expect(t.height).toBe(34);
+		await expect(getComputedStyle(track).borderRadius).toBe('17px');
 		await expect(
 			sameColor(getComputedStyle(track).backgroundColor, colors['dark-thin-glass'])
 		).toBe(true);
 		const widths = segs.map((s) => s.getBoundingClientRect().width);
 		await expect(widths.every((w) => near(w, widths[0]))).toBe(true);
-		await expect(segs[0].getBoundingClientRect().height).toBe(26);
+		await expect(segs[0].getBoundingClientRect().height).toBe(30);
 		await expect(segs[0].getBoundingClientRect().left - t.left).toBe(2);
 		await expect(t.right - segs[4].getBoundingClientRect().right).toBe(2);
-		await expect(getComputedStyle(segs[1]).paddingLeft).toBe('8px');
+		await expect(getComputedStyle(segs[1]).padding).toBe('6px 12px');
 
-		// Selected: white label on a dark pill. Others: dark labels, thin glass on
-		// hover.
-		const indicator = track.querySelector<HTMLElement>('.og-segmented-control-indicator')!;
-		await expect(getComputedStyle(indicator).backgroundColor).toBe('rgb(33, 37, 43)');
-		const pill = indicator.getBoundingClientRect();
-		await expect(near(pill.left, segs[0].getBoundingClientRect().left)).toBe(true);
-		await expect(near(pill.width, widths[0])).toBe(true);
-		await expect(pill.height).toBe(26);
-		await expect(getComputedStyle(segs[0]).color).toBe('rgb(255, 255, 255)');
+		// Selected: a dark layer with white labels laid exactly over the segments and
+		// masked to the selected one. Others: dark labels, thin glass on hover.
+		const selection = track.querySelector<HTMLElement>('.og-segmented-control-selection')!;
+		await expect(selection.getAttribute('aria-hidden')).toBe('true');
+		await expect(getComputedStyle(selection).backgroundColor).toBe('rgb(33, 37, 43)');
+		await expect(getComputedStyle(selection).color).toBe('rgb(255, 255, 255)');
+		await expect(getComputedStyle(selection).clipPath).toMatch(/^inset\(.*round 15px\)$/);
+		const copies = [...selection.children].map((c) => c.getBoundingClientRect());
+		const labels = segs.map((s) => s.querySelector('span')!.getBoundingClientRect());
+		for (const [i, copy] of copies.entries()) {
+			await expect(near(copy.left + copy.width / 2, labels[i].left + labels[i].width / 2)).toBe(
+				true
+			);
+			await expect(near(copy.top + copy.height / 2, labels[i].top + labels[i].height / 2)).toBe(
+				true
+			);
+		}
 		await expect(getComputedStyle(segs[1]).color).toBe('rgb(33, 37, 43)');
+		// Label colours change by masking, not by transitioning colour.
+		await expect(getComputedStyle(segs[0]).transitionProperty).not.toContain('color');
 		await expect(
 			sameColor(getComputedStyle(segs[1], '::before').backgroundColor, colors['dark-thin-glass'])
 		).toBe(true);
@@ -97,18 +107,16 @@
 	asChild
 	play={async ({ canvasElement }) => {
 		const segs = options(canvasElement);
-		const indicator = canvasElement.querySelector<HTMLElement>('.og-segmented-control-indicator')!;
+		const track = canvasElement.querySelector<HTMLElement>('.og-segmented-control-track')!;
+		const selection = track.querySelector<HTMLElement>('.og-segmented-control-selection')!;
 		await expect(segs.map((s) => s.getAttribute('role'))).toEqual(Array(4).fill('radio'));
 
 		await userEvent.click(segs[2]);
 		await expect(picked.value).toBe('month');
 		await expect(segs[2].getAttribute('aria-checked')).toBe('true');
-		// The pill slides over to the chosen segment.
-		await waitFor(() =>
-			expect(
-				near(indicator.getBoundingClientRect().left, segs[2].getBoundingClientRect().left)
-			).toBe(true)
-		);
+		// The mask slides over to the chosen segment.
+		await expect(track.style.getPropertyValue('--og-segment-index')).toBe('2');
+		await waitFor(() => expect(selection.getAnimations().length).toBe(0));
 		await expect(canvasElement.querySelector('[data-testid="echo"]')!.textContent).toBe('month');
 		picked.value = 'week';
 	}}

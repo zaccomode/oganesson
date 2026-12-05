@@ -91,10 +91,6 @@ The arrow keys move between segments and select as they go, like radio buttons.
 		class="og-segmented-control-track"
 		style="--og-segment-count: {items.length}; --og-segment-index: {selectedIndex};"
 	>
-		<!-- The selected segment's dark pill, which slides between segments. -->
-		{#if selectedIndex >= 0}
-			<span class="og-segmented-control-indicator" aria-hidden="true"></span>
-		{/if}
 		{#each items as item (item.value)}
 			<RadioGroup.Item
 				value={item.value}
@@ -104,8 +100,21 @@ The arrow keys move between segments and select as they go, like radio buttons.
 				<span class="og-label">{item.label}</span>
 			</RadioGroup.Item>
 		{/each}
+		<!--
+			The selected segment: a dark copy of the segments with white labels,
+			clipped to the selected one. Moving the clip slides the pill and swaps the
+			label colours together, so a label is white exactly where the pill covers
+			it, part-way through the slide too.
+		-->
+		{#if selectedIndex >= 0}
+			<span class="og-segmented-control-selection" aria-hidden="true">
+				{#each items as item (item.value)}
+					<span class="og-label">{item.label}</span>
+				{/each}
+			</span>
+		{/if}
 	</RadioGroup.Root>
-	<FocusRing {width} {height} radius={15} />
+	<FocusRing {width} {height} radius={17} />
 </span>
 
 <style>
@@ -132,8 +141,8 @@ The arrow keys move between segments and select as they go, like radio buttons.
 	}
 
 	/*
-	 * Inputs-Segmented Control.sketchframe: a 30px pill of thin glass with 2px
-	 * padding, holding 26px pill segments of equal width. No squircle: on a pill
+	 * Inputs-Segmented Control.sketchframe: a 34px pill of thin glass with 2px
+	 * padding, holding 30px pill segments of equal width. No squircle: on a pill
 	 * smoothing has no room, as on the switch.
 	 */
 	.og-segmented-control :global(.og-segmented-control-track) {
@@ -144,28 +153,13 @@ The arrow keys move between segments and select as they go, like radio buttons.
 		grid-auto-columns: minmax(0, 1fr);
 		grid-auto-flow: column;
 		min-width: 0;
-		height: 30px;
+		height: 34px;
 		padding: 2px;
-		border-radius: 15px;
+		border-radius: 17px;
 		background-color: var(--og-color-dark-thin-glass);
 	}
 
-	/* Sits behind the segments and slides to the selected one with movement
-	   timing, like the switch's thumb. */
-	.og-segmented-control :global(.og-segmented-control-indicator) {
-		position: absolute;
-		top: 2px;
-		left: 2px;
-		width: calc((100% - 4px) / var(--og-segment-count));
-		height: 26px;
-		border-radius: 13px;
-		background-color: var(--og-color-dark);
-		pointer-events: none;
-		translate: calc(100% * var(--og-segment-index)) 0;
-		transition: translate var(--og-duration-movement) var(--og-ease-movement);
-	}
-
-	/* Segments: a 14px label with 8px either side (Inputs-Segmented Control
+	/* Segments: a 14px label with 12px either side (Inputs-Segmented Control
 	   Option.sketchframe). Hover adds thin glass and press thick glass, as on a
 	   subtle button. */
 	.og-segmented-control :global(.og-segmented-control-option) {
@@ -175,11 +169,11 @@ The arrow keys move between segments and select as they go, like radio buttons.
 		align-items: center;
 		justify-content: center;
 		min-width: 0;
-		height: 26px;
+		height: 30px;
 		margin: 0;
-		padding: 4px 8px;
+		padding: 6px 12px;
 		border: 0;
-		border-radius: 13px;
+		border-radius: 15px;
 		font: inherit;
 		font-family: var(--og-font-sans);
 		color: var(--og-color-dark);
@@ -187,7 +181,40 @@ The arrow keys move between segments and select as they go, like radio buttons.
 		cursor: pointer;
 		outline: none;
 		-webkit-tap-highlight-color: transparent;
-		transition: color var(--og-duration-movement) var(--og-ease-movement);
+	}
+
+	/*
+	 * Laid over the segments with the same grid, so its labels sit exactly on
+	 * theirs, and clipped to the selected column. The clip moves with movement
+	 * timing, like the switch's thumb.
+	 */
+	.og-segmented-control :global(.og-segmented-control-selection) {
+		position: absolute;
+		inset: 2px;
+		display: grid;
+		grid-auto-columns: minmax(0, 1fr);
+		grid-auto-flow: column;
+		background-color: var(--og-color-dark);
+		color: var(--og-color-white);
+		pointer-events: none;
+		clip-path: inset(
+			0
+				calc(
+					100% * (var(--og-segment-count) - var(--og-segment-index) - 1) / var(--og-segment-count)
+				)
+				0 calc(100% * var(--og-segment-index) / var(--og-segment-count)) round 15px
+		);
+		transition: clip-path var(--og-duration-movement) var(--og-ease-movement);
+	}
+
+	.og-segmented-control :global(.og-segmented-control-selection > span) {
+		box-sizing: border-box;
+		min-width: 0;
+		padding: 6px 12px;
+		overflow: hidden;
+		text-align: center;
+		text-overflow: ellipsis;
+		white-space: nowrap;
 	}
 
 	.og-segmented-control :global(.og-segmented-control-option > span) {
@@ -195,10 +222,9 @@ The arrow keys move between segments and select as they go, like radio buttons.
 		text-overflow: ellipsis;
 	}
 
-	/* The selected segment: white on the dark pill, with no hover or press of
-	   its own, since choosing it again does nothing. */
+	/* The selected segment (drawn by the selection layer above) has no hover or
+	   press of its own, since choosing it again does nothing. */
 	.og-segmented-control :global(.og-segmented-control-option[data-state='checked']) {
-		color: var(--og-color-white);
 		cursor: default;
 		--og-surface-hover: transparent;
 		--og-surface-press: transparent;
