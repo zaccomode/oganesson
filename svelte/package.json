@@ -1,6 +1,6 @@
 {
 	"name": "oganesson-svelte",
-	"version": "0.6.0",
+	"version": "0.7.0",
 	"description": "Svelte implementation of the Oganesson design system, built on Bits UI.",
 	"keywords": [
 		"svelte",
