@@ -63,9 +63,9 @@ Placeholders in number inputs should always be the "recommended" number of digit
 
 #### Number Input Behavior
 
-The value is shown with the locale's digit grouping (e.g. 1,234). While someone types, the field shows exactly what they typed; when it loses focus or they press Enter, the text is read as a number, rounded to the allowed precision and kept within the minimum and maximum, then shown formatted again. Text that isn't a number puts the last value back, and an empty field has no value.
+The value is shown with the locale's digit grouping (e.g. 1,234). While someone types, the field shows exactly what they typed; when it loses focus or they press Enter, the text is read as a number, rounded to the allowed precision and kept within the minimum and maximum, then shown formatted again. Text that isn't a number puts the last value back, and an empty field has no value. Grouping separators (and spaces) are only accepted where the locale places them, so a misplaced one, such as "2,50" in a locale that groups with commas, counts as not a number rather than being read as 250.
 
-The Up and Down arrow keys always nudge the value by the nudge amount, whether or not nudge controls are shown; Page Up and Page Down nudge by ten times that, and Home and End jump to the minimum and maximum. Nudging an empty field starts from 0 (or the nearest limit).
+The Up and Down arrow keys always nudge the value by the nudge amount, whether or not nudge controls are shown; Page Up and Page Down nudge by ten times that, and Home and End jump to the minimum and maximum. Nudging an empty field starts from 0 (or the nearest limit). A nudge always moves the value: when the nudge amount is finer than the allowed precision, the value moves to the next allowed value in that direction instead of rounding back to where it was.
 
 **Nudge controls** sit on the right of the field: a − and a + small subtle icon button (see _Buttons.md_) either side of a short divider, laid out as in _Inputs-Number Input.sketchframe_. They take no keyboard focus, as the arrow keys do the same job, and clicking them leaves focus where it was. Each control is disabled once the value reaches the limit it moves towards.
 

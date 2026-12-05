@@ -27,6 +27,7 @@
 	const nudging = $state<{ value: number | null }>({ value: 8 });
 	const keys = $state<{ value: number | null }>({ value: 50 });
 	const decimal = $state<{ value: number | null }>({ value: null });
+	const fine = $state<{ value: number | null }>({ value: 1 });
 
 	const ringOpacity = (root: Element) =>
 		getComputedStyle(root.querySelector('.og-focus-ring')!).opacity;
@@ -307,6 +308,11 @@
 		await expect(input.value).toBe('1,234.57');
 		await userEvent.keyboard('{ArrowUp}');
 		await expect(decimal.value).toBe(1234.82);
+		// A misplaced grouping separator isn't read as 250: the last value comes back.
+		await userEvent.clear(input);
+		await userEvent.type(input, '2,50{Enter}');
+		await expect(decimal.value).toBe(1234.82);
+		await expect(input.value).toBe('1,234.82');
 		input.blur();
 		decimal.value = null;
 	}}
@@ -322,6 +328,31 @@
 		width={150}
 		placeholder="0,000.00..."
 		aria-label="Price"
+	/>
+</Story>
+
+<Story
+	name="Step finer than decimals"
+	asChild
+	play={async ({ canvasElement }) => {
+		const input = canvasElement.querySelector<HTMLInputElement>('input')!;
+		input.focus();
+		// Rounding to whole numbers would take 0.5 back to 1; the nudge moves anyway.
+		await userEvent.keyboard('{ArrowDown}');
+		await expect(fine.value).toBe(0);
+		await userEvent.keyboard('{ArrowUp}{ArrowUp}');
+		await expect(fine.value).toBe(2);
+		input.blur();
+		fine.value = 1;
+	}}
+>
+	<NumberInput
+		bind:value={fine.value}
+		min={0}
+		max={10}
+		step={0.5}
+		width={100}
+		aria-label="Servings"
 	/>
 </Story>
 
