@@ -54,18 +54,22 @@
 		).toBe(true);
 		await expect(getComputedStyle(field('subtle')).backgroundColor).toBe('rgba(0, 0, 0, 0)');
 
-		// Icon: 12px, secondary at rest, dark while focused.
+		const input = field('default-icon').querySelector('input')!;
+
+		// Icon: 16px, secondary at rest, dark while focused.
 		const icon = field('default-icon').querySelector<HTMLElement>('.og-icon')!;
-		await expect(icon.getBoundingClientRect().width).toBe(12);
+		await expect(icon.getBoundingClientRect().width).toBe(16);
+		await expect(
+			input.getBoundingClientRect().left - field('default-icon').getBoundingClientRect().left
+		).toBe(30);
 		await expect(sameColor(getComputedStyle(icon).color, colors['dark-secondary'])).toBe(true);
 
-		const input = field('default-icon').querySelector('input')!;
 		await expect(
 			sameColor(getComputedStyle(input, '::placeholder').color, colors['dark-secondary'])
 		).toBe(true);
 
-		// Focus shows the focus border, with the inner line only on the default style.
-		// No press layer: focusing the field is feedback enough.
+		// Focus shows the focus line. No press layer: focusing the field is feedback
+		// enough.
 		await expect(getComputedStyle(field('default'), '::after').backgroundColor).toBe(
 			'rgba(0, 0, 0, 0)'
 		);
@@ -74,8 +78,18 @@
 		await userEvent.click(input);
 		await expect(ringOpacity(root('default-icon'))).toBe('1');
 		await expect(getComputedStyle(icon).color).toBe('rgb(33, 37, 43)');
-		await expect(root('default-icon').querySelector('.og-focus-ring-inner')).not.toBeNull();
-		await expect(root('subtle-icon').querySelector('.og-focus-ring-inner')).toBeNull();
+
+		// The default style doesn't change on hover; the subtle style takes thin glass
+		// while hovered (Inputs.md: Standard Input States).
+		await expect(getComputedStyle(field('default'), '::before').backgroundColor).toBe(
+			'rgba(0, 0, 0, 0)'
+		);
+		await expect(
+			sameColor(
+				getComputedStyle(field('subtle'), '::before').backgroundColor,
+				colors['dark-thin-glass']
+			)
+		).toBe(true);
 
 		// Clicking the padding focuses the input.
 		const subtle = field('subtle');
@@ -86,6 +100,12 @@
 			coords: { clientX: box.right - 3, clientY: box.top + 3 }
 		});
 		await waitFor(() => expect(document.activeElement).toBe(subtle.querySelector('input')));
+
+		// A focused subtle input takes the thin glass background and the focus line.
+		await expect(
+			sameColor(getComputedStyle(subtle).backgroundColor, colors['dark-thin-glass'])
+		).toBe(true);
+		await expect(ringOpacity(root('subtle'))).toBe('1');
 		subtle.querySelector('input')!.blur();
 	}}
 >

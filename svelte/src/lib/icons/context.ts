@@ -2,6 +2,8 @@ import ChevronDown from '@lucide/svelte/icons/chevron-down';
 import ChevronRight from '@lucide/svelte/icons/chevron-right';
 import ChevronsUpDown from '@lucide/svelte/icons/chevrons-up-down';
 import Check from '@lucide/svelte/icons/check';
+import Minus from '@lucide/svelte/icons/minus';
+import Plus from '@lucide/svelte/icons/plus';
 import X from '@lucide/svelte/icons/x';
 import { getContext, setContext, type Component } from 'svelte';
 
@@ -21,6 +23,12 @@ export interface OganessonIcons {
 	check: Component<any>;
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	close: Component<any>;
+	/** The number input's nudge down control. */
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
+	minus: Component<any>;
+	/** The number input's nudge up control. */
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
+	plus: Component<any>;
 }
 
 export const defaultIcons: OganessonIcons = {
@@ -28,7 +36,9 @@ export const defaultIcons: OganessonIcons = {
 	chevronRight: ChevronRight,
 	chevronsUpDown: ChevronsUpDown,
 	check: Check,
-	close: X
+	close: X,
+	minus: Minus,
+	plus: Plus
 };
 
 const KEY = Symbol('oganesson-icons');

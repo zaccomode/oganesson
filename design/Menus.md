@@ -8,7 +8,7 @@ All controls are housed within a container with the system-standard elevated Acr
 
 ## Container
 
-The container is 200px wide, with smooth 12px corners and 4px of padding around its items, which are 2px apart. It uses the elevated Acrylic style: Background 2 (Acrylic) with a 10px background blur, the elevated drop shadow and a white inner highlight (1px down, 6px blur).
+The container uses the elevated Acrylic style. Its appearance is defined in _Menus.sketchframe_..
 
 ## Trigger
 

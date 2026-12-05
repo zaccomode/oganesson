@@ -52,6 +52,12 @@ describe('tokens.ts mirrors tokens.css', () => {
 		expect(cssVar('--og-ease-reveal-in')).toBe(motion.easeRevealIn);
 		expect(cssVar('--og-duration-reveal-out')).toBe(`${motion.revealOutMs}ms`);
 		expect(cssVar('--og-ease-reveal-out')).toBe(motion.easeRevealOut);
+		expect(cssVar('--og-duration-text-in')).toBe(`${motion.textInMs}ms`);
+		expect(cssVar('--og-ease-text-in')).toBe(motion.easeTextIn);
+		expect(cssVar('--og-duration-text-out')).toBe(`${motion.textOutMs}ms`);
+		expect(cssVar('--og-ease-text-out')).toBe(motion.easeTextOut);
+		expect(cssVar('--og-stagger-text-word')).toBe(`${motion.textStaggerWordMs}ms`);
+		expect(cssVar('--og-stagger-text-character')).toBe(`${motion.textStaggerCharacterMs}ms`);
 		expect(cssVar('--og-duration-backdrop-in')).toBe(`${motion.backdropInMs}ms`);
 		expect(cssVar('--og-duration-backdrop-out')).toBe(`${motion.backdropOutMs}ms`);
 	});

@@ -43,11 +43,10 @@
 	--og-radius: 8px;
 
 	/* ── Focus ─────────────────────────────────────────────────────────────── */
-	/* Focus indicator (Focus.md): a 1px border just outside the control and a
-	   0.5px line just inside it, following its corners. Dark by default; buttons
-	   swap in their colorway's thick glass and secondary steps. */
-	--og-focus-outer-color: var(--og-color-dark-thick-glass);
-	--og-focus-inner-color: var(--og-color-dark-secondary);
+	/* Focus indicator (Focus & State.md): a 0.5px line just inside the control,
+	   following its corners. Dark by default; subtle Primary and Danger buttons
+	   swap in their colorway's secondary step. */
+	--og-focus-color: var(--og-color-dark-secondary);
 
 	/* ── Icons ─────────────────────────────────────────────────────────────── */
 	--og-icon-size: 16px;
@@ -70,7 +69,7 @@
 	--og-duration-movement: 150ms;
 	--og-ease-movement: ease-out;
 
-	/* Focus indicator: instant in, fades out like hover (Focus.md). */
+	/* Focus indicator: instant in, fades out like hover (Focus & State.md). */
 	--og-duration-focus-out: 500ms;
 
 	/* Menu motion, used by menus, select menus and modals (Animations.md): a
@@ -88,6 +87,17 @@
 	--og-duration-reveal-out: 150ms;
 	--og-ease-reveal-out: cubic-bezier(0.645, 0.045, 0.355, 1);
 
+	/* Text motion (Animations.md, Text Motion): changing text blurs and
+	   fades out as the new text sharpens and fades in, word by word or character
+	   by character, each a short stagger after the one before. */
+	--og-duration-text-in: 300ms;
+	--og-ease-text-in: cubic-bezier(0.215, 0.61, 0.355, 1);
+	--og-duration-text-out: 300ms;
+	--og-ease-text-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+	--og-stagger-text-word: 30ms;
+	--og-stagger-text-character: 15ms;
+	--og-shift-text: 0.3em;
+
 	/* The dimmed background behind modals: a quick fade in, a longer one out (Modals.md). */
 	--og-duration-backdrop-in: 200ms;
 	--og-duration-backdrop-out: 300ms;
@@ -103,6 +113,10 @@
 		--og-duration-menu-out: 0ms;
 		--og-duration-reveal-in: 0ms;
 		--og-duration-reveal-out: 0ms;
+		--og-duration-text-in: 0ms;
+		--og-duration-text-out: 0ms;
+		--og-stagger-text-word: 0ms;
+		--og-stagger-text-character: 0ms;
 		--og-duration-backdrop-in: 0ms;
 		--og-duration-backdrop-out: 0ms;
 	}

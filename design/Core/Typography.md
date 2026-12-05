@@ -4,6 +4,8 @@ Oganesson offers a standard suite of typography styles.
 
 _See also: Typography.sketchframe_
 
+Each style's font, weight, size, line height, case and color are the text styles in _Typography.sketchframe_, and components use the same styles by name. This document covers when to use each one.
+
 ## Large Title
 
 Large titles are designed largely for stylistic choice: they are impractically large for most UI scenarios, but may be used in roomy areas or where the developer wishes to heavily emphasise content.
@@ -26,7 +28,7 @@ Small labels are used for secondary or supplementary content where the label tex
 
 ## Subtitle
 
-Subtitles are used for secondary or supplementary content. All text using the subtitle style should use Geist Mono regular in uppercase with the secondary foreground color.
+Subtitles are used for secondary or supplementary content. They're set in uppercase mono, in the secondary foreground color.
 
 Subtitle and caption text should generally be avoided for paragraphs longer than a short sentence because of their uppercase mono style. Where a paragraph of supplementary content is required (e.g. an input description), consider using a small label instead
 

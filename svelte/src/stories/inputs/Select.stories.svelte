@@ -97,13 +97,17 @@
 		).toBe(true);
 		await expect(getComputedStyle(field('subtle')).backgroundColor).toBe('rgba(0, 0, 0, 0)');
 
-		// Placeholder, icon and chevron in the secondary colour; 12px icons.
+		// Placeholder, icon and chevron in the secondary colour; a 16px icon and a
+		// 14px chevron (Inputs-Select Input.sketchframe).
 		const value = field('default-icon').querySelector('.og-select-value')!;
 		await expect(sameColor(getComputedStyle(value).color, colors['dark-secondary'])).toBe(true);
-		for (const part of ['.og-select-icon', '.og-select-chevron']) {
+		for (const [part, size] of [
+			['.og-select-icon', 16],
+			['.og-select-chevron', 14]
+		] as const) {
 			const el = field('default-icon').querySelector<HTMLElement>(part)!;
 			await expect(sameColor(getComputedStyle(el).color, colors['dark-secondary'])).toBe(true);
-			await expect(el.querySelector('svg')!.getBoundingClientRect().width).toBe(12);
+			await expect(el.querySelector('svg')!.getBoundingClientRect().width).toBe(size);
 		}
 
 		// A selected value is drawn in Dark.
@@ -177,12 +181,12 @@
 		await expect(getComputedStyle(surface).backgroundColor).toBe('rgba(255, 255, 255, 0.7)');
 		await expect(getComputedStyle(surface).backdropFilter).toBe('blur(10px)');
 
-		// The selected option has a 12px check; labels line up either way (26px in).
+		// The selected option has a 16px check; labels line up either way (30px in).
 		await expect(second.querySelector('.og-select-check svg')).not.toBeNull();
 		await expect(first.querySelector('.og-select-check svg')).toBeNull();
 		for (const item of [first, second]) {
 			const label = item.querySelector('.og-select-item-label')!.getBoundingClientRect();
-			await expect(Math.round(label.left - item.getBoundingClientRect().left)).toBe(26);
+			await expect(Math.round(label.left - item.getBoundingClientRect().left)).toBe(30);
 		}
 
 		// The highlighted option gains a thin glass layer.
@@ -245,7 +249,7 @@
 
 		// The list leaves room for the scrollbar.
 		const list = menu()!.querySelector<HTMLElement>('.og-select-list')!;
-		await expect(getComputedStyle(list).paddingRight).toBe('8px');
+		await expect(getComputedStyle(list).paddingRight).toBe('6px');
 
 		// Scrolled to the end, the indicators swap.
 		const viewport = menu()!.querySelector<HTMLElement>('.og-select-viewport')!;

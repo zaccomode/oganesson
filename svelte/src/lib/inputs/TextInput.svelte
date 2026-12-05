@@ -5,7 +5,7 @@ A single-line text input (design/Inputs/Inputs.md: Text Inputs).
 The **default** style sits on thin glass; use **subtle** (no background) where
 the input is already contained, such as in a toolbar. An optional icon on the
 left explains the field when it stands alone (e.g. search). While focused, the
-input shows the focus border (Focus.md).
+input shows the focus line (Focus & State.md).
 
 Placeholders are a short description ending in an ellipsis: an example value
 when the field has a visible label ("John Doe..."), an action when it doesn't
@@ -91,7 +91,7 @@ when the field has a visible label ("John Doe..."), an action when it doesn't
 			{...rest}
 		/>
 	</div>
-	<FocusRing {width} {height} radius={8} inner={appearance === 'default'} />
+	<FocusRing {width} {height} radius={8} />
 </div>
 
 <style>
@@ -117,14 +117,25 @@ when the field has a visible label ("John Doe..."), an action when it doesn't
 		padding: 6px 10px;
 		color: var(--og-color-dark);
 		cursor: text;
-		--og-icon-size: 12px;
-		--og-surface-hover: var(--og-color-dark-thin-glass);
+		--og-icon-size: 16px;
 		/* No press layer: clicking into a field focuses it, which the focus
 		   indicator already shows (Inputs.md). */
 		--og-surface-press: transparent;
 	}
 
+	/* Standard input states (Inputs.md): the default style sits on thin glass and
+	   doesn't change on hover. The subtle style has no background until it's
+	   hovered or focused, when it takes the same thin glass. */
 	.og-text-input[data-appearance='default'] > .og-text-input-field {
+		--og-surface-bg: var(--og-color-dark-thin-glass);
+		--og-surface-hover: transparent;
+	}
+
+	.og-text-input[data-appearance='subtle'] > .og-text-input-field {
+		--og-surface-hover: var(--og-color-dark-thin-glass);
+	}
+
+	.og-text-input[data-appearance='subtle']:focus-within > .og-text-input-field {
 		--og-surface-bg: var(--og-color-dark-thin-glass);
 	}
 

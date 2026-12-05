@@ -97,12 +97,22 @@
 			'rgba(0, 0, 0, 0)'
 		);
 
-		// Focus shows the focus border, with the inner line only on the default style.
+		// Focus shows the focus line.
 		await expect(ringOpacity(box('default'))).toBe('0');
 		await userEvent.click(textarea);
 		await expect(ringOpacity(box('default'))).toBe('1');
-		await expect(box('default').querySelector('.og-focus-ring-inner')).not.toBeNull();
-		await expect(box('subtle').querySelector('.og-focus-ring-inner')).toBeNull();
+
+		// The default style doesn't change on hover; the subtle style takes thin glass
+		// while hovered (Inputs.md: Standard Input States).
+		await expect(getComputedStyle(field('default'), '::before').backgroundColor).toBe(
+			'rgba(0, 0, 0, 0)'
+		);
+		await expect(
+			sameColor(
+				getComputedStyle(field('subtle'), '::before').backgroundColor,
+				colors['dark-thin-glass']
+			)
+		).toBe(true);
 
 		// Clicking the padding around the text focuses the textarea.
 		const subtle = field('subtle');
@@ -113,6 +123,10 @@
 			coords: { clientX: rect.left + 2, clientY: rect.top + 2 }
 		});
 		await waitFor(() => expect(document.activeElement).toBe(subtle.querySelector('textarea')));
+		// A focused subtle textarea takes the thin glass background.
+		await expect(
+			sameColor(getComputedStyle(subtle).backgroundColor, colors['dark-thin-glass'])
+		).toBe(true);
 		subtle.querySelector('textarea')!.blur();
 	}}
 >

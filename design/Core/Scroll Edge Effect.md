@@ -8,14 +8,14 @@ The scroll edge effect should only be used where there is content on top of it; 
 
 ## Layout
 
-The effect is a bar across the full width of the top or bottom edge of the scrolling area, pinned there while the content scrolls underneath. Its contents (toolbars, and optionally a title that fills the space between them) sit in a row 8px apart, with 16px of padding, centred vertically, and centred horizontally when nothing fills the row. With a regular toolbar it is 66px tall.
+The effect is a bar across the full width of the top or bottom edge of the scrolling area, pinned there while the content scrolls underneath. Its contents (toolbars, and optionally a title that fills the space between them) sit in a row, centred vertically, and centred horizontally when nothing fills the row. The spacing and padding are in _Scroll Edge Effect.sketchframe_, which shows a top bar with a title and a bottom bar with a centred toolbar.
 
 ## Appearance
 
-1. **Gradient:** from Background 1 at 70% (`rgba(242,244,244,0.702)`) at the edge to transparent (`rgba(245,247,247,0)`) at the content side. These are one-off values from the Sketch file.
-2. **Progressive blur:** a background blur of 4px at the edge, easing to none at the content side, drawn under the gradient.
+1. **Gradient:** a translucent Background 1 at the edge fading to transparent at the content side. The stops are one-off values, set on the _Smooth Edge Effect (Top)_ and _(Bottom)_ styles in the Sketchframe.
+2. **Progressive blur:** a background blur that's strongest at the edge and eases to none at the content side, drawn under the gradient. Its radius is on the same styles.
 
-On the Web, where a blur's radius can't vary across an element, the progressive blur is made of four stacked background-blur bands, 0.5px, 1px, 2px and 4px from the content side to the edge, each faded in and out with a mask so neighbouring bands blend. Because a mask, filter, opacity below 1 or background blur on an element stops its descendants' background blurs from seeing what's behind it, the bands sit beside the toolbars, never around them.
+On the Web, where a blur's radius can't vary across an element, the progressive blur is made of four stacked background-blur bands, doubling in radius from the content side up to the full radius at the edge (for a 4px blur: 0.5px, 1px, 2px and 4px), each faded in and out with a mask so neighbouring bands blend. Because a mask, filter, opacity below 1 or background blur on an element stops its descendants' background blurs from seeing what's behind it, the bands sit beside the toolbars, never around them.
 
 ## Interaction
 

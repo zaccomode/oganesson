@@ -4,7 +4,7 @@ A multi-line text input for longer, unformatted text (design/Inputs/Inputs.md:
 Textareas).
 
 It shares the text input's styles: **default** sits on thin glass, **subtle**
-has no background. While focused it shows the focus border (Focus.md).
+has no background. While focused it shows the focus line (Focus & State.md).
 
 Choose which way people can resize it with `resize` (`none` by default). A
 resizable textarea needs a minimum and maximum size in each direction it
@@ -212,7 +212,7 @@ Where its placeholder or content already explains it, place it straight in the
 				</div>
 			{/if}
 		</div>
-		<FocusRing {width} {height} radius={8} inner={appearance === 'default'} />
+		<FocusRing {width} {height} radius={8} />
 	</div>
 </div>
 
@@ -242,13 +242,23 @@ Where its placeholder or content already explains it, place it straight in the
 		min-width: 0;
 		color: var(--og-color-dark);
 		cursor: text;
-		--og-surface-hover: var(--og-color-dark-thin-glass);
 		/* No press layer: clicking into a field focuses it, which the focus
 		   indicator already shows (Inputs.md). */
 		--og-surface-press: transparent;
 	}
 
+	/* Standard input states (Inputs.md): the default style doesn't change on
+	   hover; the subtle style takes thin glass while hovered or focused. */
 	.og-textarea[data-appearance='default'] .og-textarea-field {
+		--og-surface-bg: var(--og-color-dark-thin-glass);
+		--og-surface-hover: transparent;
+	}
+
+	.og-textarea[data-appearance='subtle'] .og-textarea-field {
+		--og-surface-hover: var(--og-color-dark-thin-glass);
+	}
+
+	.og-textarea[data-appearance='subtle'] .og-textarea-box:focus-within .og-textarea-field {
 		--og-surface-bg: var(--og-color-dark-thin-glass);
 	}
 

@@ -3,7 +3,8 @@
 An Oganesson tooltip (Buttons-Icon Button and Tooltip Explorations
 sketchframes): an Acrylic pill 2px from its trigger, above by default and
 flipping when there isn't room. It holds subtitle text and can carry a 12px
-icon on either side.
+icon on either side. It opens and closes with the menu motion, rising up out
+of its trigger when above it and dropping down when below.
 
 Render the trigger through the `trigger` snippet and spread `props` onto it:
 
@@ -70,9 +71,13 @@ Render the trigger through the `trigger` snippet and spread `props` onto it:
 				data-colorway={colorway ?? 'dark'}
 				data-icon={icon ? iconPosition : undefined}
 			>
-				{#if icon && iconPosition === 'left'}<Icon {icon} />{/if}
-				{text}
-				{#if icon && iconPosition === 'right'}<Icon {icon} />{/if}
+				<!-- The acrylic surface, which fades and blurs; the outer element moves,
+				     scales and holds the shadow (Animations.md — Menu Motion). -->
+				<span class="og-tooltip-surface">
+					{#if icon && iconPosition === 'left'}<Icon {icon} />{/if}
+					{text}
+					{#if icon && iconPosition === 'right'}<Icon {icon} />{/if}
+				</span>
 			</Tooltip.Content>
 		</Tooltip.Portal>
 	</Tooltip.Root>
@@ -96,24 +101,77 @@ Render the trigger through the `trigger` snippet and spread `props` onto it:
 		--og-icon-size: 12px;
 		z-index: 1000;
 		display: flex;
+		border-radius: 999px;
+		box-shadow: var(--og-shadow-elevated);
+		pointer-events: none;
+		/* Grows out of the edge facing the trigger, centred along it, and travels
+		   towards the trigger as it opens. The open state's transition runs on
+		   entrance. */
+		transform-origin: bottom center;
+		transition:
+			scale var(--og-duration-menu-in) var(--og-ease-menu-in),
+			translate var(--og-duration-menu-in) var(--og-ease-menu-in),
+			box-shadow var(--og-duration-menu-in) var(--og-ease-menu-in);
+	}
+
+	:global(.og-tooltip[data-side='bottom']) {
+		transform-origin: top center;
+	}
+
+	.og-tooltip-surface {
+		display: flex;
 		align-items: center;
 		gap: 2px;
 		padding: 2px 6px;
-		border-radius: 999px;
+		border-radius: inherit;
 		background: var(--og-bg-acrylic);
 		-webkit-backdrop-filter: blur(var(--og-blur-menu));
 		backdrop-filter: blur(var(--og-blur-menu));
-		box-shadow: var(--og-shadow-elevated), var(--og-acrylic-highlight);
+		box-shadow: var(--og-acrylic-highlight);
 		white-space: nowrap;
-		pointer-events: none;
+		transition:
+			opacity var(--og-duration-menu-in) var(--og-ease-menu-in),
+			filter var(--og-duration-menu-in) var(--og-ease-menu-in);
+	}
+
+	/*
+	 * Menu motion (Animations.md): grows from 95% and sharpens from a 4px blur
+	 * while fading in; the reverse on close. It also starts 4px nearer the
+	 * trigger, so above it rises up out of the trigger and below it drops down.
+	 * The fade and blur run on the surface, never on this element, which would
+	 * isolate the surface's backdrop blur.
+	 */
+	:global(.og-tooltip[data-starting-style]),
+	:global(.og-tooltip[data-ending-style]) {
+		scale: 0.95;
+		translate: 0 4px;
+		box-shadow: none;
+	}
+
+	:global(.og-tooltip[data-side='bottom'][data-starting-style]),
+	:global(.og-tooltip[data-side='bottom'][data-ending-style]) {
+		translate: 0 -4px;
+	}
+
+	:global(.og-tooltip[data-starting-style]) > .og-tooltip-surface,
+	:global(.og-tooltip[data-ending-style]) > .og-tooltip-surface {
+		opacity: 0;
+		filter: blur(4px);
+	}
+
+	/* Bits UI applies this while closing, so its transition runs on exit. */
+	:global(.og-tooltip[data-ending-style]),
+	:global(.og-tooltip[data-ending-style]) > .og-tooltip-surface {
+		transition-duration: var(--og-duration-menu-out);
+		transition-timing-function: var(--og-ease-menu-out);
 	}
 
 	/* Tooltip Explorations: the icon side is 4px from the edge, the text side 6px. */
-	:global(.og-tooltip[data-icon='left']) {
+	:global(.og-tooltip[data-icon='left']) > .og-tooltip-surface {
 		padding-left: 4px;
 	}
 
-	:global(.og-tooltip[data-icon='right']) {
+	:global(.og-tooltip[data-icon='right']) > .og-tooltip-surface {
 		padding-right: 4px;
 	}
 

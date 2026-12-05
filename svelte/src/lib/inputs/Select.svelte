@@ -216,7 +216,7 @@ or `maxHeight` pixels, and never runs past the viewport; longer lists scroll.
 	// Every item is the same size, so they share one smooth-cornered clip path
 	// instead of each running its own squircle.
 	const ITEM_HEIGHT = 30;
-	const itemWidth = $derived(listWidth - 4 - (scrollable ? 8 : 4));
+	const itemWidth = $derived(listWidth - 4 - (scrollable ? 6 : 4));
 	const itemClip = $derived(
 		itemWidth > 0
 			? `path('${generatePath(itemWidth, ITEM_HEIGHT, { radius: 8, smoothing: cornerSmoothing })}')`
@@ -377,7 +377,7 @@ or `maxHeight` pixels, and never runs past the viewport; longer lists scroll.
 			{@render menu()}
 		</SelectPrimitive.Root>
 	{/if}
-	<FocusRing {width} {height} radius={8} inner={appearance === 'default'} />
+	<FocusRing {width} {height} radius={8} />
 </div>
 
 <style>
@@ -390,7 +390,7 @@ or `maxHeight` pixels, and never runs past the viewport; longer lists scroll.
 	}
 
 	/* Like a button, the plain select shows focus for the keyboard only; with
-	   typeahead it's a text field, so any focus shows it (Focus.md). */
+	   typeahead it's a text field, so any focus shows it (Focus & State.md). */
 	.og-select:has(:global(.og-select-field:focus-visible)) > :global(.og-focus-ring),
 	.og-select:has(:global(.og-select-input:focus)) > :global(.og-focus-ring) {
 		opacity: 1;
@@ -415,7 +415,7 @@ or `maxHeight` pixels, and never runs past the viewport; longer lists scroll.
 		cursor: pointer;
 		outline: none;
 		-webkit-tap-highlight-color: transparent;
-		--og-icon-size: 12px;
+		--og-icon-size: 16px;
 		--og-surface-hover: var(--og-color-dark-thin-glass);
 		--og-surface-press: var(--og-color-dark-thick-glass);
 	}
@@ -428,10 +428,21 @@ or `maxHeight` pixels, and never runs past the viewport; longer lists scroll.
 		padding-left: 8px;
 	}
 
-	/* A typeahead field is a text field: no press layer, a text cursor (Inputs.md). */
+	/* A typeahead field is a text field: no press layer, a text cursor, and the
+	   standard input states (Inputs.md): no hover change on the default style,
+	   and thin glass while the subtle style is focused. */
 	.og-select :global(.og-select-field[data-typeahead]) {
 		cursor: text;
 		--og-surface-press: transparent;
+	}
+
+	.og-select[data-appearance='default'] :global(.og-select-field[data-typeahead]) {
+		--og-surface-hover: transparent;
+	}
+
+	.og-select[data-appearance='subtle']:has(:global(.og-select-input:focus))
+		:global(.og-select-field) {
+		--og-surface-bg: var(--og-color-dark-thin-glass);
 	}
 
 	.og-select[data-disabled] :global(.og-select-field) {
@@ -494,6 +505,8 @@ or `maxHeight` pixels, and never runs past the viewport; longer lists scroll.
 		background: none;
 		color: var(--og-color-dark-secondary);
 		cursor: inherit;
+		/* Inputs-Select Input.sketchframe: a 14px chevron. */
+		--og-icon-size: 14px;
 	}
 
 	/* ── Menu (portalled, hence :global) ─────────────────────────────────── */
@@ -589,9 +602,9 @@ or `maxHeight` pixels, and never runs past the viewport; longer lists scroll.
 		padding: 4px;
 	}
 
-	/* Room for the scrollbar (Menu Exploration - Scrolling Items.sketchframe). */
+	/* Room for the scrollbar (Select Input with Menu.sketchframe). */
 	:global(.og-select-list[data-scrollable]) {
-		padding-right: 8px;
+		padding-right: 6px;
 	}
 
 	/* ── Items (Inputs-Select Input Menu Item.sketchframe) ──────────────── */
@@ -612,7 +625,7 @@ or `maxHeight` pixels, and never runs past the viewport; longer lists scroll.
 		clip-path: var(--og-select-item-clip);
 		outline: none;
 		user-select: none;
-		--og-icon-size: 12px;
+		--og-icon-size: 16px;
 	}
 
 	/* Hover (or keyboard highlight) and press layers, with the interaction timing
@@ -653,13 +666,13 @@ or `maxHeight` pixels, and never runs past the viewport; longer lists scroll.
 		cursor: default;
 	}
 
-	/* The check sits in a fixed 12px slot, so labels line up whether or not their
-	   option is selected. */
+	/* The check sits in a fixed slot the size of a row button's icon, so labels
+	   line up whether or not their option is selected. */
 	:global(.og-select-check) {
 		display: flex;
 		flex: none;
-		width: 12px;
-		height: 12px;
+		width: 16px;
+		height: 16px;
 	}
 
 	:global(.og-select-item-label) {
@@ -675,7 +688,7 @@ or `maxHeight` pixels, and never runs past the viewport; longer lists scroll.
 	}
 
 	:global(.og-select-empty) {
-		padding: 6px 10px 6px 26px;
+		padding: 6px 10px 6px 30px;
 		color: var(--og-color-dark-secondary);
 	}
 
@@ -688,7 +701,7 @@ or `maxHeight` pixels, and never runs past the viewport; longer lists scroll.
 		left: 0;
 		right: 0;
 		z-index: 1;
-		height: 20px;
+		height: 16px;
 		pointer-events: none;
 		opacity: 0;
 		transition: opacity var(--og-duration-movement) var(--og-ease-movement);
@@ -696,28 +709,28 @@ or `maxHeight` pixels, and never runs past the viewport; longer lists scroll.
 
 	:global(.og-select-overflow[data-edge='top']) {
 		top: 0;
-		/* One-off overlay colour from the scrolling exploration, not a palette colour. */
-		background: linear-gradient(0deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.949) 100%);
+		/* Fades to white (Select Input with Menu.sketchframe), not a palette colour. */
+		background: linear-gradient(0deg, rgba(255, 255, 255, 0) 0%, #ffffff 97.62%);
 	}
 
 	:global(.og-select-overflow[data-edge='bottom']) {
 		bottom: 0;
-		background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.949) 100%);
+		background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #ffffff 97.62%);
 	}
 
 	:global(.og-select-overflow[data-shown]) {
 		opacity: 1;
 	}
 
-	/* A 2px rounded line, 4px in from the right edge. Dark at 40% is a one-off value
-	   from the scrolling exploration. */
+	/* A rounded line in Dark Secondary near the right edge (Select Input with
+	   Menu.sketchframe). */
 	:global(.og-select-scrollbar) {
 		position: absolute;
-		right: 3px;
+		right: 2px;
 		z-index: 2;
 		width: 2px;
 		border-radius: 1px;
-		background: rgba(33, 37, 43, 0.4);
+		background: var(--og-color-dark-secondary);
 		pointer-events: none;
 	}
 </style>

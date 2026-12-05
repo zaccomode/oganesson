@@ -8,6 +8,11 @@ import { getContext, setContext } from 'svelte';
 export interface FormFieldContext {
 	/** The id the input should take, which the field's `<label for>` points at. */
 	readonly inputId: string;
+	/**
+	 * The label's id, for controls a `<label for>` can't name (such as a radio
+	 * group), which take it as `aria-labelledby`.
+	 */
+	readonly labelId: string;
 	/** The description's id, for `aria-describedby`, when the field has one. */
 	readonly descriptionId: string | undefined;
 	/** Whether the field is marked required. */

@@ -170,26 +170,27 @@
 	play={async ({ canvasElement }) => {
 		const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 		const expected = {
-			dark: ['dark-thick-glass', 'dark-secondary'],
-			primary: ['primary-thick-glass', 'primary-secondary'],
-			danger: ['danger-thick-glass', 'danger-secondary'],
-			prominent: ['dark-thick-glass', 'dark-secondary']
+			dark: 'dark-secondary',
+			primary: 'primary-secondary',
+			danger: 'danger-secondary',
+			prominent: 'dark-secondary'
 		} as const;
 
 		(document.activeElement as HTMLElement | null)?.blur();
-		for (const [name, [outer, inner]] of Object.entries(expected)) {
+		for (const [name, color] of Object.entries(expected)) {
 			const frame = canvasElement.querySelector(`[data-case="${name}"] .og-button-frame`)!;
 			const ring = frame.querySelector<SVGElement>('.og-focus-ring')!;
 
-			// Keyboard focus shows the indicator instantly, in the colorway's colours.
+			// Keyboard focus shows the indicator instantly: a single 0.5px line in the
+			// colorway's secondary colour.
 			await userEvent.tab();
 			await expect(document.activeElement).toBe(frame.querySelector('.og-button'));
 			await expect(getComputedStyle(ring).transitionDuration).toBe('0s');
 			await expect(getComputedStyle(ring).opacity).toBe('1');
-			const stroke = (part: string) =>
-				getComputedStyle(ring.querySelector(`.og-focus-ring-${part}`)!).stroke;
-			await expect(sameColor(stroke('outer'), colors[outer])).toBe(true);
-			await expect(sameColor(stroke('inner'), colors[inner])).toBe(true);
+			const paths = ring.querySelectorAll('path');
+			await expect(paths.length).toBe(1);
+			await expect(paths[0].getAttribute('stroke-width')).toBe('0.5');
+			await expect(sameColor(getComputedStyle(paths[0]).stroke, colors[color])).toBe(true);
 		}
 
 		// Leaving focus fades it out slowly.

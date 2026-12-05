@@ -1,10 +1,9 @@
 <!--
 @component
-The focus indicator for a squircled control (design/Core/Focus.md): a 1px Dark
-Thick Glass border just outside the control's edge and a 0.5px Dark Secondary
-line just inside it, both following its smooth corners. It's drawn here, as a
-sibling of the control, because the control is clipped to its squircle and
-CSS borders and outlines would be cut off.
+The focus indicator for a squircled control (design/Inputs/Focus & State.md): a
+0.5px Dark Secondary line just inside the control's edge, following its smooth
+corners. It's drawn here, as a sibling of the control, because the control is
+clipped to its squircle and CSS borders and outlines would be cut off.
 
 Place it inside a `position: relative` element exactly the size of the control
 and pass that size in. It's hidden by default and fades out over
@@ -14,7 +13,7 @@ and pass that size in. It's hidden by default and fades out over
     opacity: 1;
     transition-duration: 0s;
 
-Its colours come from `--og-focus-outer-color` and `--og-focus-inner-color`.
+Its colour comes from `--og-focus-color`.
 -->
 <script lang="ts">
 	import { generatePath } from '@lisse/core';
@@ -25,44 +24,26 @@ Its colours come from `--og-focus-outer-color` and `--og-focus-inner-color`.
 		height: number;
 		/** The control's corner radius. */
 		radius: number;
-		/** Draw the 0.5px inner line as well as the outer border. Default true. */
-		inner?: boolean;
 	}
 
-	let { width, height, radius, inner = true }: Props = $props();
+	let { width, height, radius }: Props = $props();
 
-	const OUTER = 1;
-	const INNER = 0.5;
+	const LINE = 0.5;
 
-	/** A smooth-cornered path offset from the control's edge (positive = outwards). */
-	function offsetPath(offset: number): string {
-		return generatePath(width + offset * 2, height + offset * 2, {
-			radius: Math.max(0, radius + offset),
-			smoothing: radius >= minSquircleRadius ? cornerSmoothing : 0
-		});
-	}
-
-	// Strokes are centred on their paths, so offset each path by half its width.
-	const outer = $derived(width > 0 && height > 0 ? offsetPath(OUTER / 2) : '');
-	const innerLine = $derived(width > 0 && height > 0 && inner ? offsetPath(-INNER / 2) : '');
+	// The stroke is centred on its path, so inset the path by half its width.
+	const line = $derived(
+		width > 0 && height > 0
+			? generatePath(width - LINE, height - LINE, {
+					radius: Math.max(0, radius - LINE / 2),
+					smoothing: radius >= minSquircleRadius ? cornerSmoothing : 0
+				})
+			: ''
+	);
 </script>
 
-{#if outer}
+{#if line}
 	<svg class="og-focus-ring" aria-hidden="true" {width} {height} viewBox="0 0 {width} {height}">
-		<path
-			class="og-focus-ring-outer"
-			d={outer}
-			stroke-width={OUTER}
-			transform="translate({-OUTER / 2} {-OUTER / 2})"
-		/>
-		{#if innerLine}
-			<path
-				class="og-focus-ring-inner"
-				d={innerLine}
-				stroke-width={INNER}
-				transform="translate({INNER / 2} {INNER / 2})"
-			/>
-		{/if}
+		<path d={line} stroke-width={LINE} transform="translate({LINE / 2} {LINE / 2})" />
 	</svg>
 {/if}
 
@@ -80,13 +61,6 @@ Its colours come from `--og-focus-outer-color` and `--og-focus-inner-color`.
 
 	path {
 		fill: none;
-	}
-
-	.og-focus-ring-outer {
-		stroke: var(--og-focus-outer-color);
-	}
-
-	.og-focus-ring-inner {
-		stroke: var(--og-focus-inner-color);
+		stroke: var(--og-focus-color);
 	}
 </style>
