@@ -43,11 +43,10 @@
 	--og-radius: 8px;
 
 	/* ── Focus ─────────────────────────────────────────────────────────────── */
-	/* Focus indicator (Focus.md): a 1px border just outside the control and a
-	   0.5px line just inside it, following its corners. Dark by default; buttons
-	   swap in their colorway's thick glass and secondary steps. */
-	--og-focus-outer-color: var(--og-color-dark-thick-glass);
-	--og-focus-inner-color: var(--og-color-dark-secondary);
+	/* Focus indicator (Focus & State.md): a 0.5px line just inside the control,
+	   following its corners. Dark by default; subtle Primary and Danger buttons
+	   swap in their colorway's secondary step. */
+	--og-focus-color: var(--og-color-dark-secondary);
 
 	/* ── Icons ─────────────────────────────────────────────────────────────── */
 	--og-icon-size: 16px;
@@ -70,7 +69,7 @@
 	--og-duration-movement: 150ms;
 	--og-ease-movement: ease-out;
 
-	/* Focus indicator: instant in, fades out like hover (Focus.md). */
+	/* Focus indicator: instant in, fades out like hover (Focus & State.md). */
 	--og-duration-focus-out: 500ms;
 
 	/* Menu motion, used by menus, select menus and modals (Animations.md): a

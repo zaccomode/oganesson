@@ -81,6 +81,7 @@ of its own. Within a form, either every field has an icon or none does.
 	const uid = $props.id();
 	let controlId = $state<() => string | undefined>();
 	const id = $derived(inputId ?? controlId?.() ?? `${uid}-input`);
+	const labelId = `${uid}-label`;
 	const descriptionId = $derived(description ? `${uid}-description` : undefined);
 
 	let inputHugs = $state(false);
@@ -91,6 +92,9 @@ of its own. Within a form, either every field has an icon or none does.
 	setFormFieldContext({
 		get inputId() {
 			return id;
+		},
+		get labelId() {
+			return labelId;
 		},
 		get descriptionId() {
 			return descriptionId;
@@ -145,7 +149,7 @@ of its own. Within a form, either every field has an icon or none does.
 		{/if}
 		<div class="og-form-field-text">
 			<div class="og-form-field-label-row">
-				<label class="og-label og-form-field-label" for={id}>{label}</label>
+				<label id={labelId} class="og-label og-form-field-label" for={id}>{label}</label>
 				{#if required}
 					<span class="og-label og-form-field-required" aria-hidden="true">*</span>
 				{/if}

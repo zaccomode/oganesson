@@ -8,8 +8,8 @@ _See also: Focus & State Explorations.sketchframe_
 
 A focused control shows a **0.5px Secondary line just inside its edge** following the control's shape. A control with smooth corners gets an indicator with matching smooth corners (see _Shapes.md_).
 
-1. **Buttons, switches and select inputs** (without typeahead) show it for keyboard (and other non-pointer) focus only, not when focused by clicking or tapping.
-2. **Text inputs**, and select inputs with typeahead, show it whenever they're focused, however focus arrived, because it is their active state. Subtle inputs show only the outer border.
+1. **Buttons, switches, segmented controls and select inputs** (without typeahead) show it for keyboard (and other non-pointer) focus only, not when focused by clicking or tapping. A segmented control draws it around the whole control.
+2. **Text inputs, textareas, number inputs**, and select inputs with typeahead, show it whenever they're focused, however focus arrived, because it is their active state. Subtle inputs also take the thin glass background while focused (see _Inputs.md — Standard Input States_).
 
 ### Color
 

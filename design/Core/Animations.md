@@ -42,7 +42,7 @@ Disabled surfaces don't show the press effect. Neither do text inputs: pressing 
 
 ### Focus
 
-The focus indicator follows the same pattern: it appears instantly when a control gains focus and fades out over 500ms when focus leaves (see _Focus.md_).
+The focus indicator follows the same pattern: it appears instantly when a control gains focus and fades out over 500ms when focus leaves (see _Focus & State.md_).
 
 ### Reduced Motion
 

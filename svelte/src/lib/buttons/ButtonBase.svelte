@@ -168,17 +168,15 @@ Inside a `<Toolbar>`, the button renders through Bits UI `Toolbar.Button` (or
 		transition-duration: 0s;
 	}
 
-	/* The focus indicator takes the colorway's colour (Focus.md). Dark and prominent
+	/* The focus indicator takes the colorway's colour (Focus & State.md). Dark and prominent
 	   buttons keep the default dark indicator. Set on the frame, because the ring is
 	   the button's sibling. */
 	.og-button-frame[data-colorway='primary'] {
-		--og-focus-outer-color: var(--og-color-primary-thick-glass);
-		--og-focus-inner-color: var(--og-color-primary-secondary);
+		--og-focus-color: var(--og-color-primary-secondary);
 	}
 
 	.og-button-frame[data-colorway='danger'] {
-		--og-focus-outer-color: var(--og-color-danger-thick-glass);
-		--og-focus-inner-color: var(--og-color-danger-secondary);
+		--og-focus-color: var(--og-color-danger-secondary);
 	}
 
 	.og-button {

@@ -2,7 +2,7 @@
 
 The Svelte implementation of [Oganesson](https://github.com/zaccomode/oganesson), built on [Bits UI](https://www.bits-ui.com). The design spec in [`/design`](https://github.com/zaccomode/oganesson/tree/main/design) is the source of truth; this package follows it exactly.
 
-> Pre-release. So far: foundations (tokens, text styles, icons, squircles, interaction surfaces), buttons, the text input, the textarea, the switch, the select input, menus, forms, toolbars and modals. More components arrive milestone by milestone.
+> Pre-release. So far: foundations (tokens, text styles, icons, squircles, interaction surfaces), buttons, the text input, the textarea, the number input, the switch, the segmented control, the select input, menus, forms, toolbars and modals. More components arrive milestone by milestone.
 
 ## Using it
 
@@ -88,6 +88,34 @@ Wrap your app in `<TooltipProvider>` so icon-button tooltips share timing: 500ms
 ```
 
 `<Textarea>` doesn't resize by default. Set `resize` to `vertical`, `horizontal` or `both`, with a minimum and maximum size (`minHeight`/`maxHeight`, `minWidth`/`maxWidth`) for each direction it resizes in. Give it a starting `height` in px (required, usually about 80). It starts as wide as its container unless you set `width`. Inside a `<FormField>` it puts the label above and takes the full width.
+
+```svelte
+<NumberInput
+	bind:value={guests}
+	min={1}
+	max={9999}
+	nudge
+	width={140}
+	placeholder="0,000..."
+	aria-label="Guests"
+/>
+```
+
+`<NumberInput>` needs a `min`, a `max` and a fixed `width` in px. Its `value` is a number, or `null` when empty. It accepts whole numbers unless you set `decimals` (the most decimal places allowed). The value shows with digit grouping, in the browser's locale unless you set `locale`, and is rounded and kept within its limits when the input loses focus or Enter is pressed. `nudge` adds − and + controls that move it by `step` (1 by default); the arrow keys always do, Page Up and Page Down move ten steps, and Home and End jump to the limits. Give it a `name` and forms receive the plain number.
+
+```svelte
+<SegmentedControl
+	bind:value={view}
+	items={[
+		{ value: 'day', label: 'Day' },
+		{ value: 'week', label: 'Week' },
+		{ value: 'month', label: 'Month' }
+	]}
+	aria-label="View"
+/>
+```
+
+`<SegmentedControl>` picks one of two to five short options. Segments share the width equally, sized to the longest label; give it a width through `class` or `style` to stretch it. It's a radio group: one tab stop, with the arrow keys moving and selecting. Inside a `<FormField>` the field's label names it.
 
 ### Forms
 
@@ -238,7 +266,7 @@ Every token is a CSS custom property, e.g. `var(--og-color-primary-thin-glass)`,
 
 ### Icons
 
-`<Icon>` accepts any Svelte icon component (Lucide, Phosphor, Tabler, …) or raw SVG, and sizes and colours it to fit: `--og-icon-size` (16px by default) and the surrounding text colour. To replace the icons Oganesson draws itself, call `setOganessonIcons({ close: MyX })` in your root layout.
+`<Icon>` accepts any Svelte icon component (Lucide, Phosphor, Tabler, …) or raw SVG, and sizes and colours it to fit: `--og-icon-size` (16px by default) and the surrounding text colour. To replace the icons Oganesson draws itself, call `setOganessonIcons({ close: MyX })` in your root layout (`chevronDown`, `chevronRight`, `chevronsUpDown`, `check`, `close`, `minus` and `plus`).
 
 ### Squircles
 

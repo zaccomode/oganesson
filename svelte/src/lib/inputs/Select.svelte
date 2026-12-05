@@ -377,7 +377,7 @@ or `maxHeight` pixels, and never runs past the viewport; longer lists scroll.
 			{@render menu()}
 		</SelectPrimitive.Root>
 	{/if}
-	<FocusRing {width} {height} radius={8} inner={appearance === 'default'} />
+	<FocusRing {width} {height} radius={8} />
 </div>
 
 <style>
@@ -390,7 +390,7 @@ or `maxHeight` pixels, and never runs past the viewport; longer lists scroll.
 	}
 
 	/* Like a button, the plain select shows focus for the keyboard only; with
-	   typeahead it's a text field, so any focus shows it (Focus.md). */
+	   typeahead it's a text field, so any focus shows it (Focus & State.md). */
 	.og-select:has(:global(.og-select-field:focus-visible)) > :global(.og-focus-ring),
 	.og-select:has(:global(.og-select-input:focus)) > :global(.og-focus-ring) {
 		opacity: 1;
@@ -415,7 +415,7 @@ or `maxHeight` pixels, and never runs past the viewport; longer lists scroll.
 		cursor: pointer;
 		outline: none;
 		-webkit-tap-highlight-color: transparent;
-		--og-icon-size: 12px;
+		--og-icon-size: 16px;
 		--og-surface-hover: var(--og-color-dark-thin-glass);
 		--og-surface-press: var(--og-color-dark-thick-glass);
 	}
@@ -428,10 +428,21 @@ or `maxHeight` pixels, and never runs past the viewport; longer lists scroll.
 		padding-left: 8px;
 	}
 
-	/* A typeahead field is a text field: no press layer, a text cursor (Inputs.md). */
+	/* A typeahead field is a text field: no press layer, a text cursor, and the
+	   standard input states (Inputs.md): no hover change on the default style,
+	   and thin glass while the subtle style is focused. */
 	.og-select :global(.og-select-field[data-typeahead]) {
 		cursor: text;
 		--og-surface-press: transparent;
+	}
+
+	.og-select[data-appearance='default'] :global(.og-select-field[data-typeahead]) {
+		--og-surface-hover: transparent;
+	}
+
+	.og-select[data-appearance='subtle']:has(:global(.og-select-input:focus))
+		:global(.og-select-field) {
+		--og-surface-bg: var(--og-color-dark-thin-glass);
 	}
 
 	.og-select[data-disabled] :global(.og-select-field) {
@@ -494,6 +505,8 @@ or `maxHeight` pixels, and never runs past the viewport; longer lists scroll.
 		background: none;
 		color: var(--og-color-dark-secondary);
 		cursor: inherit;
+		/* Inputs-Select Input.sketchframe: a 14px chevron. */
+		--og-icon-size: 14px;
 	}
 
 	/* ── Menu (portalled, hence :global) ─────────────────────────────────── */

@@ -11,13 +11,13 @@ Standard inputs have two styles:
 1. **Default:** with a thin glass background, this displays the focusable area of the input to the user and should be used in most circumstances.
 2. **Subtle:** contains no background, and should only be used in situations where the input itself is contained, such as within a toolbar.
 
-Standard inputs can optionally contain an icon to the left. Icons are best used to explain the field's purpose when it stands on its own (e.g. a search input), and are largely unnecessary if the field has a text label. Icons should be clear and explanatory. A group of fields should generally avoid re-using an icon.
+Standard inputs can optionally contain a 16px icon to the left, 8px in from the edge and 6px before the text. Icons are best used to explain the field's purpose when it stands on its own (e.g. a search input), and are largely unnecessary if the field has a text label. Icons should be clear and explanatory. A group of fields should generally avoid re-using an icon.
 
 Standard inputs may contain placeholder content, which should always be a short description followed by ellipsis (...). Where the field has a visible label near it, the placeholder should be an example value (e.g. a name field with "John Doe"). Where the field has no visible label, the placeholder should indicate an action (e.g. a search field should use "Search items...").
 
 ### Standard Input States
 
-_See also: State Explorations.sketchframe_
+_See also: Focus & State Explorations.sketchframe_
 
 1. **Active:** while focused, a standard input shows the focus indicator (see _Focus & State.md_). Subtle inputs show the focus indicator and the glass background of the subtle inputs. The icon switches from the secondary color to the solid Dark foreground.
 2. **Hover:** standard inputs with the default style do not display any difference on hover, apart from changing the user's cursor to show the input's type. Subtle-styled inputs will gain a glass background on hover as well as the cursor change.
@@ -61,6 +61,14 @@ Number inputs may also contain nudge controls to allow users to bump the value i
 
 Placeholders in number inputs should always be the "recommended" number of digits in zeros, followed by ellipsis (e.g. 0,000...). They should never contain text placeholder.
 
+#### Number Input Behavior
+
+The value is shown with the locale's digit grouping (e.g. 1,234). While someone types, the field shows exactly what they typed; when it loses focus or they press Enter, the text is read as a number, rounded to the allowed precision and kept within the minimum and maximum, then shown formatted again. Text that isn't a number puts the last value back, and an empty field has no value.
+
+The Up and Down arrow keys always nudge the value by the nudge amount, whether or not nudge controls are shown; Page Up and Page Down nudge by ten times that, and Home and End jump to the minimum and maximum. Nudging an empty field starts from 0 (or the nearest limit).
+
+**Nudge controls** sit on the right of the field, 3px in from its top, right and bottom edges: a − and a + small subtle icon button (24px, see _Buttons.md_), either side of a 1×12px divider in Dark Thick Glass, 1px apart. They take no keyboard focus, as the arrow keys do the same job, and clicking them leaves focus where it was. Each control is disabled once the value reaches the limit it moves towards.
+
 ### Select Inputs
 
 _See also: Inputs-Select Input.sketchframe_
@@ -77,7 +85,7 @@ The default position of the dropdown menu should be selectable by the developer,
 
 #### Select Field
 
-On the right of the field is a 12px up-and-down chevron in Dark Secondary, which is a system icon (see _Icons.md_). The placeholder and resting icon use Dark Secondary; the selected option's label uses Dark. The icon turns Dark while the menu is open or the field has keyboard focus.
+On the right of the field, 8px in from the edge, is a 14px up-and-down chevron in Dark Secondary, which is a system icon (see _Icons.md_). The placeholder and resting icon use Dark Secondary; the selected option's label uses Dark. The icon turns Dark while the menu is open or the field has keyboard focus.
 
 1. **Without typeahead**, the field is a button. Hover adds a thin glass layer and press a thick glass layer, as on a subtle button, and it shows the focus indicator for keyboard focus only (see _Focus & State.md_). Clicking it, or pressing Enter, Space or the arrow keys, opens the menu.
 2. **With typeahead**, the field is a text field and follows the text input's states: no press effect, a text cursor, and the focus indicator whenever it's focused. Clicking anywhere in it focuses it and opens the menu. Typing filters the options to those whose label contains the text, ignoring case. When nothing matches, the menu says so in a single Dark Secondary row ("No results" by default). Closing the menu without choosing puts the selected option's label back in the field.
@@ -126,3 +134,13 @@ _See also: Inputs-Segmented Control.sketchframe and Inputs-Segmented Control Opt
 A segmented control is a group of two or more "segment" buttons, typically used to select exactly one choice from a set of options.
 
 Each option in a segmented control may have a label composed of 1-2 words, typically <20 characters. They should contain no more than 5 options and should comfortably fit their container without option labels wrapping.
+
+#### Segmented Control States
+
+The control is a 30px pill of Dark Thin Glass with 2px of padding. Its segments are 26px pills of equal width, sized to the longest label, each with 8px either side of its label. Labels use the Label text style in Dark.
+
+1. **Selected:** the segment sits on a Dark pill and its label turns White. When the selection changes, the pill slides to the new segment and the labels change color using movement timing (150ms ease-out; see _Buttons.md — Prominent Style_).
+2. **Hover:** unselected segments subscribe to the hover interaction animation, adding a Dark Thin Glass layer.
+3. **Press:** unselected segments add a Dark Thick Glass layer while pressed, as on a subtle button. The selected segment has no hover or press layer, since choosing it again does nothing.
+4. **Focus:** the control behaves as a radio group, with a single tab stop on the selected segment; the arrow keys move between segments and select them. Keyboard focus shows the focus indicator around the whole control (see _Focus & State.md_).
+5. **Disabled:** a disabled control is shown at 50% opacity and doesn't respond. A single disabled segment draws its label in Dark Secondary and can't be selected.

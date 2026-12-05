@@ -97,13 +97,17 @@
 		).toBe(true);
 		await expect(getComputedStyle(field('subtle')).backgroundColor).toBe('rgba(0, 0, 0, 0)');
 
-		// Placeholder, icon and chevron in the secondary colour; 12px icons.
+		// Placeholder, icon and chevron in the secondary colour; a 16px icon and a
+		// 14px chevron (Inputs-Select Input.sketchframe).
 		const value = field('default-icon').querySelector('.og-select-value')!;
 		await expect(sameColor(getComputedStyle(value).color, colors['dark-secondary'])).toBe(true);
-		for (const part of ['.og-select-icon', '.og-select-chevron']) {
+		for (const [part, size] of [
+			['.og-select-icon', 16],
+			['.og-select-chevron', 14]
+		] as const) {
 			const el = field('default-icon').querySelector<HTMLElement>(part)!;
 			await expect(sameColor(getComputedStyle(el).color, colors['dark-secondary'])).toBe(true);
-			await expect(el.querySelector('svg')!.getBoundingClientRect().width).toBe(12);
+			await expect(el.querySelector('svg')!.getBoundingClientRect().width).toBe(size);
 		}
 
 		// A selected value is drawn in Dark.

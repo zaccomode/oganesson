@@ -95,7 +95,7 @@ Disabled buttons don't respond to hover or press and show no tooltip. Subtle but
 
 ### Focus
 
-When a button receives keyboard focus, it shows the standard focus indicator (see _Focus.md_). Focus from a pointer press shows no indicator. Subtle Primary and Danger buttons draw it in their colorway (Thick Glass outside, Secondary inside). Dark and prominent buttons use the dark indicator.
+When a button receives keyboard focus, it shows the standard focus indicator (see _Focus & State.md_). Focus from a pointer press shows no indicator. Subtle Primary and Danger buttons draw it in their colorway's Secondary color. Dark and prominent buttons use the dark indicator.
 
 ---
 

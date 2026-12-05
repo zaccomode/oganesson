@@ -7,8 +7,10 @@ export { default as IconButton } from './buttons/IconButton.svelte';
 export { default as RowButton } from './buttons/RowButton.svelte';
 export { default as TextInput } from './inputs/TextInput.svelte';
 export { default as Textarea } from './inputs/Textarea.svelte';
+export { default as NumberInput } from './inputs/NumberInput.svelte';
 export { default as Switch } from './inputs/Switch.svelte';
 export { default as Select } from './inputs/Select.svelte';
+export { default as SegmentedControl } from './inputs/SegmentedControl.svelte';
 export { default as Form } from './forms/Form.svelte';
 export { default as FormGroup } from './forms/FormGroup.svelte';
 export { default as FormField, type FormFieldControlProps } from './forms/FormField.svelte';
@@ -30,6 +32,7 @@ export type {
 	IconComponent
 } from './buttons/types.js';
 export type { SelectOption } from './inputs/select.js';
+export type { SegmentedControlOption } from './inputs/segmented.js';
 export type { MenuAlign, MenuSide } from './menus/menu.js';
 export type { SheetActionArgs } from './modals/modal.js';
 export type { ToolbarSize } from './toolbars/context.js';
