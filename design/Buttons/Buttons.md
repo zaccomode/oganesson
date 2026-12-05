@@ -75,6 +75,8 @@ _See also: Tooltip Explorations.sketchframe_
 
 All icon-only buttons will show a tooltip after 500ms of being hovered by default. This can be made instant, or the tooltip can be hidden entirely in space-constrained situations or where labels are unnecessary. If an icon-only button is being hovered and is displaying its tooltip, then hover moves to a new icon-only button within 500ms, the tooltip should immediately display on the new button.
 
+Tooltips open and close with the menu motion (see _Animations.md — Menu Motion_), growing from the middle of the edge facing the button. They also travel 4px towards the button as they open, and away from it as they close, so a tooltip above the button rises up out of it and one below drops down from it.
+
 The position of the tooltip (above or below) should be selectable by the developer, with it defaulting to above. Where the system does not have the room to properly display the tooltip, it should automatically change the position such that the tooltip is visible.
 
 The developer may also choose to disable the tooltip entirely, however the system should place tooltips on icon buttons by default.
