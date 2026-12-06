@@ -15,14 +15,14 @@
 			docs: {
 				description: {
 					component:
-						'Text that changes blurs, fades and lifts away while the new text sharpens and fades in from below, word by word or character by character, each a short stagger after the last. Words or characters at the start that stay the same stay still, so a counter only moves the digits that change. Use `direction="down"` for values that go down. Animating on first show (`animateIn`) and on removal (`animateOut`) is off by default. Timing comes from the text motion tokens; see Animations.md, Text Motion.'
+						'Text that changes blurs, fades and lifts away while the new text sharpens and fades in from below, word by word or character by character, each a short stagger after the last. Words or characters at the start that stay the same stay still, so a counter only moves the digits that change; in end-aligned text it’s the ones at the end. The width moves smoothly between versions, so text beside it glides instead of jumping. Use `direction="down"` for values that go down. Animating on first show (`animateIn`) and on removal (`animateOut`) is off by default. Timing comes from the text motion tokens; see Animations.md, Text Motion.'
 				}
 			}
 		}
 	});
 
 	const phrases = ['Saved', 'Saving changes…', 'Couldn’t save, retrying', 'All changes saved'];
-	const demo = $state({ index: 0, count: 1234, shown: true });
+	const demo = $state({ index: 0, count: 1234, shown: true, carbs: '15.2 g', energy: '980' });
 
 	const segments = (root: Element, phase: string) => [
 		...root.querySelectorAll<HTMLElement>(
@@ -162,6 +162,94 @@
 	</div>
 </Story>
 
+<Story
+	name="Right-aligned values"
+	asChild
+	play={async ({ canvasElement }) => {
+		const [carbs, energy] = canvasElement.querySelectorAll<HTMLElement>('.og-text-transition');
+		const unit = canvasElement.querySelector<HTMLElement>('.unit')!;
+		demo.carbs = '15.2 g';
+		demo.energy = '980';
+		await waitFor(() => expect(layers(carbs).length + layers(energy).length).toBe(2));
+		const right = carbs.getBoundingClientRect().right;
+		const unitStart = unit.getBoundingClientRect().left;
+
+		const buttons = canvasElement.querySelectorAll('button');
+		await userEvent.click(buttons[0]);
+		// End-aligned: the shared end (" g") stays still and the number animates,
+		// rippling from its last character back to its first.
+		await waitFor(() => expect(segments(carbs, 'in').length).toBe(4));
+		const incoming = segments(carbs, 'in');
+		await expect(
+			incoming.filter((s) => s.hasAttribute('data-keep')).map((s) => s.textContent)
+		).toEqual(['g']);
+		const moving = incoming.filter((s) => !s.hasAttribute('data-keep'));
+		await expect(moving.map((s) => s.textContent)).toEqual(['1', '5', '5']);
+		if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			await expect(moving.map((s) => s.getAnimations()[0]?.effect?.getTiming().delay)).toEqual([
+				30, 15, 0
+			]);
+		}
+		// The old version hides its " g", which the new one draws in the same place.
+		const leaving = segments(carbs, 'out');
+		await expect(
+			leaving.filter((s) => getComputedStyle(s).visibility === 'visible').map((s) => s.textContent)
+		).toEqual(['1', '5', '.', '2']);
+		const kept = [incoming.at(-1)!, leaving.at(-1)!].map((s) => s.getBoundingClientRect().right);
+		await expect(Math.abs(kept[0] - kept[1])).toBeLessThan(0.5);
+		// The right edge stays put throughout, and the value ends at its own width.
+		await expect(Math.abs(carbs.getBoundingClientRect().right - right)).toBeLessThan(0.5);
+		await waitFor(() => expect(layers(carbs).length).toBe(1));
+		await expect(Math.abs(carbs.getBoundingClientRect().right - right)).toBeLessThan(0.5);
+		await expect(carbs.getAnimations()).toEqual([]);
+
+		// 980 → 1,033: the label after the value moves smoothly with its width.
+		await userEvent.click(buttons[1]);
+		await waitFor(() => expect(layers(energy).length).toBe(2));
+		const width = energy.getAnimations().find((a) => !(a instanceof CSSAnimation));
+		if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			await expect(width).toBeDefined();
+			await expect(width!.effect?.getTiming().duration).toBe(300);
+		}
+		const positions: number[] = [];
+		await waitFor(() => {
+			positions.push(unit.getBoundingClientRect().left);
+			if (layers(energy).length !== 1 || energy.getAnimations().length)
+				throw new Error('Not settled');
+		});
+		const end = positions.at(-1)!;
+		await expect(end).toBeGreaterThan(unitStart);
+		// It never jumps past where it ends up, and goes through points in between.
+		await expect(positions.every((x) => x >= unitStart - 0.5 && x <= end + 0.5)).toBe(true);
+		if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			await expect(positions.some((x) => x > unitStart + 1 && x < end - 1)).toBe(true);
+		}
+		// Settled, the value is its natural width again.
+		await expect(energy.style.width).toBe('');
+		await expect(energy.hasAttribute('data-align')).toBe(false);
+		demo.carbs = '15.2 g';
+		demo.energy = '980';
+	}}
+>
+	<div class="stack">
+		<Text variant="label" as="div" class="summary">
+			<span>Carbs</span>
+			<span class="end"><TextTransition text={demo.carbs} by="character" /></span>
+		</Text>
+		<Text variant="label" as="p">
+			<TextTransition text={demo.energy} by="character" /> <span class="unit">Kilojoules</span>
+		</Text>
+		<div class="row">
+			<Button onclick={() => (demo.carbs = demo.carbs === '15.2 g' ? '155 g' : '15.2 g')}>
+				Change carbs
+			</Button>
+			<Button onclick={() => (demo.energy = demo.energy === '980' ? '1,033' : '980')}>
+				Change energy
+			</Button>
+		</div>
+	</div>
+</Story>
+
 <style>
 	.stack {
 		display: flex;
@@ -173,6 +261,14 @@
 		display: flex;
 		align-items: center;
 		gap: 8px;
+	}
+	:global(.summary) {
+		display: flex;
+		justify-content: space-between;
+		width: 200px;
+	}
+	.end {
+		text-align: end;
 	}
 	:global(.slot) {
 		min-height: 1.5em;

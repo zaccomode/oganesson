@@ -8,9 +8,13 @@ enough for the largest reasonable value and no wider. `decimals` sets how many
 decimal places it accepts (none by default). The value shows with digit
 grouping ("1,234") and is checked when the input loses focus or Enter is
 pressed: it's rounded to `decimals` places and kept within `min` and `max`, and
-anything that isn't a number puts the last value back.
+anything that isn't a number puts the last value back. Grouping separators are
+only accepted where the locale puts them, so "2,50" in en-US is rejected
+rather than read as 250.
 
-Set `nudge` to show − and + controls that move the value by `step`. The arrow
+Set `nudge` to show − and + controls that move the value by `step` (or by one
+unit of precision, when `step` is finer than `decimals` and rounding would
+otherwise leave the value where it was). The arrow
 keys always nudge by `step`, Page Up and Page Down by ten steps, and Home and
 End go to `min` and `max`.
 
@@ -32,7 +36,7 @@ ellipsis ("0,000...").
 	import { squircle } from '../internal/squircle.svelte.js';
 	import type { IconComponent } from '../buttons/types.js';
 	import { connectFormField, joinIds } from '../forms/context.js';
-	import { formatNumber, limit, parseNumber, type NumberRules } from './number.js';
+	import { formatNumber, limit, nudgeValue, parseNumber, type NumberRules } from './number.js';
 
 	interface Props extends Omit<
 		HTMLInputAttributes,
@@ -131,7 +135,8 @@ ellipsis ("0,000...").
 	function nudgeBy(steps: number) {
 		if (disabled || readonly) return;
 		if (editing) commit();
-		setValue(value === null ? 0 : value + steps * step);
+		if (value === null) setValue(0);
+		else setValue(nudgeValue(value, steps, step, rules));
 	}
 
 	function handleKeydown(event: KeyboardEvent & { currentTarget: HTMLInputElement }) {
