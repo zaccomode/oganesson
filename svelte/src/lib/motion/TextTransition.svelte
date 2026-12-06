@@ -6,7 +6,10 @@ in from below, timed by the `--og-*-text-*` tokens. Set `by` to animate word
 by word (the default) or character by character; each word or character
 follows the one before it by a short stagger. Words or characters at the start
 that haven't changed stay still, so a counter only animates the digits that
-change. `direction="down"` reverses the travel.
+change; in end-aligned text (`text-align: end`, or `right` in left-to-right
+text) it's the ones at the end instead, and the stagger runs from the end.
+The width moves smoothly from the old text's to the new one's, so text beside
+it glides rather than jumps. `direction="down"` reverses the travel.
 
 It renders inline, so put it inside `<Text>` or any other text. Screen readers
 read the current text as one piece; add `aria-live` if a change should be
@@ -22,8 +25,15 @@ it's removed.
 ```
 -->
 <script lang="ts">
+	import { tick } from 'svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
-	import { isSpace, sharedPrefix, splitText, type TextTransitionUnit } from './text-transition.js';
+	import {
+		isSpace,
+		sharedPrefix,
+		sharedSuffix,
+		splitText,
+		type TextTransitionUnit
+	} from './text-transition.js';
 
 	interface Props extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {
 		text: string;
@@ -49,26 +59,40 @@ it's removed.
 
 	/**
 	 * One version of the text. The newest is `in` (or `still` before anything has
-	 * changed); older ones are `out` until their exit finishes. `keep` leading
-	 * segments are shared with the version that replaced or preceded it, and
-	 * don't animate.
+	 * changed); older ones are `out` until their exit finishes. `keep` segments
+	 * are shared with the version that replaced or preceded it, and don't
+	 * animate: leading ones when `from` is `start`, trailing ones when it's `end`
+	 * (end-aligned text, where the end is what stays in place).
 	 */
 	interface Layer {
 		id: number;
 		segments: string[];
 		keep: number;
+		from: Align;
 		phase: 'still' | 'in' | 'out';
 	}
+
+	type Align = 'start' | 'end';
 
 	let nextId = 0;
 	// Only the initial values are wanted here: later changes go through the effect below.
 	// svelte-ignore state_referenced_locally
 	let layers = $state<Layer[]>([
-		{ id: nextId++, segments: splitText(text, by), keep: 0, phase: animateIn ? 'in' : 'still' }
+		{
+			id: nextId++,
+			segments: splitText(text, by),
+			keep: 0,
+			from: 'start',
+			phase: animateIn ? 'in' : 'still'
+		}
 	]);
 
 	// svelte-ignore state_referenced_locally
 	let shown = { text, by };
+
+	let root: HTMLSpanElement | undefined = $state();
+	/** The running width change, held at its end until only the new version is left. */
+	let resizing: Animation | undefined;
 
 	$effect.pre(() => {
 		if (text === shown.text && by === shown.by) return;
@@ -78,16 +102,96 @@ it's removed.
 		shown = { text, by };
 		// Switching between words and characters re-splits the same text: no animation.
 		if (sameText) {
+			release();
 			layers = [{ ...current, segments, keep: 0, phase: 'still' }];
 			return;
 		}
-		const keep = sharedPrefix(current.segments, segments);
+		const align = root ? alignOf(root) : 'start';
+		const from: Align = align === 'end' ? 'end' : 'start';
+		const keep = (from === 'end' ? sharedSuffix : sharedPrefix)(current.segments, segments);
+		const startWidth = root && pin(root, align);
 		layers = [
 			...layers.slice(0, -1),
-			{ ...current, keep: Math.max(current.keep, keep), phase: 'out' },
-			{ id: nextId++, segments, keep, phase: 'in' }
+			{
+				...current,
+				keep: current.from === from ? Math.max(current.keep, keep) : keep,
+				from,
+				phase: 'out'
+			},
+			{ id: nextId++, segments, keep, from, phase: 'in' }
 		];
+		if (root && startWidth !== undefined) {
+			const node = root;
+			void tick().then(() => resize(node, startWidth));
+		}
 	});
+
+	/** How the text is aligned on its line, from its inherited `text-align` and `direction`. */
+	function alignOf(node: HTMLElement): Align | 'center' {
+		const { textAlign, direction } = getComputedStyle(node);
+		if (textAlign.endsWith('center')) return 'center';
+		if (textAlign === 'end') return 'end';
+		return textAlign.endsWith(direction === 'rtl' ? 'left' : 'right') ? 'end' : 'start';
+	}
+
+	/** Layer elements, oldest first. */
+	const layerNodes = (node: HTMLElement) => [
+		...node.querySelectorAll<HTMLElement>(':scope > .og-text-transition-layer')
+	];
+
+	/**
+	 * Before a change: holds every version at its current width, so none reflows
+	 * while the width changes, lines them up on the edge that stays in place,
+	 * and returns the width to start from.
+	 */
+	function pin(node: HTMLElement, align: Align | 'center'): number {
+		const width = parseFloat(getComputedStyle(node).width);
+		node.dataset.align = align;
+		for (const layer of layerNodes(node)) layer.style.width = getComputedStyle(layer).width;
+		return width;
+	}
+
+	/** After a change: moves the width from where it was to the new version's. */
+	function resize(node: HTMLElement, startWidth: number) {
+		resizing?.cancel();
+		const incoming = layerNodes(node).at(-1);
+		if (!incoming) return;
+		// Not pinned yet, and lined up rather than stretched, so this is its own width.
+		const endWidth = getComputedStyle(incoming).width;
+		incoming.style.width = endWidth;
+		const style = getComputedStyle(node);
+		resizing = node.animate([{ width: `${startWidth}px` }, { width: endWidth }], {
+			duration: toMs(style.getPropertyValue('--og-duration-text-in')),
+			easing: style.getPropertyValue('--og-ease-text-in').trim() || 'ease-out',
+			fill: 'forwards'
+		});
+	}
+
+	/** Lets the text size itself again. */
+	function release() {
+		resizing?.cancel();
+		resizing = undefined;
+		if (!root) return;
+		delete root.dataset.align;
+		for (const layer of layerNodes(root)) layer.style.width = '';
+	}
+
+	/** Once only the new version is left and the width has arrived, release it. */
+	$effect(() => {
+		if (layers.length !== 1 || layers[0].phase !== 'still' || !resizing) return;
+		const animation = resizing;
+		void animation.finished
+			.catch(() => {})
+			.then(() => {
+				if (resizing === animation) release();
+			});
+	});
+
+	function toMs(time: string): number {
+		const match = /^\s*(-?[\d.]+)(m?s)\s*$/.exec(time);
+		if (!match) return 0;
+		return Number(match[1]) * (match[2] === 's' ? 1000 : 1);
+	}
 
 	/** Calls `done` once every animation inside the node has finished, unless the node goes first. */
 	function afterAnimations(done: () => void) {
@@ -134,15 +238,29 @@ it's removed.
 		return { duration: end };
 	}
 
-	/** Each animated segment's place in the stagger, counting from the first that changes. */
+	/** Whether a segment is shared with the neighbouring version, so stays still. */
+	function kept(layer: Layer, i: number): boolean {
+		return layer.from === 'end' ? i >= layer.segments.length - layer.keep : i < layer.keep;
+	}
+
+	/**
+	 * Each animated segment's place in the stagger, counting from the first that
+	 * changes: from the start, or from the end in end-aligned text.
+	 */
 	function staggerIndex(layer: Layer, i: number): number {
 		let n = 0;
-		for (let j = layer.keep; j < i; j++) if (!isSpace(layer.segments[j])) n++;
+		if (layer.from === 'end') {
+			const last = layer.segments.length - layer.keep;
+			for (let j = i + 1; j < last; j++) if (!isSpace(layer.segments[j])) n++;
+		} else {
+			for (let j = layer.keep; j < i; j++) if (!isSpace(layer.segments[j])) n++;
+		}
 		return n;
 	}
 </script>
 
 <span
+	bind:this={root}
 	{...rest}
 	class={['og-text-transition', className]}
 	data-by={by}
@@ -164,7 +282,7 @@ it's removed.
 			{#each layer.segments as segment, i (i)}
 				{#if isSpace(segment)}{segment}{:else}<span
 						class="og-text-transition-segment"
-						data-keep={i < layer.keep ? '' : undefined}
+						data-keep={kept(layer, i) ? '' : undefined}
 						style:--og-text-index={staggerIndex(layer, i)}
 					>
 						{segment}
@@ -177,8 +295,11 @@ it's removed.
 <style>
 	/*
 	 * Versions of the text are stacked in one grid cell, so the old one can
-	 * leave from exactly where it was while the new one arrives. The container
-	 * is as wide as the widest version until the old one has gone.
+	 * leave from exactly where it was while the new one arrives. During a change
+	 * the container's width moves from the old version's to the new one's (set
+	 * by script), each version is held at its own width, and they line up on
+	 * the edge that stays in place (data-align), so the wider one overflows on
+	 * the other side.
 	 */
 	.og-text-transition {
 		display: inline-grid;
@@ -211,6 +332,23 @@ it's removed.
 	.og-text-transition-layer {
 		grid-area: 1 / 1;
 		white-space: pre-wrap;
+	}
+
+	/* The one column is exactly the container's width, so versions line up on its edges. */
+	.og-text-transition[data-align] {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.og-text-transition[data-align='start'] > .og-text-transition-layer {
+		justify-self: start;
+	}
+
+	.og-text-transition[data-align='end'] > .og-text-transition-layer {
+		justify-self: end;
+	}
+
+	.og-text-transition[data-align='center'] > .og-text-transition-layer {
+		justify-self: center;
 	}
 
 	.og-text-transition-layer[data-phase='out'] {

@@ -25,3 +25,10 @@ export function sharedPrefix(a: readonly string[], b: readonly string[]): number
 	while (i < a.length && i < b.length && a[i] === b[i]) i++;
 	return i;
 }
+
+/** How many trailing segments two splits share; in end-aligned text these stay still on a change. */
+export function sharedSuffix(a: readonly string[], b: readonly string[]): number {
+	let i = 0;
+	while (i < a.length && i < b.length && a[a.length - 1 - i] === b[b.length - 1 - i]) i++;
+	return i;
+}
