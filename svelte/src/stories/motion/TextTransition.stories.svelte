@@ -232,11 +232,11 @@
 	}}
 >
 	<div class="stack">
-		<Text variant="body" as="div" class="summary">
+		<Text variant="label" as="div" class="summary">
 			<span>Carbs</span>
 			<span class="end"><TextTransition text={demo.carbs} by="character" /></span>
 		</Text>
-		<Text variant="body" as="p">
+		<Text variant="label" as="p">
 			<TextTransition text={demo.energy} by="character" /> <span class="unit">Kilojoules</span>
 		</Text>
 		<div class="row">
