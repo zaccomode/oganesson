@@ -110,11 +110,19 @@ Text animates word by word or character by character, and each word or character
 
 Word is the default. Spaces between words never animate. Characters are whole graphemes, so accented letters and emoji move as one.
 
-The stagger counts from the first word or character that changes, so the ripple starts where the change does rather than waiting on text that stays put.
+The stagger counts from the first word or character that changes, so the ripple starts where the change does rather than waiting on text that stays put. In end-aligned text it runs the other way, from the last word or character that changes back towards the start (see Unchanged Text).
 
 ### Unchanged Text
 
 Words or characters at the start of the text that are the same in both versions stay still and sharp, and only what comes after them animates. A counter going from 1,234 to 1,235 only animates the last digit, and _Saving changes_ becoming _Saving draft_ only animates _draft_. Matching only applies from the start: a word that appears in both versions but after the first difference still animates.
+
+That only holds where the start of the text stays in place, which is when the text is start-aligned. In end-aligned text, such as a value right-aligned in a table or a summary row, the end stays in place instead, so the match runs from the end: words or characters at the end that are the same in both versions stay still, and only what comes before them animates. A weight going from _15.2 g_ to _155 g_ keeps _ g_ still and animates the number. The alignment is the text's own: end-aligned means aligned to the end of the line in the text's direction (right in left-to-right text). Centred and justified text match from the start, like start-aligned text.
+
+### Width
+
+The text's width changes smoothly from the old version's to the new one's, so whatever sits beside it, such as a unit after a value or the rest of a sentence, glides to its new place instead of jumping. The width follows the arriving text's timing (the _New text (in)_ duration and curve above) and starts as the change does. While the width changes, neither version reflows: each keeps its own line breaks and stays aligned to the edge that stays in place, so the narrower one is never squeezed and the wider one can briefly extend past the shrinking width as it leaves.
+
+Text that animates in the first time it shows, or out when it's removed, takes its full width straight away; only a change from one version to another animates the width.
 
 ### Direction
 

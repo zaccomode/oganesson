@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isSpace, sharedPrefix, splitText } from './text-transition';
+import { isSpace, sharedPrefix, sharedSuffix, splitText } from './text-transition';
 
 describe('splitText', () => {
 	it('splits words, keeping the whitespace between them', () => {
@@ -19,6 +19,15 @@ describe('sharedPrefix', () => {
 		expect(sharedPrefix(['1', ',', '2', '3', '4'], ['1', ',', '2', '3', '5'])).toBe(4);
 		expect(sharedPrefix(['a'], ['b'])).toBe(0);
 		expect(sharedPrefix(['a', 'b'], ['a'])).toBe(1);
+	});
+});
+
+describe('sharedSuffix', () => {
+	it('counts the trailing segments that match', () => {
+		expect(sharedSuffix(['1', '5', '.', '2', ' ', 'g'], ['1', '5', '5', ' ', 'g'])).toBe(2);
+		expect(sharedSuffix(['a'], ['b'])).toBe(0);
+		expect(sharedSuffix(['a', 'b'], ['b'])).toBe(1);
+		expect(sharedSuffix([], ['b'])).toBe(0);
 	});
 });
 
