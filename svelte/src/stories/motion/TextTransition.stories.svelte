@@ -15,7 +15,7 @@
 			docs: {
 				description: {
 					component:
-						'Text that changes blurs, fades and lifts away while the new text sharpens and fades in from below, word by word or character by character, each a short stagger after the last. Words or characters at the start that stay the same stay still, so a counter only moves the digits that change; in end-aligned text it's the ones at the end. The width moves smoothly between versions, so text beside it glides instead of jumping. Use `direction="down"` for values that go down. Animating on first show (`animateIn`) and on removal (`animateOut`) is off by default. Timing comes from the text motion tokens; see Animations.md, Text Motion.'
+						'Text that changes blurs, fades and lifts away while the new text sharpens and fades in from below, word by word or character by character, each a short stagger after the last. Words or characters at the start that stay the same stay still, so a counter only moves the digits that change; in end-aligned text it’s the ones at the end. The width moves smoothly between versions, so text beside it glides instead of jumping. Use `direction="down"` for values that go down. Animating on first show (`animateIn`) and on removal (`animateOut`) is off by default. Timing comes from the text motion tokens; see Animations.md, Text Motion.'
 				}
 			}
 		}
