@@ -2,6 +2,7 @@ import ChevronDown from '@lucide/svelte/icons/chevron-down';
 import ChevronRight from '@lucide/svelte/icons/chevron-right';
 import ChevronsUpDown from '@lucide/svelte/icons/chevrons-up-down';
 import Check from '@lucide/svelte/icons/check';
+import GripVertical from '@lucide/svelte/icons/grip-vertical';
 import Minus from '@lucide/svelte/icons/minus';
 import Plus from '@lucide/svelte/icons/plus';
 import X from '@lucide/svelte/icons/x';
@@ -23,6 +24,9 @@ export interface OganessonIcons {
 	check: Component<any>;
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	close: Component<any>;
+	/** The sortable list's drag handle. */
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
+	grip: Component<any>;
 	/** The number input's nudge down control. */
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	minus: Component<any>;
@@ -37,6 +41,7 @@ export const defaultIcons: OganessonIcons = {
 	chevronsUpDown: ChevronsUpDown,
 	check: Check,
 	close: X,
+	grip: GripVertical,
 	minus: Minus,
 	plus: Plus
 };

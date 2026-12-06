@@ -34,7 +34,22 @@ element: the line is drawn as its top border, 8px above its content.
 	const uid = $props.id();
 	const titleId = `${uid}-title`;
 
-	setFormGroupContext();
+	// While content inside is lifted past the group's edges, the squircle clip
+	// gives way to a plain 16px rounded rectangle, which doesn't clip. (A radius
+	// of 0 is below the squircle minimum, so the attachment keeps the CSS radius.)
+	let lifts = $state(0);
+
+	setFormGroupContext({
+		liftClip() {
+			lifts++;
+			let released = false;
+			return () => {
+				if (released) return;
+				released = true;
+				lifts--;
+			};
+		}
+	});
 </script>
 
 <div
@@ -46,7 +61,11 @@ element: the line is drawn as its top border, 8px above its content.
 	{#if title}
 		<p id={titleId} class="og-subtitle og-form-group-title">{title}</p>
 	{/if}
-	<div class="og-form-group-body" {@attach squircle()}>
+	<div
+		class="og-form-group-body"
+		data-lifted={lifts > 0 ? '' : undefined}
+		{@attach squircle(() => ({ radius: lifts > 0 ? 0 : undefined }))}
+	>
 		{@render children()}
 	</div>
 </div>
