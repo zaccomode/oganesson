@@ -183,6 +183,27 @@ Wrap a field that only applies some of the time in `<Reveal when={…}>`, direct
 
 `<Reveal>` works anywhere, not only in forms. For your own wrapper element, use the transition directly: `in:reveal out:reveal` (`import { reveal } from 'oganesson-svelte'`).
 
+For content that appears within a row, such as an icon before a label, pass `axis="x"` (or `in:reveal={{ axis: 'x' }} out:reveal={{ axis: 'x' }}`): it opens the content's width and the row's column gap instead. Give a drop shadow room past the motion's clip with `clipMargin`.
+
+### Sortable lists
+
+```svelte
+<script>
+	import { FormGroup, SortableList, SortableHandle, Text } from 'oganesson-svelte';
+</script>
+
+<FormGroup title="Method">
+	<SortableList bind:items={steps} label={(step, i) => `Move step ${i + 1}`}>
+		{#snippet row(step, i, handle)}
+			<SortableHandle {...handle} />
+			<Text as="span">{step.text}</Text>
+		{/snippet}
+	</SortableList>
+</FormGroup>
+```
+
+Each item needs a unique, stable `key`. Spread the `row` snippet's `handle` on a `<SortableHandle>` (or your own button): people drag it to reorder, or focus it and press Up or Down. The row's content sits in a row 8px apart. The dragged row lifts onto acrylic and follows the pointer while the others slide out of its way; `onreorder(from, to)` fires after each move. Rows are separated like a form group's items, and inside a `<FormGroup>` the group lets a lifted row's edges and shadow show.
+
 ### Menus
 
 ```svelte
@@ -275,7 +296,7 @@ Every token is a CSS custom property, e.g. `var(--og-color-primary-thin-glass)`,
 
 ### Icons
 
-`<Icon>` accepts any Svelte icon component (Lucide, Phosphor, Tabler, …) or raw SVG, and sizes and colours it to fit: `--og-icon-size` (16px by default) and the surrounding text colour. To replace the icons Oganesson draws itself, call `setOganessonIcons({ close: MyX })` in your root layout (`chevronDown`, `chevronRight`, `chevronsUpDown`, `check`, `close`, `minus` and `plus`).
+`<Icon>` accepts any Svelte icon component (Lucide, Phosphor, Tabler, …) or raw SVG, and sizes and colours it to fit: `--og-icon-size` (16px by default) and the surrounding text colour. To replace the icons Oganesson draws itself, call `setOganessonIcons({ close: MyX })` in your root layout (`chevronDown`, `chevronRight`, `chevronsUpDown`, `check`, `close`, `grip`, `minus` and `plus`).
 
 ### Squircles
 

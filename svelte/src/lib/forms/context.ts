@@ -52,14 +52,30 @@ export function getFormFieldContext(): FormFieldContext | undefined {
 	return getContext<FormFieldContext | undefined>(FIELD);
 }
 
-export function setFormGroupContext() {
-	setContext(GROUP, true);
+/** What a `<FormGroup>` offers the content inside it. */
+export interface FormGroupContext {
+	/**
+	 * Drops the group's squircle clip, which would cut off content that rises
+	 * past the group's edges (such as a lifted sortable row and its shadow),
+	 * until the returned function is called. The group keeps a plain rounded
+	 * rectangle meanwhile.
+	 */
+	liftClip(): () => void;
+}
+
+export function setFormGroupContext(context: FormGroupContext) {
+	setContext(GROUP, context);
 	// Content inside a group is no longer inside any outer field.
 	setContext(FIELD, undefined);
 }
 
+/** The enclosing `<FormGroup>`, if any. */
+export function getFormGroupContext(): FormGroupContext | undefined {
+	return getContext<FormGroupContext | undefined>(GROUP);
+}
+
 export function inFormGroup(): boolean {
-	return getContext<boolean | undefined>(GROUP) === true;
+	return getFormGroupContext() !== undefined;
 }
 
 export function setFormContext(context: FormContext) {
