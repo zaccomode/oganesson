@@ -74,11 +74,14 @@ Inside a `<Toolbar>`, the button renders through Bits UI `Toolbar.Button` (or
 
 	const element = $derived(href === undefined ? 'button' : 'a');
 	// Links leave out what they don't set, so a toolbar's roving tabindex stands.
+	// Browsers let any `<a href>` be dragged, which picks up a ghost of the link
+	// instead of pressing it; buttons rendered as links aren't draggable.
 	const elementAttributes = $derived(
 		element === 'button'
 			? { type: type ?? 'button', disabled }
 			: {
 					href: disabled ? undefined : href,
+					draggable: 'false' as const,
 					...(disabled && { 'aria-disabled': 'true' as const, role: 'link', tabindex: -1 })
 				}
 	);
@@ -197,6 +200,8 @@ Inside a `<Toolbar>`, the button renders through Bits UI `Toolbar.Button` (or
 		white-space: nowrap;
 		cursor: pointer;
 		-webkit-tap-highlight-color: transparent;
+		/* Safari ignores draggable="false" on links without this. */
+		-webkit-user-drag: none;
 	}
 
 	.og-button:focus-visible {
