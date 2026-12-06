@@ -17,6 +17,9 @@ while a switch is on:
 The content sits in a plain `<div>`, which takes any other attributes. Inside a
 `<FormGroup>` that div is the group's item, so it carries the separator line.
 
+Pass `axis="x"` for content that appears within a row, such as an icon before
+a label: it opens sideways instead. Give a drop shadow room with `clipMargin`.
+
 It only animates when `when` changes: content already showing when the page,
 or a modal around it, opens or closes doesn't animate on its own. For a custom
 wrapper, use the `reveal` transition directly as `in:reveal out:reveal`.
@@ -24,19 +27,23 @@ wrapper, use the `reveal` transition directly as `in:reveal out:reveal`.
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
-	import { reveal } from './reveal.js';
+	import { reveal, type RevealAxis } from './reveal.js';
 
 	interface Props extends HTMLAttributes<HTMLDivElement> {
 		/** Whether the content shows. */
 		when: boolean;
+		/** `'y'` (the default) opens the content's height; `'x'` opens its width, within a row. */
+		axis?: RevealAxis;
+		/** How far past its edges, in px, the content may paint while it animates, such as for a shadow. */
+		clipMargin?: number;
 		children: Snippet;
 	}
 
-	let { when, children, ...rest }: Props = $props();
+	let { when, axis = 'y', clipMargin, children, ...rest }: Props = $props();
 </script>
 
 {#if when}
-	<div {...rest} in:reveal out:reveal>
+	<div {...rest} in:reveal={{ axis, clipMargin }} out:reveal={{ axis, clipMargin }}>
 		{@render children()}
 	</div>
 {/if}
