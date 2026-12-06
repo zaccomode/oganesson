@@ -108,10 +108,16 @@ uses the `--og-*-movement` tokens, so reduced motion turns it off.
 				const at = indexOf(item.key);
 				const to = at + (event.key === 'ArrowUp' ? -1 : 1);
 				if (!move(at, to)) return;
-				announcement = `Moved to position ${to + 1} of ${items.length}`;
+				// Cleared first, so a message that repeats the last one (two rows each
+				// moved to position 2) still changes the live region and is read out.
+				const message = `Moved to position ${to + 1} of ${items.length}`;
+				announcement = '';
 				// Moving the row in the DOM blurs its handle; keep focus on it.
 				const handle = event.currentTarget as HTMLElement;
-				void tick().then(() => handle.focus());
+				void tick().then(() => {
+					announcement = message;
+					handle.focus();
+				});
 			},
 			onpointerdown(event) {
 				if (event.button !== 0 || !event.isPrimary || dragging || !list) return;
