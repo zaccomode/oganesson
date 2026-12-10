@@ -1,5 +1,5 @@
 <script module lang="ts">
-	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import { defineMeta } from '@storybook/sveltekit';
 	import { expect } from 'storybook/test';
 	import { Text } from '#lib';
 	import { typography, type TextVariant } from '#lib/tokens.js';

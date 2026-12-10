@@ -1,5 +1,5 @@
 <script module lang="ts">
-	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import { defineMeta } from '@storybook/sveltekit';
 	import { expect, userEvent, within } from 'storybook/test';
 	import { Shapes } from '@lucide/svelte';
 	import { FormField, FormGroup, Select, Switch, Text, TextInput, type SelectOption } from '#lib';

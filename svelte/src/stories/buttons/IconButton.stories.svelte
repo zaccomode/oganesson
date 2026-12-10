@@ -1,5 +1,5 @@
 <script module lang="ts">
-	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import { defineMeta } from '@storybook/sveltekit';
 	import { expect, userEvent, waitFor, within } from 'storybook/test';
 	// Trusted input from the test browser. Synthetic events don't drive the browser's
 	// :focus-visible heuristics, which decide whether returned focus shows a tooltip.
