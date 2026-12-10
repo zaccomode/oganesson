@@ -1,5 +1,5 @@
 <script module lang="ts">
-	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import { defineMeta } from '@storybook/sveltekit';
 	import { expect } from 'storybook/test';
 	import { ChevronRight, ExternalLink, Inbox, LogOut, Star } from '@lucide/svelte';
 	import { RowButton } from '#lib';

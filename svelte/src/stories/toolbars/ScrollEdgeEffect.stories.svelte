@@ -1,5 +1,5 @@
 <script module lang="ts">
-	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import { defineMeta } from '@storybook/sveltekit';
 	import { expect, waitFor } from 'storybook/test';
 	import { Component as Placeholder } from '@lucide/svelte';
 	import { IconButton, ScrollEdgeEffect, Text, Toolbar, ToolbarGroup, TooltipProvider } from '#lib';
