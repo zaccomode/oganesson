@@ -240,7 +240,7 @@ Where its placeholder or content already explains it, place it straight in the
 		display: flex;
 		flex: 1;
 		min-width: 0;
-		color: var(--og-color-dark);
+		color: var(--og-color-fg);
 		cursor: text;
 		/* No press layer: clicking into a field focuses it, which the focus
 		   indicator already shows (Inputs.md). */
@@ -250,20 +250,20 @@ Where its placeholder or content already explains it, place it straight in the
 	/* Standard input states (Inputs.md): the default style doesn't change on
 	   hover; the subtle style takes thin glass while hovered or focused. */
 	.og-textarea[data-appearance='default'] .og-textarea-field {
-		--og-surface-bg: var(--og-color-dark-thin-glass);
+		--og-surface-bg: var(--og-color-fg-thin-glass);
 		--og-surface-hover: transparent;
 	}
 
 	.og-textarea[data-appearance='subtle'] .og-textarea-field {
-		--og-surface-hover: var(--og-color-dark-thin-glass);
+		--og-surface-hover: var(--og-color-fg-thin-glass);
 	}
 
 	.og-textarea[data-appearance='subtle'] .og-textarea-box:focus-within .og-textarea-field {
-		--og-surface-bg: var(--og-color-dark-thin-glass);
+		--og-surface-bg: var(--og-color-fg-thin-glass);
 	}
 
 	.og-textarea-field[data-disabled] {
-		color: var(--og-color-dark-secondary);
+		color: var(--og-color-fg-secondary);
 		cursor: default;
 	}
 
@@ -285,7 +285,7 @@ Where its placeholder or content already explains it, place it straight in the
 	}
 
 	textarea::placeholder {
-		color: var(--og-color-dark-secondary);
+		color: var(--og-color-fg-secondary);
 		opacity: 1;
 	}
 
@@ -329,7 +329,7 @@ Where its placeholder or content already explains it, place it straight in the
 
 	.og-textarea-resize path {
 		fill: none;
-		stroke: var(--og-color-dark-secondary);
+		stroke: var(--og-color-fg-secondary);
 		stroke-width: 1;
 		stroke-linecap: round;
 	}

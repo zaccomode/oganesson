@@ -245,11 +245,11 @@ Inside a `<Toolbar>`, the button renders through Bits UI `Toolbar.Button` (or
 	/* ── Subtle colourways ─────────────────────────────────────────────────── */
 
 	.og-button[data-colorway='dark'] {
-		--og-button-fg: var(--og-color-dark);
-		--og-button-fg-secondary: var(--og-color-dark-secondary);
-		--og-surface-hover: var(--og-color-dark-thin-glass);
-		--og-surface-press: var(--og-color-dark-thick-glass);
-		--og-surface-bg-active: var(--og-color-dark-thin-glass);
+		--og-button-fg: var(--og-color-fg);
+		--og-button-fg-secondary: var(--og-color-fg-secondary);
+		--og-surface-hover: var(--og-color-fg-thin-glass);
+		--og-surface-press: var(--og-color-fg-thick-glass);
+		--og-surface-bg-active: var(--og-color-fg-thin-glass);
 	}
 
 	.og-button[data-colorway='primary'] {
@@ -271,11 +271,12 @@ Inside a `<Toolbar>`, the button renders through Bits UI `Toolbar.Button` (or
 	/* ── Prominent ─────────────────────────────────────────────────────────── */
 
 	.og-button[data-appearance='prominent'] {
-		--og-button-fg: var(--og-color-white);
-		--og-button-fg-secondary: var(--og-color-white-secondary);
+		/* The same in both modes (Colors.md, Dark Mode): the light palette's White. */
+		--og-button-fg: #ffffff;
+		--og-button-fg-secondary: rgba(255, 255, 255, 0.6);
 		/* Prominent buttons don't change colour on hover; pressing lightens them. */
 		--og-surface-hover: transparent;
-		--og-surface-press: var(--og-color-white-thick-glass);
+		--og-surface-press: rgba(255, 255, 255, 0.141);
 		/* One-off gradient for prominent buttons (Buttons.md), not palette colours. */
 		background-image: linear-gradient(180deg, #3f434a 0%, #090a0c 100%);
 	}

@@ -115,16 +115,16 @@ lists of options or where the state may be indeterminate.
 		outline: none;
 		-webkit-tap-highlight-color: transparent;
 		transition: background-color var(--og-duration-movement) var(--og-ease-movement);
-		--og-surface-bg: var(--og-color-dark-thin-glass);
-		--og-surface-hover: var(--og-color-dark-thin-glass);
+		--og-surface-bg: var(--og-color-fg-thin-glass);
+		--og-surface-hover: var(--og-color-fg-thin-glass);
 		/* No press layer: pressing stretches the thumb instead (see below). */
 		--og-surface-press: transparent;
 	}
 
 	/* On: a dark track, so hover lightens it instead. */
 	:global(.og-switch-track[aria-checked='true']) {
-		--og-surface-bg: var(--og-color-dark);
-		--og-surface-hover: var(--og-color-white-thin-glass);
+		--og-surface-bg: var(--og-color-fg);
+		--og-surface-hover: var(--og-color-inverse-thin-glass);
 	}
 
 	:global(.og-switch-track:disabled) {
@@ -144,7 +144,7 @@ lists of options or where the state may be indeterminate.
 		height: 16px;
 		margin-inline-start: 0;
 		border-radius: 8px;
-		background-color: var(--og-color-dark);
+		background-color: var(--og-color-fg);
 		pointer-events: none;
 		transition:
 			margin-inline-start var(--og-duration-movement) var(--og-ease-movement),
@@ -154,7 +154,7 @@ lists of options or where the state may be indeterminate.
 
 	:global(.og-switch-track[aria-checked='true'] > .og-switch-thumb) {
 		margin-inline-start: 20px;
-		background-color: var(--og-color-white);
+		background-color: var(--og-color-inverse);
 	}
 
 	/*

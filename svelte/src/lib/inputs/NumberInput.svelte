@@ -288,7 +288,7 @@ ellipsis ("0,000...").
 		min-width: 0;
 		height: 30px;
 		padding: 6px 10px;
-		color: var(--og-color-dark);
+		color: var(--og-color-fg);
 		cursor: text;
 		--og-icon-size: 16px;
 		/* No press layer: clicking into a field focuses it (Inputs.md). */
@@ -298,16 +298,16 @@ ellipsis ("0,000...").
 	/* Standard input states (Inputs.md): the default style doesn't change on
 	   hover; the subtle style takes thin glass while hovered or focused. */
 	.og-number-input[data-appearance='default'] > .og-number-input-field {
-		--og-surface-bg: var(--og-color-dark-thin-glass);
+		--og-surface-bg: var(--og-color-fg-thin-glass);
 		--og-surface-hover: transparent;
 	}
 
 	.og-number-input[data-appearance='subtle'] > .og-number-input-field {
-		--og-surface-hover: var(--og-color-dark-thin-glass);
+		--og-surface-hover: var(--og-color-fg-thin-glass);
 	}
 
 	.og-number-input[data-appearance='subtle']:focus-within > .og-number-input-field {
-		--og-surface-bg: var(--og-color-dark-thin-glass);
+		--og-surface-bg: var(--og-color-fg-thin-glass);
 	}
 
 	.og-number-input-field[data-icon] {
@@ -321,16 +321,16 @@ ellipsis ("0,000...").
 	}
 
 	.og-number-input-field[data-disabled] {
-		color: var(--og-color-dark-secondary);
+		color: var(--og-color-fg-secondary);
 		cursor: default;
 	}
 
 	.og-number-input-field > :global(.og-number-input-icon) {
-		color: var(--og-color-dark-secondary);
+		color: var(--og-color-fg-secondary);
 	}
 
 	.og-number-input:focus-within :global(.og-number-input-icon) {
-		color: var(--og-color-dark);
+		color: var(--og-color-fg);
 	}
 
 	input:not([type='hidden']) {
@@ -348,7 +348,7 @@ ellipsis ("0,000...").
 	}
 
 	input::placeholder {
-		color: var(--og-color-dark-secondary);
+		color: var(--og-color-fg-secondary);
 		opacity: 1;
 	}
 
@@ -371,6 +371,6 @@ ellipsis ("0,000...").
 	.og-number-input-separator {
 		width: 1px;
 		height: 12px;
-		background-color: var(--og-color-dark-thick-glass);
+		background-color: var(--og-color-fg-thick-glass);
 	}
 </style>

@@ -41,6 +41,7 @@ follows it unless `closeOnEscape` is set.
 	import { getOganessonIcons } from '../icons/context.js';
 	import NoToolbar from '../internal/NoToolbar.svelte';
 	import { elevatedEffects, squircle } from '../internal/squircle.svelte.js';
+	import { followTheme } from '../internal/theme.svelte.js';
 	import ScrollEdgeEffect from '../toolbars/ScrollEdgeEffect.svelte';
 	import Text from '../typography/Text.svelte';
 	import { firstTabbable, SHEET_VIEWPORT_GAP, type SheetActionArgs } from './modal.js';
@@ -131,11 +132,21 @@ follows it unless `closeOnEscape` is set.
 			mutations.disconnect();
 		};
 	}
+
+	// The modal is portalled to the end of the page, so it takes the mode of the
+	// control that opened it (Colors.md, Choosing the Mode): its trigger, or
+	// whatever had focus when it was opened from script.
+	const modalId = $props.id();
+	const triggerId = `og-modal-trigger-${modalId}`;
+	let opener = $state<Element | null>(null);
+	$effect.pre(() => {
+		if (open) opener = document.getElementById(triggerId) ?? document.activeElement;
+	});
 </script>
 
 <Dialog.Root bind:open onOpenChange={handleOpenChange}>
 	{#if trigger}
-		<Dialog.Trigger>
+		<Dialog.Trigger id={triggerId}>
 			{#snippet child({ props })}
 				{@render trigger({ props, open })}
 			{/snippet}
@@ -146,6 +157,7 @@ follows it unless `closeOnEscape` is set.
 		<NoToolbar>
 			<Dialog.Overlay class="og-modal-overlay" data-og-modal="sheet" />
 			<Dialog.Content
+				{@attach followTheme(() => opener)}
 				bind:ref={content}
 				class={['og-modal', 'og-sheet', className]}
 				style="--og-sheet-width: {width}px; --og-sheet-height: {height}px; --og-sheet-gap: {SHEET_VIEWPORT_GAP}px"
@@ -253,7 +265,7 @@ follows it unless `closeOnEscape` is set.
 	:global(.og-sheet-body::-webkit-scrollbar-thumb) {
 		border: 2px solid transparent;
 		border-radius: 6px;
-		background: var(--og-color-dark-secondary) padding-box;
+		background: var(--og-color-fg-secondary) padding-box;
 	}
 
 	/* The header and footer sit on the scroll edge effect (Scroll Edge Effect.md),

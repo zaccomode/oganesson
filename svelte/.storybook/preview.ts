@@ -3,6 +3,29 @@ import '../src/lib/styles/index.css';
 import './preview.css';
 
 const preview: Preview = {
+	globalTypes: {
+		theme: {
+			description: 'Light or dark mode (Colors.md, Dark Mode)',
+			toolbar: {
+				title: 'Theme',
+				icon: 'mirror',
+				items: [
+					{ value: 'system', title: 'System' },
+					{ value: 'light', title: 'Light' },
+					{ value: 'dark', title: 'Dark' }
+				],
+				dynamicTitle: true
+			}
+		}
+	},
+	// Fixes the page's mode the way an app would, with data-og-theme on <html>.
+	beforeEach({ globals }) {
+		const root = document.documentElement;
+		const theme = globals.theme as string | undefined;
+		if (theme === 'light' || theme === 'dark') root.setAttribute('data-og-theme', theme);
+		else root.removeAttribute('data-og-theme');
+		return () => root.removeAttribute('data-og-theme');
+	},
 	parameters: {
 		controls: {
 			matchers: {
@@ -12,7 +35,8 @@ const preview: Preview = {
 		},
 		backgrounds: {
 			options: {
-				bg1: { name: 'Background 1', value: '#f2f4f4' },
+				// Tokens, so the canvas follows the Theme toolbar's mode.
+				bg1: { name: 'Background 1', value: 'var(--og-bg-1)' },
 				white: { name: 'White', value: '#ffffff' }
 			}
 		},
@@ -33,7 +57,8 @@ const preview: Preview = {
 		}
 	},
 	initialGlobals: {
-		backgrounds: { value: 'bg1' }
+		backgrounds: { value: 'bg1' },
+		theme: 'system'
 	}
 };
 

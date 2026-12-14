@@ -94,6 +94,6 @@ element: the line is drawn as its top border, 8px above its content.
 	   horizontal line (Dark Thick Glass), 8px from each. */
 	.og-form-group-body > :global(* + *) {
 		padding-top: 8px;
-		border-top: 1px solid var(--og-color-dark-thick-glass);
+		border-top: 1px solid var(--og-color-fg-thick-glass);
 	}
 </style>

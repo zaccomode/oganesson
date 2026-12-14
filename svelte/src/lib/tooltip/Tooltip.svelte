@@ -21,6 +21,7 @@ Render the trigger through the `trigger` snippet and spread `props` onto it:
 	import type { Snippet } from 'svelte';
 	import type { ButtonColorway, IconComponent } from '../buttons/types.js';
 	import Icon from '../icons/Icon.svelte';
+	import { followTheme } from '../internal/theme.svelte.js';
 	import { hasTooltipProvider, TOOLTIP_DELAY, TOOLTIP_SKIP_DELAY } from './context.js';
 
 	interface Props {
@@ -50,6 +51,8 @@ Render the trigger through the `trigger` snippet and spread `props` onto it:
 	}: Props = $props();
 
 	const standalone = !hasTooltipProvider();
+	const uid = $props.id();
+	const triggerId = `og-tooltip-trigger-${uid}`;
 </script>
 
 {#snippet root()}
@@ -57,7 +60,7 @@ Render the trigger through the `trigger` snippet and spread `props` onto it:
 	     focus back when it closes, and a tooltip opened by that focus would stay until
 	     the user clicked elsewhere. -->
 	<Tooltip.Root delayDuration={instant ? 0 : undefined} {disabled} ignoreNonKeyboardFocus>
-		<Tooltip.Trigger>
+		<Tooltip.Trigger id={triggerId}>
 			{#snippet child({ props })}
 				{@render trigger(props)}
 			{/snippet}
@@ -70,6 +73,7 @@ Render the trigger through the `trigger` snippet and spread `props` onto it:
 				class="og-tooltip og-subtitle"
 				data-colorway={colorway ?? 'dark'}
 				data-icon={icon ? iconPosition : undefined}
+				{@attach followTheme(() => document.getElementById(triggerId))}
 			>
 				<!-- The acrylic surface, which fades and blurs; the outer element moves,
 				     scales and holds the shadow (Animations.md — Menu Motion). -->
@@ -124,7 +128,7 @@ Render the trigger through the `trigger` snippet and spread `props` onto it:
 		gap: 2px;
 		padding: 2px 6px;
 		border-radius: inherit;
-		background: var(--og-bg-acrylic);
+		background: var(--og-bg-elevated);
 		-webkit-backdrop-filter: blur(var(--og-blur-menu));
 		backdrop-filter: blur(var(--og-blur-menu));
 		box-shadow: var(--og-acrylic-highlight);
@@ -176,7 +180,7 @@ Render the trigger through the `trigger` snippet and spread `props` onto it:
 	}
 
 	:global(.og-tooltip[data-colorway='dark']) {
-		color: var(--og-color-dark-secondary);
+		color: var(--og-color-fg-secondary);
 	}
 
 	:global(.og-tooltip[data-colorway='primary']) {

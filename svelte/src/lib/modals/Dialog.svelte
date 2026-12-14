@@ -39,6 +39,7 @@ Open it from a `trigger` snippet (spread `props` onto your button), or bind `ope
 	import { getOganessonIcons } from '../icons/context.js';
 	import NoToolbar from '../internal/NoToolbar.svelte';
 	import { elevatedEffects, squircle } from '../internal/squircle.svelte.js';
+	import { followTheme } from '../internal/theme.svelte.js';
 	import Text from '../typography/Text.svelte';
 	import { DIALOG_WIDTH, moveBetweenActions } from './modal.js';
 
@@ -112,11 +113,21 @@ Open it from a `trigger` snippet (spread `props` onto your button), or bind `ope
 		open = false;
 		onOpenChange?.(false);
 	}
+
+	// The modal is portalled to the end of the page, so it takes the mode of the
+	// control that opened it (Colors.md, Choosing the Mode): its trigger, or
+	// whatever had focus when it was opened from script.
+	const modalId = $props.id();
+	const triggerId = `og-modal-trigger-${modalId}`;
+	let opener = $state<Element | null>(null);
+	$effect.pre(() => {
+		if (open) opener = document.getElementById(triggerId) ?? document.activeElement;
+	});
 </script>
 
 <AlertDialog.Root bind:open onOpenChange={handleOpenChange}>
 	{#if trigger}
-		<AlertDialog.Trigger>
+		<AlertDialog.Trigger id={triggerId}>
 			{#snippet child({ props })}
 				{@render trigger({ props, open })}
 			{/snippet}
@@ -127,6 +138,7 @@ Open it from a `trigger` snippet (spread `props` onto your button), or bind `ope
 		<NoToolbar>
 			<AlertDialog.Overlay class="og-modal-overlay" data-og-modal="dialog" />
 			<AlertDialog.Content
+				{@attach followTheme(() => opener)}
 				class={['og-modal', 'og-dialog', className]}
 				style="--og-dialog-width: {DIALOG_WIDTH}px"
 				interactOutsideBehavior={closeOnBackgroundPress ? 'close' : 'ignore'}
@@ -213,7 +225,7 @@ Open it from a `trigger` snippet (spread `props` onto your button), or bind `ope
 		gap: 16px;
 		padding: 16px;
 		overflow: auto;
-		background: var(--og-bg-acrylic);
+		background: var(--og-bg-elevated);
 		-webkit-backdrop-filter: blur(var(--og-blur-menu));
 		backdrop-filter: blur(var(--og-blur-menu));
 	}

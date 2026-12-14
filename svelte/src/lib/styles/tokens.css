@@ -3,13 +3,22 @@
  *
  * Source of truth: design/Core/*.md and the .sketchframe files beside them.
  * Mirrored for JavaScript in src/lib/tokens.ts (a unit test keeps the two in step).
- * Light mode only; dark mode is still being designed.
+ *
+ * Colours come in two modes (design/Core/Colors.md, Dark Mode). The page follows
+ * the system's appearance; `data-og-theme="light"` or `"dark"` on any element
+ * fixes the mode for it and everything inside it. Every colour-dependent token is
+ * declared in full in each mode's block (not only on :root), because a custom
+ * property that refers to another is resolved where it's declared.
+ * The dark block appears twice, for the attribute and for the media query;
+ * tokens.spec.ts checks the two copies match.
  */
 
-:root {
-	/* ── Colours ─────────────────────────────────────────────────────────────
-	 * Each colour comes in four opacity steps so surfaces can be layered:
-	 * solid, secondary (60%), thick glass and thin glass. */
+/* ── Light ─────────────────────────────────────────────────────────────── */
+:root,
+[data-og-theme='light'] {
+	color-scheme: light;
+
+	/* Palette (Color Palette (Light).sketchframe): solid, secondary, thick glass, thin glass. */
 	--og-color-dark: #21252b;
 	--og-color-dark-secondary: rgba(33, 37, 43, 0.6);
 	--og-color-dark-thick-glass: rgba(33, 37, 43, 0.141);
@@ -30,10 +39,279 @@
 	--og-color-danger-thick-glass: rgba(206, 30, 12, 0.141);
 	--og-color-danger-thin-glass: rgba(206, 30, 12, 0.078);
 
-	/* ── Backgrounds ───────────────────────────────────────────────────────── */
+	--og-color-blood-orange: #ce2c2c;
+	--og-color-blood-orange-secondary: rgba(206, 44, 44, 0.6);
+	--og-color-blood-orange-thick-glass: rgba(206, 44, 44, 0.2);
+	--og-color-blood-orange-thin-glass: rgba(206, 44, 44, 0.102);
+
+	--og-color-tangerine: #d75a30;
+	--og-color-tangerine-secondary: rgba(215, 90, 48, 0.6);
+	--og-color-tangerine-thick-glass: rgba(215, 90, 48, 0.2);
+	--og-color-tangerine-thin-glass: rgba(215, 90, 48, 0.102);
+
+	--og-color-corn: #c4872d;
+	--og-color-corn-secondary: rgba(196, 135, 45, 0.6);
+	--og-color-corn-thick-glass: rgba(196, 135, 45, 0.2);
+	--og-color-corn-thin-glass: rgba(196, 135, 45, 0.102);
+
+	--og-color-sage: #1d9e75;
+	--og-color-sage-secondary: rgba(29, 158, 117, 0.6);
+	--og-color-sage-thick-glass: rgba(29, 158, 117, 0.141);
+	--og-color-sage-thin-glass: rgba(29, 158, 117, 0.078);
+
+	--og-color-cyan: #239ec2;
+	--og-color-cyan-secondary: rgba(35, 158, 194, 0.6);
+	--og-color-cyan-thick-glass: rgba(35, 158, 194, 0.2);
+	--og-color-cyan-thin-glass: rgba(35, 158, 194, 0.102);
+
+	--og-color-navy: #2d50c9;
+	--og-color-navy-secondary: rgba(45, 80, 201, 0.6);
+	--og-color-navy-thick-glass: rgba(45, 80, 201, 0.2);
+	--og-color-navy-thin-glass: rgba(45, 80, 201, 0.102);
+
+	--og-color-lavender: #7f77dc;
+	--og-color-lavender-secondary: rgba(127, 119, 220, 0.6);
+	--og-color-lavender-thick-glass: rgba(127, 119, 220, 0.2);
+	--og-color-lavender-thin-glass: rgba(127, 119, 220, 0.102);
+
+	/* Roles (Colors.md, Foreground and Inverse): Dark and White swap between modes. */
+	--og-color-fg: var(--og-color-dark);
+	--og-color-fg-secondary: var(--og-color-dark-secondary);
+	--og-color-fg-thick-glass: var(--og-color-dark-thick-glass);
+	--og-color-fg-thin-glass: var(--og-color-dark-thin-glass);
+	--og-color-inverse: var(--og-color-white);
+	--og-color-inverse-secondary: var(--og-color-white-secondary);
+	--og-color-inverse-thick-glass: var(--og-color-white-thick-glass);
+	--og-color-inverse-thin-glass: var(--og-color-white-thin-glass);
+
+	/* Backgrounds */
 	--og-bg-1: #f2f4f4;
 	--og-bg-acrylic: rgba(255, 255, 255, 0.702);
+	--og-bg-elevated: rgba(255, 255, 255, 0.702);
 
+	/* Focus indicator (Focus & State.md): the foreground's secondary step by default;
+	   subtle Primary and Danger buttons swap in their colorway's secondary step. */
+	--og-focus-color: var(--og-color-fg-secondary);
+
+	/* Elevated acrylic (Colors.md, Elevated Surfaces): the Light/Acrylic (Elevated) style.
+	   The highlight and border are drawn by the squircle overlay on squircled surfaces;
+	   --og-acrylic-highlight is the same highlight for plain rounded ones. */
+	--og-shadow-elevated:
+		0px 9px 20px 0px rgba(0, 0, 0, 0.102), 0px 37px 37px 0px rgba(0, 0, 0, 0.09),
+		0px 83px 50px 0px rgba(0, 0, 0, 0.051);
+	--og-shadow-modal: var(--og-shadow-elevated);
+	--og-elevated-highlight: #ffffff;
+	--og-elevated-border: transparent;
+	--og-acrylic-highlight: inset 0px 1px 6px 0px #ffffff;
+
+	/* Scroll edge effect (Light/Smooth Edge Effect styles): one-off gradient stops. */
+	--og-edge-fade-from: rgba(245, 247, 247, 0);
+	--og-edge-fade-to: rgba(242, 244, 244, 0.702);
+
+	/* A select menu fades towards this where more options are hidden (Inputs.md). */
+	--og-menu-overflow-fade: #ffffff;
+}
+
+/* ── Dark ──────────────────────────────────────────────────────────────── */
+[data-og-theme='dark'] {
+	color-scheme: dark;
+
+	/* Palette (Color Palette (Dark).sketchframe): solid, secondary, thick glass, thin glass. */
+	--og-color-dark: #21252b;
+	--og-color-dark-secondary: rgba(33, 37, 43, 0.502);
+	--og-color-dark-thick-glass: rgba(33, 37, 43, 0.349);
+	--og-color-dark-thin-glass: rgba(33, 37, 43, 0.2);
+
+	--og-color-white: #ffffff;
+	--og-color-white-secondary: rgba(255, 255, 255, 0.502);
+	--og-color-white-thick-glass: rgba(255, 255, 255, 0.161);
+	--og-color-white-thin-glass: rgba(255, 255, 255, 0.122);
+
+	--og-color-primary: #696cf6;
+	--og-color-primary-secondary: rgba(105, 108, 246, 0.502);
+	--og-color-primary-thick-glass: rgba(105, 108, 246, 0.349);
+	--og-color-primary-thin-glass: rgba(105, 108, 246, 0.2);
+
+	--og-color-danger: #f64e3d;
+	--og-color-danger-secondary: rgba(246, 78, 61, 0.502);
+	--og-color-danger-thick-glass: rgba(246, 78, 61, 0.349);
+	--og-color-danger-thin-glass: rgba(246, 78, 61, 0.2);
+
+	--og-color-blood-orange: #e94444;
+	--og-color-blood-orange-secondary: rgba(233, 68, 68, 0.502);
+	--og-color-blood-orange-thick-glass: rgba(233, 68, 68, 0.349);
+	--og-color-blood-orange-thin-glass: rgba(233, 68, 68, 0.2);
+
+	--og-color-tangerine: #ee7248;
+	--og-color-tangerine-secondary: rgba(238, 114, 72, 0.502);
+	--og-color-tangerine-thick-glass: rgba(238, 114, 72, 0.349);
+	--og-color-tangerine-thin-glass: rgba(238, 114, 72, 0.2);
+
+	--og-color-corn: #e0a348;
+	--og-color-corn-secondary: rgba(224, 163, 72, 0.502);
+	--og-color-corn-thick-glass: rgba(224, 163, 72, 0.349);
+	--og-color-corn-thin-glass: rgba(224, 163, 72, 0.2);
+
+	--og-color-sage: #2fc495;
+	--og-color-sage-secondary: rgba(47, 196, 149, 0.502);
+	--og-color-sage-thick-glass: rgba(47, 196, 149, 0.349);
+	--og-color-sage-thin-glass: rgba(47, 196, 149, 0.2);
+
+	--og-color-cyan: #239ec2;
+	--og-color-cyan-secondary: rgba(35, 158, 194, 0.502);
+	--og-color-cyan-thick-glass: rgba(35, 158, 194, 0.349);
+	--og-color-cyan-thin-glass: rgba(35, 158, 194, 0.2);
+
+	--og-color-navy: #7592f6;
+	--og-color-navy-secondary: rgba(117, 146, 246, 0.502);
+	--og-color-navy-thick-glass: rgba(117, 146, 246, 0.349);
+	--og-color-navy-thin-glass: rgba(117, 146, 246, 0.2);
+
+	--og-color-lavender: #9188f0;
+	--og-color-lavender-secondary: rgba(145, 136, 240, 0.502);
+	--og-color-lavender-thick-glass: rgba(145, 136, 240, 0.349);
+	--og-color-lavender-thin-glass: rgba(145, 136, 240, 0.2);
+
+	/* Roles (Colors.md, Foreground and Inverse): Dark and White swap between modes. */
+	--og-color-fg: var(--og-color-white);
+	--og-color-fg-secondary: var(--og-color-white-secondary);
+	--og-color-fg-thick-glass: var(--og-color-white-thick-glass);
+	--og-color-fg-thin-glass: var(--og-color-white-thin-glass);
+	--og-color-inverse: var(--og-color-dark);
+	--og-color-inverse-secondary: var(--og-color-dark-secondary);
+	--og-color-inverse-thick-glass: var(--og-color-dark-thick-glass);
+	--og-color-inverse-thin-glass: var(--og-color-dark-thin-glass);
+
+	/* Backgrounds */
+	--og-bg-1: #161719;
+	--og-bg-acrylic: rgba(41, 42, 44, 0.702);
+	--og-bg-elevated: rgba(106, 106, 106, 0.502);
+
+	--og-focus-color: var(--og-color-fg-secondary);
+
+	/* The Dark/Acrylic (Elevated) style: a White Thin Glass border, no highlight, and a
+	   stronger shadow. Dialogs and sheets take the Modals/Dark styles' shadow. */
+	--og-shadow-elevated:
+		0px 2px 5px 0px rgba(0, 0, 0, 0.29), 0px 10px 10px 0px rgba(0, 0, 0, 0.259),
+		0px 22px 13px 0px rgba(0, 0, 0, 0.149), 0px 40px 16px 0px rgba(0, 0, 0, 0.039),
+		0px 62px 17px 0px rgba(0, 0, 0, 0.012);
+	--og-shadow-modal:
+		0px 19px 41px 0px rgba(0, 0, 0, 0.251), 0px 74px 74px 0px rgba(0, 0, 0, 0.212),
+		0px 167px 100px 0px rgba(0, 0, 0, 0.129);
+	--og-elevated-highlight: transparent;
+	--og-elevated-border: var(--og-color-white-thin-glass);
+	--og-acrylic-highlight: inset 0 0 0 1px var(--og-color-white-thin-glass);
+
+	/* Dark/Smooth Edge Effect styles. */
+	--og-edge-fade-from: rgba(22, 23, 25, 0);
+	--og-edge-fade-to: rgba(22, 23, 25, 0.702);
+
+	/* Dark elevated acrylic over the dark page, made opaque. Derived: no Sketchframe
+	   shows a dark select menu yet. */
+	--og-menu-overflow-fade: #404141;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-og-theme='light']) {
+		color-scheme: dark;
+
+		/* Palette (Color Palette (Dark).sketchframe): solid, secondary, thick glass, thin glass. */
+		--og-color-dark: #21252b;
+		--og-color-dark-secondary: rgba(33, 37, 43, 0.502);
+		--og-color-dark-thick-glass: rgba(33, 37, 43, 0.349);
+		--og-color-dark-thin-glass: rgba(33, 37, 43, 0.2);
+
+		--og-color-white: #ffffff;
+		--og-color-white-secondary: rgba(255, 255, 255, 0.502);
+		--og-color-white-thick-glass: rgba(255, 255, 255, 0.161);
+		--og-color-white-thin-glass: rgba(255, 255, 255, 0.122);
+
+		--og-color-primary: #696cf6;
+		--og-color-primary-secondary: rgba(105, 108, 246, 0.502);
+		--og-color-primary-thick-glass: rgba(105, 108, 246, 0.349);
+		--og-color-primary-thin-glass: rgba(105, 108, 246, 0.2);
+
+		--og-color-danger: #f64e3d;
+		--og-color-danger-secondary: rgba(246, 78, 61, 0.502);
+		--og-color-danger-thick-glass: rgba(246, 78, 61, 0.349);
+		--og-color-danger-thin-glass: rgba(246, 78, 61, 0.2);
+
+		--og-color-blood-orange: #e94444;
+		--og-color-blood-orange-secondary: rgba(233, 68, 68, 0.502);
+		--og-color-blood-orange-thick-glass: rgba(233, 68, 68, 0.349);
+		--og-color-blood-orange-thin-glass: rgba(233, 68, 68, 0.2);
+
+		--og-color-tangerine: #ee7248;
+		--og-color-tangerine-secondary: rgba(238, 114, 72, 0.502);
+		--og-color-tangerine-thick-glass: rgba(238, 114, 72, 0.349);
+		--og-color-tangerine-thin-glass: rgba(238, 114, 72, 0.2);
+
+		--og-color-corn: #e0a348;
+		--og-color-corn-secondary: rgba(224, 163, 72, 0.502);
+		--og-color-corn-thick-glass: rgba(224, 163, 72, 0.349);
+		--og-color-corn-thin-glass: rgba(224, 163, 72, 0.2);
+
+		--og-color-sage: #2fc495;
+		--og-color-sage-secondary: rgba(47, 196, 149, 0.502);
+		--og-color-sage-thick-glass: rgba(47, 196, 149, 0.349);
+		--og-color-sage-thin-glass: rgba(47, 196, 149, 0.2);
+
+		--og-color-cyan: #239ec2;
+		--og-color-cyan-secondary: rgba(35, 158, 194, 0.502);
+		--og-color-cyan-thick-glass: rgba(35, 158, 194, 0.349);
+		--og-color-cyan-thin-glass: rgba(35, 158, 194, 0.2);
+
+		--og-color-navy: #7592f6;
+		--og-color-navy-secondary: rgba(117, 146, 246, 0.502);
+		--og-color-navy-thick-glass: rgba(117, 146, 246, 0.349);
+		--og-color-navy-thin-glass: rgba(117, 146, 246, 0.2);
+
+		--og-color-lavender: #9188f0;
+		--og-color-lavender-secondary: rgba(145, 136, 240, 0.502);
+		--og-color-lavender-thick-glass: rgba(145, 136, 240, 0.349);
+		--og-color-lavender-thin-glass: rgba(145, 136, 240, 0.2);
+
+		/* Roles (Colors.md, Foreground and Inverse): Dark and White swap between modes. */
+		--og-color-fg: var(--og-color-white);
+		--og-color-fg-secondary: var(--og-color-white-secondary);
+		--og-color-fg-thick-glass: var(--og-color-white-thick-glass);
+		--og-color-fg-thin-glass: var(--og-color-white-thin-glass);
+		--og-color-inverse: var(--og-color-dark);
+		--og-color-inverse-secondary: var(--og-color-dark-secondary);
+		--og-color-inverse-thick-glass: var(--og-color-dark-thick-glass);
+		--og-color-inverse-thin-glass: var(--og-color-dark-thin-glass);
+
+		/* Backgrounds */
+		--og-bg-1: #161719;
+		--og-bg-acrylic: rgba(41, 42, 44, 0.702);
+		--og-bg-elevated: rgba(106, 106, 106, 0.502);
+
+		--og-focus-color: var(--og-color-fg-secondary);
+
+		/* The Dark/Acrylic (Elevated) style: a White Thin Glass border, no highlight, and a
+		   stronger shadow. Dialogs and sheets take the Modals/Dark styles' shadow. */
+		--og-shadow-elevated:
+			0px 2px 5px 0px rgba(0, 0, 0, 0.29), 0px 10px 10px 0px rgba(0, 0, 0, 0.259),
+			0px 22px 13px 0px rgba(0, 0, 0, 0.149), 0px 40px 16px 0px rgba(0, 0, 0, 0.039),
+			0px 62px 17px 0px rgba(0, 0, 0, 0.012);
+		--og-shadow-modal:
+			0px 19px 41px 0px rgba(0, 0, 0, 0.251), 0px 74px 74px 0px rgba(0, 0, 0, 0.212),
+			0px 167px 100px 0px rgba(0, 0, 0, 0.129);
+		--og-elevated-highlight: transparent;
+		--og-elevated-border: var(--og-color-white-thin-glass);
+		--og-acrylic-highlight: inset 0 0 0 1px var(--og-color-white-thin-glass);
+
+		/* Dark/Smooth Edge Effect styles. */
+		--og-edge-fade-from: rgba(22, 23, 25, 0);
+		--og-edge-fade-to: rgba(22, 23, 25, 0.702);
+
+		/* Dark elevated acrylic over the dark page, made opaque. Derived: no Sketchframe
+		   shows a dark select menu yet. */
+		--og-menu-overflow-fade: #404141;
+	}
+}
+
+:root {
 	/* ── Typography ────────────────────────────────────────────────────────── */
 	--og-font-sans:
 		'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -42,20 +320,10 @@
 	/* ── Shape ─────────────────────────────────────────────────────────────── */
 	--og-radius: 8px;
 
-	/* ── Focus ─────────────────────────────────────────────────────────────── */
-	/* Focus indicator (Focus & State.md): a 0.5px line just inside the control,
-	   following its corners. Dark by default; subtle Primary and Danger buttons
-	   swap in their colorway's secondary step. */
-	--og-focus-color: var(--og-color-dark-secondary);
-
 	/* ── Icons ─────────────────────────────────────────────────────────────── */
 	--og-icon-size: 16px;
 
 	/* ── Elevation ─────────────────────────────────────────────────────────── */
-	--og-shadow-elevated:
-		0px 9px 20px 0px rgba(0, 0, 0, 0.102), 0px 37px 37px 0px rgba(0, 0, 0, 0.09),
-		0px 83px 50px 0px rgba(0, 0, 0, 0.051);
-	--og-acrylic-highlight: inset 0px 1px 6px 0px #ffffff;
 	--og-blur-menu: 10px;
 	/* The dimmed background behind a sheet modal (dialogs' background isn't blurred). */
 	--og-blur-sheet-backdrop: 8px;

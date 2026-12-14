@@ -31,6 +31,6 @@ A faint vertical line between sections of a `<ToolbarGroup>` (design/Toolbars.md
 		flex: none;
 		width: 1px;
 		height: 16px;
-		background: var(--og-color-dark-thick-glass);
+		background: var(--og-color-fg-thick-glass);
 	}
 </style>
