@@ -13,7 +13,7 @@ A focused control shows a **thin Secondary line just inside its edge** following
 
 ### Color
 
-The indicator is drawn in the control's color: subtle Primary buttons use Primary Secondary, and subtle Danger buttons use Danger Secondary. Everything else, including dark subtle buttons, prominent buttons, switches and text inputs, uses Dark Secondary.
+The indicator is drawn in the control's color: subtle Primary buttons use Primary Secondary, and subtle Danger buttons use Danger Secondary. Everything else, including dark subtle buttons, prominent buttons, switches and text inputs, uses Dark Secondary. In dark mode that's White Secondary, the foreground's secondary step, including on prominent buttons (see _Colors.md — Dark Mode_).
 
 ### Animation
 
