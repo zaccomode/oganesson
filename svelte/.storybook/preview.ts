@@ -10,15 +10,17 @@ const preview: Preview = {
 				title: 'Theme',
 				icon: 'mirror',
 				items: [
-					{ value: 'system', title: 'System' },
 					{ value: 'light', title: 'Light' },
-					{ value: 'dark', title: 'Dark' }
+					{ value: 'dark', title: 'Dark' },
+					{ value: 'system', title: 'System' }
 				],
 				dynamicTitle: true
 			}
 		}
 	},
 	// Fixes the page's mode the way an app would, with data-og-theme on <html>.
+	// Light by default, whatever the computer's appearance: the stories' play
+	// functions check light-mode colours.
 	beforeEach({ globals }) {
 		const root = document.documentElement;
 		const theme = globals.theme as string | undefined;
@@ -58,7 +60,7 @@ const preview: Preview = {
 	},
 	initialGlobals: {
 		backgrounds: { value: 'bg1' },
-		theme: 'system'
+		theme: 'light'
 	}
 };
 
