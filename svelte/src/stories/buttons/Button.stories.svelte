@@ -52,8 +52,11 @@
 	play={async ({ canvasElement }) => {
 		const buttons = canvasElement.querySelectorAll<HTMLElement>('.og-button');
 		for (const b of buttons) await expect(b.getBoundingClientRect().height).toBe(30);
-		// Labels can't be selected.
-		for (const b of buttons) await expect(getComputedStyle(b).userSelect).toBe('none');
+		// Labels can't be selected. Checked on the shell, where it's set: WebKit reports
+		// the button inside as 'auto' (user-select isn't inherited), though the shell's
+		// 'none' still applies to it.
+		for (const b of buttons)
+			await expect(getComputedStyle(b.closest('.og-button-shell')!).userSelect).toBe('none');
 
 		const plain = canvasElement.querySelector<HTMLElement>('[data-case="dark-none"] .og-button')!;
 		await expect(getComputedStyle(plain).padding).toBe('6px 10px');
