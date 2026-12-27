@@ -161,8 +161,8 @@ without a toolbar should overflow cleanly, with no effect.
 		--og-mask: linear-gradient(var(--og-edge-toward), transparent 75%, black 100%);
 	}
 
-	/* The gradient (one-off values from the Sketch file): Background 1 at 70% at the
-	   edge, fading to transparent by the content side. */
+	/* The gradient (one-off values from the Sketch files, per mode; see tokens.css):
+	   Background 1 at 70% at the edge, fading to transparent by the content side. */
 	.og-scroll-edge-backdrop::after {
 		content: '';
 		position: absolute;
@@ -172,16 +172,16 @@ without a toolbar should overflow cleanly, with no effect.
 	.og-scroll-edge[data-edge='top'] .og-scroll-edge-backdrop::after {
 		background: linear-gradient(
 			to top,
-			rgba(245, 247, 247, 0) 2.38%,
-			rgba(242, 244, 244, 0.702) 100%
+			var(--og-edge-fade-from) 2.38%,
+			var(--og-edge-fade-to) 100%
 		);
 	}
 
 	.og-scroll-edge[data-edge='bottom'] .og-scroll-edge-backdrop::after {
 		background: linear-gradient(
 			to bottom,
-			rgba(245, 247, 247, 0) 0%,
-			rgba(242, 244, 244, 0.702) 97.62%
+			var(--og-edge-fade-from) 0%,
+			var(--og-edge-fade-to) 97.62%
 		);
 	}
 </style>

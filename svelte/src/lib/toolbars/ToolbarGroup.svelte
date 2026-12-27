@@ -78,7 +78,7 @@ toolbar, for example around a select input.
 		gap: var(--og-toolbar-gap);
 		min-width: 0;
 		padding: var(--og-toolbar-padding);
-		background: var(--og-bg-acrylic);
+		background: var(--og-bg-elevated);
 		-webkit-backdrop-filter: blur(var(--og-blur-menu));
 		backdrop-filter: blur(var(--og-blur-menu));
 		border-radius: var(--og-toolbar-radius);

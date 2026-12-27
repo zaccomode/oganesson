@@ -47,7 +47,7 @@
 }
 
 .og-surface[data-og-active] {
-	background-color: var(--og-surface-bg-active, var(--og-color-dark-thin-glass));
+	background-color: var(--og-surface-bg-active, var(--og-color-fg-thin-glass));
 }
 
 .og-surface > * {
@@ -68,12 +68,12 @@
 }
 
 .og-surface::before {
-	background-color: var(--og-surface-hover, var(--og-color-dark-thin-glass));
+	background-color: var(--og-surface-hover, var(--og-color-fg-thin-glass));
 	transition: opacity var(--og-duration-hover-out) var(--og-ease-out);
 }
 
 .og-surface::after {
-	background-color: var(--og-surface-press, var(--og-color-dark-thick-glass));
+	background-color: var(--og-surface-press, var(--og-color-fg-thick-glass));
 	transition: opacity var(--og-duration-press-out) var(--og-ease-out);
 }
 

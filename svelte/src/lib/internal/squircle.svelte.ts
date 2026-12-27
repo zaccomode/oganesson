@@ -1,17 +1,62 @@
 import { smoothCorners, type EffectsConfig, type SmoothCornersAction } from '@lisse/svelte';
 import type { Attachment } from 'svelte/attachments';
 import { cornerSmoothing, minSquircleRadius } from '../tokens.js';
+import { resolveColor, themeVersion } from './theme.svelte.js';
 
 /**
- * The "Acrylic (Elevated)" highlight shared by menus, selects, toolbar groups,
- * dialogs and sheets: a white inner shadow drawn along the squircle. The drop
- * shadow behind it stays a CSS `box-shadow` on the rounded element (Shapes.md).
+ * The "Acrylic (Elevated)" edge shared by menus, selects, toolbar groups, dialogs
+ * and sheets, drawn along the squircle: in light mode a white inner highlight
+ * along the top, in dark mode a White Thin Glass border instead (Colors.md,
+ * Elevated Surfaces). The colours are tokens, resolved per element and redrawn
+ * when the mode changes; the drop shadow stays a CSS `box-shadow` on the rounded
+ * element (Shapes.md).
  *
  * Kept in one place so every elevated surface changes together.
  */
 export const elevatedEffects: EffectsConfig = {
-	innerShadow: { offsetX: 0, offsetY: 1, blur: 6, spread: 0, color: '#ffffff', opacity: 1 }
+	innerShadow: {
+		offsetX: 0,
+		offsetY: 1,
+		blur: 6,
+		spread: 0,
+		color: 'var(--og-elevated-highlight)',
+		opacity: 1
+	},
+	innerBorder: { width: 1, color: 'var(--og-elevated-border)', opacity: 1 }
 };
+
+/** Whether a resolved colour draws nothing, so Lisse can skip it. */
+function isInvisible(color: string): boolean {
+	return (
+		color === 'transparent' ||
+		/^rgba\([^)]*,\s*0(\.0+)?\s*\)$/.test(color) ||
+		/\/\s*0%?\s*\)$/.test(color)
+	);
+}
+
+/**
+ * Resolves `var(--…)` colours in an effects config against an element, because
+ * Lisse writes colours into SVG attributes, where `var()` doesn't work.
+ */
+export function resolveEffects(
+	effects: EffectsConfig | undefined,
+	element: Element
+): EffectsConfig | undefined {
+	if (!effects) return effects;
+	const resolve = <T extends { color: unknown; opacity: number }>(paint: T): T => {
+		if (typeof paint.color !== 'string') return paint;
+		const color = resolveColor(paint.color, element);
+		return { ...paint, color, opacity: isInvisible(color) ? 0 : paint.opacity };
+	};
+	const out: EffectsConfig = {};
+	for (const [key, value] of Object.entries(effects) as [keyof EffectsConfig, unknown][]) {
+		if (Array.isArray(value)) (out as Record<string, unknown>)[key] = value.map(resolve);
+		else if (value && typeof value === 'object' && 'color' in value)
+			(out as Record<string, unknown>)[key] = resolve(value as { color: unknown; opacity: number });
+		else (out as Record<string, unknown>)[key] = value;
+	}
+	return out;
+}
 
 export interface SquircleOptions {
 	/**
@@ -73,9 +118,11 @@ export function squircle(
 				return;
 			}
 
+			// Token colours depend on the element's mode, so redraw when a mode changes.
+			themeVersion();
 			const config = {
 				corners: { radius, smoothing },
-				effects,
+				effects: resolveEffects(effects, node),
 				// We pass borders/shadows explicitly so they can change with state;
 				// Lisse's one-off extraction of CSS borders would go stale.
 				autoEffects: false

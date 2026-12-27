@@ -30,13 +30,18 @@ describe('elevatedEffects', () => {
 		/\.(svelte|ts)$/.test(file)
 	);
 
-	it('is the white Acrylic (Elevated) highlight', () => {
+	it('is the Acrylic (Elevated) highlight and border, in token colours per mode', () => {
 		expect(elevatedEffects.innerShadow).toEqual({
 			offsetX: 0,
 			offsetY: 1,
 			blur: 6,
 			spread: 0,
-			color: '#ffffff',
+			color: 'var(--og-elevated-highlight)',
+			opacity: 1
+		});
+		expect(elevatedEffects.innerBorder).toEqual({
+			width: 1,
+			color: 'var(--og-elevated-border)',
 			opacity: 1
 		});
 	});

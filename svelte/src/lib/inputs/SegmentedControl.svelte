@@ -156,7 +156,7 @@ The arrow keys move between segments and select as they go, like radio buttons.
 		height: 34px;
 		padding: 2px;
 		border-radius: 17px;
-		background-color: var(--og-color-dark-thin-glass);
+		background-color: var(--og-color-fg-thin-glass);
 	}
 
 	/* Segments: a 14px label with 12px either side (Inputs-Segmented Control
@@ -176,7 +176,7 @@ The arrow keys move between segments and select as they go, like radio buttons.
 		border-radius: 15px;
 		font: inherit;
 		font-family: var(--og-font-sans);
-		color: var(--og-color-dark);
+		color: var(--og-color-fg);
 		white-space: nowrap;
 		cursor: pointer;
 		outline: none;
@@ -195,8 +195,8 @@ The arrow keys move between segments and select as they go, like radio buttons.
 		display: grid;
 		grid-auto-columns: minmax(0, 1fr);
 		grid-auto-flow: column;
-		background-color: var(--og-color-dark);
-		color: var(--og-color-white);
+		background-color: var(--og-color-fg);
+		color: var(--og-color-inverse);
 		pointer-events: none;
 		clip-path: inset(
 			0
@@ -232,7 +232,7 @@ The arrow keys move between segments and select as they go, like radio buttons.
 	}
 
 	.og-segmented-control :global(.og-segmented-control-option:disabled) {
-		color: var(--og-color-dark-secondary);
+		color: var(--og-color-fg-secondary);
 		cursor: default;
 	}
 </style>

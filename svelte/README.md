@@ -2,7 +2,7 @@
 
 The Svelte implementation of [Oganesson](https://github.com/zaccomode/oganesson), built on [Bits UI](https://www.bits-ui.com). The design spec in [`/design`](https://github.com/zaccomode/oganesson/tree/main/design) is the source of truth; this package follows it exactly.
 
-> Pre-release. So far: foundations (tokens, text styles, icons, squircles, interaction surfaces), buttons, the text input, the textarea, the number input, the switch, the segmented control, the select input, menus, forms, toolbars and modals. More components arrive milestone by milestone.
+> Pre-release. So far: foundations (tokens in light and dark mode, text styles, icons, squircles, interaction surfaces), buttons, the text input, the textarea, the number input, the switch, the segmented control, the select input, menus, forms, toolbars and modals. More components arrive milestone by milestone.
 
 ## Using it
 
@@ -293,6 +293,12 @@ Open a modal from its `trigger` snippet or by binding `open`. A `<Dialog>` is a 
 ### Tokens
 
 Every token is a CSS custom property, e.g. `var(--og-color-primary-thin-glass)`, `var(--og-radius)`, `var(--og-ease-out)`. The same values are available in script as `import { tokens } from 'oganesson-svelte'`.
+
+### Dark mode
+
+Oganesson follows the system's light or dark appearance. To fix the mode, for example from a Light / Dark / System setting, set `data-og-theme="light"` or `"dark"` on `<html>`; set it on any other element to fix the mode for just that part of the page. Menus, tooltips, selects and modals take the mode of the control that opened them, even though they're portalled to the end of the page. See _design/Core/Colors.md — Dark Mode_.
+
+Colour tokens hold the active mode's values. For text, icons and glass layers in your own components, use the roles `--og-color-fg`, `--og-color-fg-secondary`, `--og-color-fg-thick-glass` and `--og-color-fg-thin-glass` (and `--og-color-inverse-*`): they're Dark and White in light mode and swap in dark mode, whereas `--og-color-dark-*` and `--og-color-white-*` stay dark and white. Backgrounds are `--og-bg-1` (the page), `--og-bg-acrylic` (Background 2, for surfaces that aren't elevated) and `--og-bg-elevated` (Background 3, for elevated ones). In script, `tokens.palette` and `tokens.backgroundPalette` have both modes.
 
 ### Icons
 

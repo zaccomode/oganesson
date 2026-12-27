@@ -1,6 +1,6 @@
 # Toolbars
 
-_See also: Toolbars.sketchframe_
+_See also: Toolbars.sketchframe and Toolbars (Dark).sketchframe_
 
 Toolbars are used to display functionally similar controls elevated over content behind them. Toolbars are typically fixed to an edge or corner of its parent container, remaining still while the content underneath it scrolls.
 
@@ -23,7 +23,11 @@ _Toolbars.sketchframe_ shows a regular toolbar with two groups and a large toolb
 
 ## Separators
 
-A separator is a short vertical line, centred in the group, with the group's gap on either side, drawn as in the Sketchframe. It divides a group's controls into sections.
+A separator is a short vertical line, centred in the group, with the group's gap on either side, drawn as in the Sketchframe in the foreground's Thick Glass (Dark Thick Glass in light mode, White Thick Glass in dark). It divides a group's controls into sections.
+
+## Dark Mode
+
+_Toolbars (Dark).sketchframe_ shows the same two toolbars in dark mode. Groups use the dark elevated acrylic (the _Dark/Acrylic (Elevated)_ style: the dark Background 3 with a White Thin Glass border and a stronger shadow; see _Colors.md — Elevated Surfaces_). Controls inside them follow the foreground swap: White icons and labels, and White Thin Glass for hover and active backgrounds. Nothing about a toolbar's layout or sizes changes between modes.
 
 ## Keyboard
 

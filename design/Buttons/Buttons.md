@@ -19,7 +19,7 @@ _See also: Subtle Button State Exploration.sketchframe_
 
 Subtle buttons come in a variety of colorways, to be used in different scenarios:
 
-1. **Dark (default):** this is the standard appearance and should generally be used.
+1. **Dark (default):** this is the standard appearance and should generally be used. It's drawn in the foreground color, so it's White in dark mode (see _Colors.md — Dark Mode_); the colorway keeps its name.
 2. **Primary:** generally used for slightly more prominent buttons, such as a selected navigation button or a recommended action.
 3. **Danger:** used to convey a dangerous action.
 
@@ -35,7 +35,7 @@ Prominent buttons have a complex, tactile appearance and behaviour that makes th
 
 _See also: Prominent Button State Exploration.sketchframe_
 
-Prominent buttons are exclusively available in the black-gray gradient appearance, with a white highlight along the top of the edge under a dark rim. The gradient, highlight and rim are one-off values for prominent buttons, not palette colors; take them from _Buttons-Button (Prominent).sketchframe_. The foreground is white, and pressing lays White Thick Glass over the gradient.
+Prominent buttons are exclusively available in the black-gray gradient appearance, with a white highlight along the top of the edge under a dark rim. The gradient, highlight and rim are one-off values for prominent buttons, not palette colors; take them from _Buttons-Button (Prominent).sketchframe_. The foreground is white, and pressing lays White Thick Glass over the gradient. Prominent buttons look the same in dark mode as in light mode, using the light palette's White, as in _Dialog Modal (Dark).sketchframe_.
 
 **Elevated** prominent buttons show the elevated drop shadow at rest. Elevation only controls the shadow: hovering still raises the button, whether or not it is elevated.
 

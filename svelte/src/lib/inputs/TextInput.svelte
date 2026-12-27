@@ -115,7 +115,7 @@ when the field has a visible label ("John Doe..."), an action when it doesn't
 		min-width: 0;
 		height: 30px;
 		padding: 6px 10px;
-		color: var(--og-color-dark);
+		color: var(--og-color-fg);
 		cursor: text;
 		--og-icon-size: 16px;
 		/* No press layer: clicking into a field focuses it, which the focus
@@ -127,16 +127,16 @@ when the field has a visible label ("John Doe..."), an action when it doesn't
 	   doesn't change on hover. The subtle style has no background until it's
 	   hovered or focused, when it takes the same thin glass. */
 	.og-text-input[data-appearance='default'] > .og-text-input-field {
-		--og-surface-bg: var(--og-color-dark-thin-glass);
+		--og-surface-bg: var(--og-color-fg-thin-glass);
 		--og-surface-hover: transparent;
 	}
 
 	.og-text-input[data-appearance='subtle'] > .og-text-input-field {
-		--og-surface-hover: var(--og-color-dark-thin-glass);
+		--og-surface-hover: var(--og-color-fg-thin-glass);
 	}
 
 	.og-text-input[data-appearance='subtle']:focus-within > .og-text-input-field {
-		--og-surface-bg: var(--og-color-dark-thin-glass);
+		--og-surface-bg: var(--og-color-fg-thin-glass);
 	}
 
 	.og-text-input-field[data-icon] {
@@ -144,17 +144,17 @@ when the field has a visible label ("John Doe..."), an action when it doesn't
 	}
 
 	.og-text-input-field[data-disabled] {
-		color: var(--og-color-dark-secondary);
+		color: var(--og-color-fg-secondary);
 		cursor: default;
 	}
 
 	/* The icon is secondary at rest and takes the text colour while focused. */
 	.og-text-input-field > :global(.og-text-input-icon) {
-		color: var(--og-color-dark-secondary);
+		color: var(--og-color-fg-secondary);
 	}
 
 	.og-text-input:focus-within :global(.og-text-input-icon) {
-		color: var(--og-color-dark);
+		color: var(--og-color-fg);
 	}
 
 	input {
@@ -172,7 +172,7 @@ when the field has a visible label ("John Doe..."), an action when it doesn't
 	}
 
 	input::placeholder {
-		color: var(--og-color-dark-secondary);
+		color: var(--og-color-fg-secondary);
 		opacity: 1;
 	}
 

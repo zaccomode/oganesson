@@ -99,7 +99,7 @@ Each item has a check slot on the left (the icon slot in the Sketchframe), so la
 
 **Empty option:** developers can let users clear a select input. The menu then starts with an empty option, labelled "None" by default, whose label is drawn in Dark Secondary like the placeholder it brings back. Choosing it empties the field, and it holds the check while nothing is selected. With typeahead, it's hidden while the user is filtering.
 
-**Scrolling:** a scrolling menu draws its own slim scrollbar on the right, and the menu's right padding widens to make room for it. Whenever there are options hidden above or below, an overflow indicator fades the menu towards white at that edge to encourage scrolling. _Select Input with Menu.sketchframe_ shows both, with the menu scrolled to the top and more options below.
+**Scrolling:** a scrolling menu draws its own slim scrollbar on the right, and the menu's right padding widens to make room for it. Whenever there are options hidden above or below, an overflow indicator fades the menu towards its background (white in light mode) at that edge to encourage scrolling. _Select Input with Menu.sketchframe_ shows both, with the menu scrolled to the top and more options below.
 
 **Motion:** the menu grows from 95% scale and sharpens from a 4px blur while fading in when it opens, and shrinks back to 95% and blurs while fading out when it closes, scaling from the middle of the edge facing the field: its top edge when it's below the field, its bottom edge when it's above. The entrance takes 200ms (a cubic ease-out) and the exit 150ms (a cubic ease-in-out); see _Animations.md — Menu Motion_.
 
@@ -127,6 +127,8 @@ Switches should not be used to toggle several items in a list, and should not be
 6. **Focus:** keyboard focus shows the focus indicator (see _Focus & State.md_).
 7. **Disabled:** the whole switch is shown at 50% opacity and doesn't respond.
 
+**Dark mode:** _Inputs-Switch.sketchframe_ shows both modes side by side. The switch follows the foreground swap (see _Colors.md — Dark Mode_): off, the track is White Thin Glass with a White thumb; on, the track is White with a Dark thumb. Hover follows the same swap, so an off switch takes a White Thin Glass layer and an on switch a Dark Thin Glass one.
+
 ### Segmented Controls
 
 _See also: Inputs-Segmented Control.sketchframe and Inputs-Segmented Control Option.sketchframe_
@@ -144,3 +146,5 @@ The control and its segments are drawn as in _Inputs-Segmented Control.sketchfra
 3. **Press:** segments show no press layer; the sliding pill is the feedback. The selected segment has no hover layer either, since choosing it again does nothing.
 4. **Focus:** the control behaves as a radio group, with a single tab stop on the selected segment; the arrow keys move between segments and select them. Keyboard focus shows the focus indicator around the whole control (see _Focus & State.md_).
 5. **Disabled:** a disabled control is shown at 50% opacity and doesn't respond. A single disabled segment draws its label in Dark Secondary and can't be selected.
+
+**Dark mode:** _Inputs-Segmented Control.sketchframe_ and _Inputs-Segmented Control Option.sketchframe_ show both modes. The control follows the foreground swap (see _Colors.md — Dark Mode_): its background is White Thin Glass, labels are White, the selected segment sits on a White pill with a Dark label, and hover adds a White Thin Glass layer. The pill's masking works the same way, with the colors swapped.

@@ -220,7 +220,7 @@ of its own. Within a form, either every field has an icon or none does.
 	.og-form-field-icon {
 		grid-area: icon;
 		display: flex;
-		color: var(--og-color-dark);
+		color: var(--og-color-fg);
 	}
 
 	.og-form-field-text {
@@ -238,7 +238,7 @@ of its own. Within a form, either every field has an icon or none does.
 	}
 
 	.og-form-field-label {
-		color: var(--og-color-dark);
+		color: var(--og-color-fg);
 		overflow-wrap: anywhere;
 	}
 

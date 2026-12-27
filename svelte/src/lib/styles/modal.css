@@ -57,7 +57,7 @@
 	/* Centred, without a transform (so the scale below stays the only one). */
 	margin: auto;
 	border-radius: 22px;
-	box-shadow: var(--og-shadow-elevated);
+	box-shadow: var(--og-shadow-modal);
 	outline: none;
 	transition:
 		scale var(--og-duration-menu-in) var(--og-ease-menu-in),
@@ -104,7 +104,7 @@
 	flex: 1;
 	min-width: 0;
 	border-radius: 22px;
-	color: var(--og-color-dark);
+	color: var(--og-color-fg);
 }
 
 /* Header: the title beside the close button, 16px apart. */

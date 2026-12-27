@@ -68,12 +68,12 @@
 		appearance: none;
 		border: 0;
 		font: inherit;
-		color: var(--og-color-dark);
+		color: var(--og-color-fg);
 		padding: 6px 10px;
 		cursor: pointer;
 	}
 	button:disabled {
-		color: var(--og-color-dark-secondary);
+		color: var(--og-color-fg-secondary);
 		cursor: default;
 	}
 </style>

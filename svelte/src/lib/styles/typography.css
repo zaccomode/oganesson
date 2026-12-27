@@ -19,7 +19,7 @@
 	font-weight: 400;
 	text-transform: uppercase;
 	letter-spacing: 0;
-	color: var(--og-color-dark-secondary);
+	color: var(--og-color-fg-secondary);
 	margin: 0;
 }
 
@@ -51,7 +51,7 @@
 	font-size: 12px;
 	line-height: 15px;
 	font-weight: 400;
-	color: var(--og-color-dark-secondary);
+	color: var(--og-color-fg-secondary);
 }
 
 .og-subtitle {

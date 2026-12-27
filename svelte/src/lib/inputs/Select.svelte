@@ -22,6 +22,7 @@ or `maxHeight` pixels, and never runs past the viewport; longer lists scroll.
 	import { getOganessonIcons } from '../icons/context.js';
 	import FocusRing from '../internal/FocusRing.svelte';
 	import { elevatedEffects, squircle } from '../internal/squircle.svelte.js';
+	import { followTheme } from '../internal/theme.svelte.js';
 	import { cornerSmoothing } from '../tokens.js';
 	import type { IconComponent } from '../buttons/types.js';
 	import { menuHeightForItems, type SelectOption } from './select.js';
@@ -127,6 +128,7 @@ or `maxHeight` pixels, and never runs past the viewport; longer lists scroll.
 
 	/** The typeahead field's element: the menu lines up with it, not the bare input. */
 	let fieldElement = $state<HTMLElement | null>(null);
+	let triggerElement = $state<HTMLElement | null>(null);
 	/** What the user has typed to filter by. */
 	let query = $state('');
 	/**
@@ -259,6 +261,7 @@ or `maxHeight` pixels, and never runs past the viewport; longer lists scroll.
 		</div>
 	{:else}
 		<SelectPrimitive.Trigger
+			bind:ref={triggerElement}
 			class="og-select-field og-surface"
 			data-icon={icon ? '' : undefined}
 			{...labelling}
@@ -283,6 +286,7 @@ or `maxHeight` pixels, and never runs past the viewport; longer lists scroll.
 			collisionPadding={8}
 			customAnchor={typeahead ? fieldElement : null}
 			style="--og-select-max-height: {menuMaxHeight}px; --og-select-min-height: {minHeight}px"
+			{@attach followTheme(() => (typeahead ? fieldElement : triggerElement))}
 		>
 			<div
 				class="og-select-menu-surface"
@@ -410,18 +414,18 @@ or `maxHeight` pixels, and never runs past the viewport; longer lists scroll.
 		padding: 6px 8px 6px 10px;
 		border: 0;
 		font: inherit;
-		color: var(--og-color-dark);
+		color: var(--og-color-fg);
 		text-align: left;
 		cursor: pointer;
 		outline: none;
 		-webkit-tap-highlight-color: transparent;
 		--og-icon-size: 16px;
-		--og-surface-hover: var(--og-color-dark-thin-glass);
-		--og-surface-press: var(--og-color-dark-thick-glass);
+		--og-surface-hover: var(--og-color-fg-thin-glass);
+		--og-surface-press: var(--og-color-fg-thick-glass);
 	}
 
 	.og-select[data-appearance='default'] :global(.og-select-field) {
-		--og-surface-bg: var(--og-color-dark-thin-glass);
+		--og-surface-bg: var(--og-color-fg-thin-glass);
 	}
 
 	.og-select :global(.og-select-field[data-icon]) {
@@ -442,22 +446,22 @@ or `maxHeight` pixels, and never runs past the viewport; longer lists scroll.
 
 	.og-select[data-appearance='subtle']:has(:global(.og-select-input:focus))
 		:global(.og-select-field) {
-		--og-surface-bg: var(--og-color-dark-thin-glass);
+		--og-surface-bg: var(--og-color-fg-thin-glass);
 	}
 
 	.og-select[data-disabled] :global(.og-select-field) {
-		color: var(--og-color-dark-secondary);
+		color: var(--og-color-fg-secondary);
 		cursor: default;
 	}
 
 	.og-select :global(.og-select-icon) {
-		color: var(--og-color-dark-secondary);
+		color: var(--og-color-fg-secondary);
 	}
 
 	.og-select[data-state='open'] :global(.og-select-icon),
 	.og-select:has(:global(.og-select-field:focus-visible)) :global(.og-select-icon),
 	.og-select:has(:global(.og-select-input:focus)) :global(.og-select-icon) {
-		color: var(--og-color-dark);
+		color: var(--og-color-fg);
 	}
 
 	.og-select :global(.og-select-value) {
@@ -469,7 +473,7 @@ or `maxHeight` pixels, and never runs past the viewport; longer lists scroll.
 	}
 
 	.og-select :global(.og-select-value[data-placeholder]) {
-		color: var(--og-color-dark-secondary);
+		color: var(--og-color-fg-secondary);
 	}
 
 	.og-select :global(.og-select-input) {
@@ -487,7 +491,7 @@ or `maxHeight` pixels, and never runs past the viewport; longer lists scroll.
 	}
 
 	.og-select :global(.og-select-input::placeholder) {
-		color: var(--og-color-dark-secondary);
+		color: var(--og-color-fg-secondary);
 		opacity: 1;
 	}
 
@@ -503,7 +507,7 @@ or `maxHeight` pixels, and never runs past the viewport; longer lists scroll.
 		padding: 0;
 		border: 0;
 		background: none;
-		color: var(--og-color-dark-secondary);
+		color: var(--og-color-fg-secondary);
 		cursor: inherit;
 		/* Inputs-Select Input.sketchframe: a 14px chevron. */
 		--og-icon-size: 14px;
@@ -579,7 +583,7 @@ or `maxHeight` pixels, and never runs past the viewport; longer lists scroll.
 		flex-direction: column;
 		min-height: 0;
 		flex: 1;
-		background: var(--og-bg-acrylic);
+		background: var(--og-bg-elevated);
 		-webkit-backdrop-filter: blur(var(--og-blur-menu));
 		backdrop-filter: blur(var(--og-blur-menu));
 		border-radius: 12px;
@@ -619,7 +623,7 @@ or `maxHeight` pixels, and never runs past the viewport; longer lists scroll.
 		gap: 6px;
 		height: 30px;
 		padding: 6px 10px 6px 8px;
-		color: var(--og-color-dark);
+		color: var(--og-color-fg);
 		white-space: nowrap;
 		cursor: pointer;
 		clip-path: var(--og-select-item-clip);
@@ -641,12 +645,12 @@ or `maxHeight` pixels, and never runs past the viewport; longer lists scroll.
 	}
 
 	:global(.og-select-item::before) {
-		background-color: var(--og-color-dark-thin-glass);
+		background-color: var(--og-color-fg-thin-glass);
 		transition: opacity var(--og-duration-hover-out) var(--og-ease-out);
 	}
 
 	:global(.og-select-item::after) {
-		background-color: var(--og-color-dark-thick-glass);
+		background-color: var(--og-color-fg-thick-glass);
 		transition: opacity var(--og-duration-press-out) var(--og-ease-out);
 	}
 
@@ -662,7 +666,7 @@ or `maxHeight` pixels, and never runs past the viewport; longer lists scroll.
 	}
 
 	:global(.og-select-item[data-disabled]) {
-		color: var(--og-color-dark-secondary);
+		color: var(--og-color-fg-secondary);
 		cursor: default;
 	}
 
@@ -684,12 +688,12 @@ or `maxHeight` pixels, and never runs past the viewport; longer lists scroll.
 
 	/* The empty option reads like the placeholder it brings back. */
 	:global(.og-select-item[data-empty] .og-select-item-label) {
-		color: var(--og-color-dark-secondary);
+		color: var(--og-color-fg-secondary);
 	}
 
 	:global(.og-select-empty) {
 		padding: 6px 10px 6px 30px;
-		color: var(--og-color-dark-secondary);
+		color: var(--og-color-fg-secondary);
 	}
 
 	/* ── Scrolling ───────────────────────────────────────────────────────── */
@@ -709,13 +713,14 @@ or `maxHeight` pixels, and never runs past the viewport; longer lists scroll.
 
 	:global(.og-select-overflow[data-edge='top']) {
 		top: 0;
-		/* Fades to white (Select Input with Menu.sketchframe), not a palette colour. */
-		background: linear-gradient(0deg, rgba(255, 255, 255, 0) 0%, #ffffff 97.62%);
+		/* Fades to white in light mode (Select Input with Menu.sketchframe), not a
+		   palette colour; tokens.css gives the dark mode's equivalent. */
+		background: linear-gradient(0deg, transparent 0%, var(--og-menu-overflow-fade) 97.62%);
 	}
 
 	:global(.og-select-overflow[data-edge='bottom']) {
 		bottom: 0;
-		background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #ffffff 97.62%);
+		background: linear-gradient(180deg, transparent 0%, var(--og-menu-overflow-fade) 97.62%);
 	}
 
 	:global(.og-select-overflow[data-shown]) {
@@ -730,7 +735,7 @@ or `maxHeight` pixels, and never runs past the viewport; longer lists scroll.
 		z-index: 2;
 		width: 2px;
 		border-radius: 1px;
-		background: var(--og-color-dark-secondary);
+		background: var(--og-color-fg-secondary);
 		pointer-events: none;
 	}
 </style>

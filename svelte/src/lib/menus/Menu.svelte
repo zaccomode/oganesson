@@ -28,6 +28,7 @@ Render the trigger through the `trigger` snippet and spread `props` onto it.
 	import type { Snippet } from 'svelte';
 	import type { ClassValue } from 'svelte/elements';
 	import { elevatedEffects, squircle } from '../internal/squircle.svelte.js';
+	import { followTheme } from '../internal/theme.svelte.js';
 	import { MAX_MENU_ITEMS, type MenuAlign, type MenuSide } from './menu.js';
 
 	interface Props {
@@ -96,6 +97,7 @@ Render the trigger through the `trigger` snippet and spread `props` onto it.
 			aria-label={ariaLabel}
 			aria-labelledby={ariaLabel ? undefined : triggerId}
 			style="--og-menu-width: {width}px"
+			{@attach followTheme(() => document.getElementById(triggerId))}
 		>
 			<div class="og-menu-surface" {@attach squircle({ radius: 12, effects: elevatedEffects })}>
 				{@render children()}
@@ -166,7 +168,7 @@ Render the trigger through the `trigger` snippet and spread `props` onto it.
 		flex-direction: column;
 		gap: 2px;
 		padding: 4px;
-		background: var(--og-bg-acrylic);
+		background: var(--og-bg-elevated);
 		-webkit-backdrop-filter: blur(var(--og-blur-menu));
 		backdrop-filter: blur(var(--og-blur-menu));
 		border-radius: 12px;

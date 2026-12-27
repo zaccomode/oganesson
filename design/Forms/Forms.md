@@ -32,7 +32,7 @@ _See also: Form Exploration.sketchframe_
 
 Form groups may contain both form fields and display-only content that may be used to help convey the value or output of the fields that group contains.
 
-Every item in a group (fields, buttons and display-only content alike) is separated from the next by a horizontal line. A group's title is a Subtitle above the body, and names the group for assistive technology. The groups' fill, shape, padding, separators and spacing are in _Form Exploration.sketchframe_.
+Every item in a group (fields, buttons and display-only content alike) is separated from the next by a horizontal line. A group's title is a Subtitle above the body, and names the group for assistive technology. The groups' fill, shape, padding, separators and spacing are in _Form Exploration.sketchframe_. A group is filled with Background 2 (Acrylic), which isn't elevated, in both modes: in dark mode it's the dark Background 2, and its contents follow the foreground swap (see _Colors.md — Dark Mode_).
 
 Fields can depend on others, such as a nickname field that only applies while a "Use a nickname" switch is on. Show such a field directly after the field it depends on, in the same group, and only while it applies, rather than disabling it. It appears and disappears with the reveal motion (see _Animations.md — Reveal Motion_), and its separator line comes and goes with it.
 

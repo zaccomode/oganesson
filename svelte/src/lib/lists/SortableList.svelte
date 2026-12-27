@@ -263,7 +263,7 @@ uses the `--og-*-movement` tokens, so reduced motion turns it off.
 		top: 0;
 		left: 8px;
 		right: 8px;
-		border-top: 1px solid var(--og-color-dark-thick-glass);
+		border-top: 1px solid var(--og-color-fg-thick-glass);
 		transition: opacity var(--og-duration-movement) var(--og-ease-movement);
 	}
 
@@ -284,7 +284,7 @@ uses the `--og-*-movement` tokens, so reduced motion turns it off.
 	   to blur. */
 	.og-sortable > li[data-dragging] {
 		scale: 1.02;
-		background-color: var(--og-bg-acrylic);
+		background-color: var(--og-bg-elevated);
 		box-shadow: var(--og-shadow-elevated);
 		-webkit-backdrop-filter: blur(var(--og-blur-menu));
 		backdrop-filter: blur(var(--og-blur-menu));

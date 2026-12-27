@@ -68,7 +68,7 @@
 	.box {
 		width: 120px;
 		height: 120px;
-		background: var(--og-color-dark);
+		background: var(--og-color-fg);
 	}
 	.overlay {
 		position: relative;
