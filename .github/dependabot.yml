@@ -59,9 +59,9 @@ updates:
           - version-update:semver-minor
           - version-update:semver-major
       # TypeScript 7 is the native (Go) port and drops the JS compiler API
-      # that SvelteKit, @sveltejs/package, svelte-check and typescript-eslint
-      # build on; their peer ranges stop at ^6, so a TS 7 lockfile fails
-      # `npm ci` with ERESOLVE. Lift this once they accept 7 (issue #42).
+      # that typescript-eslint builds on; its peer range stops below 6.1, so
+      # a TS 7 lockfile fails `npm ci` with ERESOLVE. The Svelte tooling
+      # already accepts 7. Lift this once typescript-eslint does (issue #42).
       # Majors only, so 6.x minor and patch fixes, security ones included,
       # still come through. A security fix shipped only in 7.x would be
       # suppressed too, so check TypeScript advisories by hand meanwhile.

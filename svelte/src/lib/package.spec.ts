@@ -13,8 +13,8 @@ describe('package.json sideEffects', () => {
 	// shipping apps without the global styles (#60).
 	it('keeps the entry module, which imports the global styles', () => {
 		expect(entry).toMatch(/^import '\.\/styles\/index\.css';/m);
-		expect(pkg.sideEffects).toContain('./dist/index.js');
+		expect(pkg.sideEffects).toContain('./dist/src/index.js');
 		expect(pkg.sideEffects).toContain('**/*.css');
-		expect(pkg.svelte).toBe('./dist/index.js');
+		expect(pkg.svelte).toBe('./dist/src/index.js');
 	});
 });

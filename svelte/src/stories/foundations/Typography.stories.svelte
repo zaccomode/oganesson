@@ -48,9 +48,13 @@
 			await expect(style.fontFamily).toMatch(
 				spec.font === 'mono' ? /Geist Mono/ : /Instrument Sans/
 			);
+			// The text matters: check() defaults to a space, which every subset of
+			// @fontsource/geist-mono 6 covers, so it would wait on subsets the page
+			// never needs to load. Only the Latin subset covers these letters.
 			await expect(
 				document.fonts.check(
-					`${spec.weight} ${spec.size}px "${spec.font === 'mono' ? 'Geist Mono' : 'Instrument Sans'}"`
+					`${spec.weight} ${spec.size}px "${spec.font === 'mono' ? 'Geist Mono' : 'Instrument Sans'}"`,
+					'Aa'
 				)
 			).toBe(true);
 		}
