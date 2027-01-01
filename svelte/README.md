@@ -310,6 +310,8 @@ Colour tokens hold the active mode's values. For text, icons and glass layers in
 
 ## Developing
 
+Working on the package needs Node 24.22 or later in the 24 line, or 26.9 or later, because `@sveltejs/package` does; `npm install` fails on other versions. Apps that use it only need Node 24.
+
 ```sh
 npm install
 npm run storybook     # docs and playground on http://localhost:6006
